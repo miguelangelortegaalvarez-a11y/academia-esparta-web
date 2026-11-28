@@ -20,7 +20,18 @@ RAIZ = os.path.abspath(os.path.join(AQUI, '..', '..'))
 sys.path.insert(0, os.path.join(RAIZ, 'herramientas', 'fichas-formato-nuevo'))
 from chasis import trozos_primer_nivel
 
-PILOTO = open(os.path.join(AQUI, 'estilo.css'), encoding='utf8').read()
+def _solo_marco(css):
+    """Del estilo del piloto solo el marco: sus reglas de piezas (.op, .vf, .ops…) chocan con las fichas antiguas."""
+    out = []
+    css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+    for m in re.finditer(r'(@media[^{]*\{(?:[^{}]*\{[^}]*\})*\s*\}|[^{}@]+\{[^}]*\}|@page[^{]*\{[^}]*\})', css):
+        r = m.group(0); sel = r.split('{')[0].strip()
+        if r.startswith('@') or re.match(r'^(:root|\*|body|\.pagina|\.banda|\.datos|\.rotulo|\.pie|\.pill|\.topbar|\.pdf-btn|\.back-btn)', sel):
+            out.append(r)
+    return '\n'.join(out)
+
+
+PILOTO = _solo_marco(open(os.path.join(AQUI, 'estilo.css'), encoding='utf8').read())
 FUENTE = ('<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;display=swap" '
           'rel="stylesheet" />')
 MARCO = """
@@ -64,6 +75,8 @@ INTERIOR = """
 /* textos de lectura */
 .mz [class*="texto"],.mz [class*="lectura"],.mz [class*="frag"]{line-height:1.75}
 .ej-blq{margin-bottom:20px}
+.pagina .mz svg:has(.geo){zoom:1!important}
+.mz .reloj-item,.mz .frase-fila{min-width:0;flex-wrap:wrap}
 .mz .ej-emo{font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif!important;font-size:19px;line-height:1;flex:none}
 .mz .frag-respuesta{margin-top:10px!important}
 .mz .ej-titulo{text-transform:none!important;letter-spacing:0!important}
