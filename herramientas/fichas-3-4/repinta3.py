@@ -163,7 +163,7 @@ def piezas_cuerpo(b):
     for t in trozos_primer_nivel(b):
         cls = (re.match(r'<\w+[^>]*class="([^"]*)"', t) or [None, ''])[1]
         if re.search(r'\b(topbar|header|separador|footer)\b', cls) or t.startswith('<hr') or t.startswith('<script'): continue
-        if cls.split()[:1] and cls.split()[0] in ('wrapper', 'contenedor', 'ficha', 'preguntas-lista', 'preguntas'):
+        if cls.split()[:1] and cls.split()[0] in ('wrapper', 'contenedor', 'ficha', 'preguntas-lista', 'preguntas', 'ejercicios'):
             inner = t[t.index('>') + 1:t.rindex('<')]; out += piezas_cuerpo(inner); continue
         out.append(t)
     return out
