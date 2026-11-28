@@ -9,7 +9,7 @@ herramientas/revision-27nov/reparte.py lo reparta en páginas sin partir ejercic
 
 La ficha ANTIGUA se guarda la primera vez en herramientas/fichas-3-4/antiguas/<ruta> (se vuelve a
 generar siempre desde ahí: idempotente). Esa carpeta NO se sube (serían páginas duplicadas en la web):
-si falta, se recupera del historial: git show 3e9a6ea:<ruta> > antiguas/<ruta>.
+si falta, se recupera del historial: git show 70a804f:<ruta> > antiguas/<ruta>.
 Uso:  python3 herramientas/fichas-3-4/repinta3.py recursos/primaria/3/lengua/<tema>/<ficha>.html …
 Después: reparte.py (SIN --unir: aquí el enunciado no es .ej), mates2.py --medir (letra ≥15 px) y PDF.
 """
@@ -49,7 +49,7 @@ INTERIOR = """
 /* títulos de ejercicio */
 .mz .seccion-titulo,.mz .pregunta-enunciado,.mz .ej-titulo,.mz .instruccion{font-size:17px!important;font-weight:700!important;
   color:#1F3D2B;display:flex;align-items:flex-start;gap:9px;margin:6px 0 12px!important;line-height:1.45}
-.mz .ej-n,.mz .num{display:inline-flex!important;align-items:center;justify-content:center;flex:none;width:26px!important;height:26px!important;
+.mz :is(.seccion-titulo,.pregunta-enunciado,.ej-titulo,.instruccion) > :is(.ej-n,.num){display:inline-flex!important;align-items:center;justify-content:center;flex:none;width:26px!important;height:26px!important;
   border-radius:50%!important;background:#2e7d4f!important;color:#fff!important;font-size:14px!important;font-weight:800!important;border:0!important}
 /* cajas tipo Recuerda */
 .mz [class*="recuerda"][class*="box"],.mz .def-box,.mz .recuerda,.mz .ficha-estudio-box,.mz .teoria-box{
@@ -66,6 +66,12 @@ INTERIOR = """
 .mz .ej-emo{font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif!important;font-size:19px;line-height:1;flex:none}
 .mz .frag-respuesta{margin-top:10px!important}
 .mz .ej-titulo{text-transform:none!important;letter-spacing:0!important}
+.mz .txt-flex{flex:1 1 auto;min-width:0}
+.mz .frase-item{display:block!important}
+.mz [class*="blank"],.mz td{border-color:#8fa597!important}
+.mz [class*="blank"]{border-bottom-width:1.5px!important}
+.mz .blank{min-width:60px}
+.mz .opciones{margin-bottom:14px!important}
 .mz table td{height:40px}
 .fin{display:flex;justify-content:center;align-items:center;gap:14px;font:700 24px Nunito,sans-serif;color:#1F3D2B;margin-top:14px}
 .fin .e{font-family:'Apple Color Emoji','Segoe UI Emoji',sans-serif;font-size:30px}
@@ -77,9 +83,9 @@ INICIA = re.compile(r'^<\w+[^>]*class="[^"]*\b(seccion-titulo|pregunta-enunciado
 
 EMOS = {  # emojis por tema (rotan por ejercicio)
     'tipos-textuales': '📚✍️🔎📝', 'idea-principal': '💡🔎📝🎯', 'inferencias': '🕵️🔎💭🧩',
-    'vocabulario-en-contexto': '📖🔤💬✏️', 'velocidad-lectora': '⏱️📖🚀✏️', 'lectura-entonada': '🎭🗣️📖🎵',
+    'vocabulario-en-contexto': '📖🔍💬✏️', 'velocidad-lectora': '⏱️📖🚀✏️', 'lectura-entonada': '🎭🗣️📖🎵',
     'sustantivo': '🏷️🐶🏠✏️', 'adjetivo': '🎨🌈✏️⭐', 'verbo': '🏃✏️⚡🎯', 'determinantes': '👉🔎✏️🧩',
-    'familia-de-palabras': '🌳👨‍👩‍👧🔤✏️', 'polisemia': '🔀💡✏️🧩', 'ortografia': '✏️📝🔤⭐'}
+    'familia-de-palabras': '🌳🌱🧩✏️', 'polisemia': '🔀💡✏️🧩', 'ortografia': '✏️📝🔤⭐'}
 
 
 def emojis(html, tema):
@@ -92,7 +98,12 @@ def emojis(html, tema):
         return m.group(0) + f'<span class="ej-emo">{e}</span>'
     # solo en los ENUNCIADOS (no en los números de las frases de una lista)
     def en_enunciado(m):
-        return re.sub(r'<span class="(?:ej-n|num)">[^<]*</span>(?!\s*<span class="ej-emo">)', pon, m.group(0), count=1)
+        d = re.sub(r'<span class="(?:ej-n|num)">[^<]*</span>(?!\s*<span class="ej-emo">)', pon, m.group(0), count=1)
+        # el resto del enunciado en UN solo hijo flex (si no, cada <strong> o etiqueta se va a su columna)
+        k = d.find('</span>', d.find('class="ej-emo"')) + 7 if 'class="ej-emo"' in d else d.find('</span>', d.find('class="num"' if 'class="num"' in d else 'class="ej-n"')) + 7
+        if k > 6 and 'txt-flex' not in d:
+            d = d[:k] + '<span class="txt-flex">' + d[k:d.rindex('</div>')] + '</span></div>'
+        return d
     html = re.sub(r'<div class="(?:seccion-titulo|pregunta-enunciado|instruccion)[^"]*">.*?</div>', en_enunciado, html, flags=re.S)
     # «EJ 1 · Rodea…» → número en círculo + emoji
     def ejt(m):
@@ -162,7 +173,7 @@ def piezas_cuerpo(b):
     out = []
     for t in trozos_primer_nivel(b):
         cls = (re.match(r'<\w+[^>]*class="([^"]*)"', t) or [None, ''])[1]
-        if re.search(r'\b(topbar|header|separador|footer)\b', cls) or t.startswith('<hr') or t.startswith('<script'): continue
+        if re.search(r'(?<![\w-])(topbar|header|separador|footer)(?![\w-])', cls) or t.startswith('<hr') or t.startswith('<script'): continue
         if cls.split()[:1] and cls.split()[0] in ('wrapper', 'contenedor', 'ficha', 'preguntas-lista', 'preguntas', 'ejercicios'):
             inner = t[t.index('>') + 1:t.rindex('<')]; out += piezas_cuerpo(inner); continue
         out.append(t)
@@ -172,8 +183,10 @@ def piezas_cuerpo(b):
 def repinta(rel):
     s = guardar_antigua(rel)
     prof = rel.count('/'); R = '../' * prof
-    cab = s[:s.index('<style')]
+    cab = s[:s.index('</head>')]
+    cab = re.sub(r'<style\b.*?</style>\s*', '', cab, flags=re.S)
     cab = re.sub(r'<link[^>]*fonts\.g[^>]*>\s*', '', cab)
+    cab = cab.rstrip() + '\n'
     viejo_css = css_util(''.join(re.findall(r'<style[^>]*>(.*?)</style>', s, re.S)))
     b = s[s.index('<body'):]; b = b[b.index('>') + 1:b.rindex('</body>')]
     m = re.search(r'class="ficha-ref">(.*?)</span>', b, re.S)
@@ -183,7 +196,15 @@ def repinta(rel):
     asig = partes[0] if partes else 'Lengua'
     tema = partes[-1] if partes else ''
     tema = re.sub(r'\s+—\s+', ' · ', tema)
-    tema_pill = tema.split(' · ')[0]
+    NOMBRES = {'tipos-textuales': 'Tipos textuales', 'idea-principal': 'Idea principal', 'inferencias': 'Inferencias',
+               'vocabulario-en-contexto': 'Vocabulario en contexto', 'velocidad-lectora': 'Velocidad lectora',
+               'lectura-entonada': 'Lectura entonada', 'sustantivo': 'El sustantivo', 'adjetivo': 'El adjetivo',
+               'verbo': 'El verbo', 'determinantes': 'Determinantes', 'familia-de-palabras': 'Familia de palabras',
+               'polisemia': 'Polisemia', 'ortografia': 'Ortografía'}
+    nom = NOMBRES.get(rel.split('/')[-2])
+    if nom and nom.lower().replace('el ', '') not in tema.lower():
+        tema = nom + (' · Ficha de estudio' if 'estudio' in rel else '')
+    tema_pill = nom or tema.split(' · ')[0]
     carpeta = rel.split('/')[-2]; nombre = os.path.splitext(rel.split('/')[-1])[0]
     pdf = f'{carpeta}-{nombre}-3-primaria.pdf'
     blq = ''.join(f'<div class="ej-blq"><div class="mz">{x}</div></div>' for x in bloques('\n'.join(piezas)))
