@@ -98,7 +98,7 @@ INTERIOR = """
 """
 QUITAR_CSS = re.compile(r'(^|})\s*(html|body|\*|\.topbar|\.back-btn|\.print-btn|\.header|\.academia-nombre|\.ficha-ref|'
                         r'\.datos-alumno|\.dato|\.linea\b|\.separador|\.footer|@page|@media print)[^{]*\{[^}]*\}')
-INICIA = re.compile(r'^<\w+[^>]*class="[^"]*\b(seccion-titulo|pregunta-enunciado|ej-titulo|instruccion|pregunta-bloque|pregunta|preguntas-label|titulo-principal|ej-block|ej-enunciado|problema|ej)(?![-\w])')
+INICIA = re.compile(r'^<\w+[^>]*class="[^"]*\b(seccion-titulo|pregunta-enunciado|ej-titulo|instruccion|pregunta-bloque|pregunta|preguntas-label|titulo-principal|ej-block|ej-enunciado|problema|ej|ejemplo)(?![-\w])')
 
 
 EMOS = {  # emojis por tema (rotan por ejercicio)
