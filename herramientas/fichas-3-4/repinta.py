@@ -306,7 +306,7 @@ def repinta(rel):
               f'<div class="rotulo"><span>{tema}</span><b></b></div>{blq}{fin}'
               f'<footer class="pie"><span>academiaesparta.es</span><span>{asig} · {curso}.º Primaria</span><span>Página 1 de 1</span></footer></section>')
     html = (cab.replace('width=device-width', 'width=820') + FUENTE + '\n'
-            + f'<style>{PILOTO}</style>\n<style id="antiguo">{viejo_css}</style>\n<style id="marco-esparta">{MARCO}</style>\n'
+            + f'<style>{PILOTO}</style>\n<style id="antiguo">{viejo_css}</style>\n<style id="marco-esparta">{MARCO}</style>\n<style id="movil-letra">html{{-webkit-text-size-adjust:100%;text-size-adjust:100%}}</style>\n'
             + f'<style id="repinta3">{INTERIOR}</style>\n</head>\n<body>\n'
             + f'<div class="topbar"><a class="back-btn" href="{R}materiales.html">← Volver</a>'
             + f'<a class="pdf-btn" href="{pdf}" target="_blank" rel="noopener" data-umami-event="pdf-ficha">📄 Descargar PDF para imprimir</a></div>\n'
