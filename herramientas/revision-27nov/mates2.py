@@ -43,9 +43,10 @@ JS = r"""(() => {
     while ((t = w.nextNode())) {
       const s = t.textContent.trim(); if (!s) continue;
       const el = t.parentElement;
-      if (el.closest('.banda,.pie,.datos,.rotulo,.topbar,svg,.cuenta,.ej-n,.ej-emo,.e,.m2l-c,.m2l-d,.m2l-u')) continue;
+      if (el.closest('sup,.ex,.supcaja,.banda,.pie,.datos,.rotulo,.topbar,svg,.cuenta,.ej-n,.ej-emo,.e,.m2l-c,.m2l-d,.m2l-u')) continue;
       const k = sel(el); if (!k) continue;
       const cs = getComputedStyle(el), z = el.currentCSSZoom || 1;
+      if (cs.verticalAlign === 'super' || cs.verticalAlign === 'sub') continue;
       const px = parseFloat(cs.fontSize) * z;
       const o = out[k] || (out[k] = {min: 99, zoom: z, num: true, n: 0});
       o.min = Math.min(o.min, px); o.zoom = z; o.n++;
@@ -67,7 +68,9 @@ def fijo(src, ruta):
         trozos = re.split(r'(<svg\b.*?</svg>)', cuerpo, flags=re.S)   # dentro de un SVG no se toca
         cuerpo = ''.join(t if t.startswith('<svg') else
                          re.sub(r'>(\s*\d*\s*)(UMM|DMM|CMM|CM|DM|UM|C|D|U)(\s*)<',
-                                lambda m: f'>{m.group(1)}<b class="m2l-{m.group(2).lower()}">{m.group(2)}</b>{m.group(3)}<', t)
+                                lambda m: (f'>{m.group(1)}<b class="m2l-{m.group(2).lower()}">{m.group(2)}</b>{m.group(3)}<'
+                                           if len(set(re.findall(r'>\s*\d*\s*(UMM|DMM|CMM|CM|DM|UM|C|D|U)\s*<', t[max(0, m.start() - 300):m.end() + 300]))) >= 2
+                                           else m.group(0)), t)
                          for t in trozos)
         src = cab + cuerpo
     src = re.sub(r'<div class="fin pw">\s*⭐\s*¡Buen trabajo!\s*</div>', FIN_MB, src)
@@ -94,7 +97,7 @@ def auto_css(sels):
         if o['num']:
             partes.append("font-family:'Nunito',sans-serif!important;font-weight:700!important;font-variation-settings:normal!important")
         if partes:
-            reglas.append(f".pagina {k}{{{';'.join(partes)}}}")
+            reglas.append(f".pagina .mz {k}{{{';'.join(partes)}}}")
     return '<style id="mates2-auto">\n' + '\n'.join(reglas) + '\n</style>'
 
 

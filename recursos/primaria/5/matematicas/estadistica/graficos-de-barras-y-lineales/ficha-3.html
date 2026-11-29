@@ -294,7 +294,8 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
 </style>
 <style id="repinta3">
 .mz{font-family:'Nunito',sans-serif;color:#25302a;font-size:15px;line-height:1.6}
-.mz *:not(.ej-emo):not(.e){font-family:'Nunito',sans-serif!important}
+.mz *:not(.ej-emo):not(.e):not(.esquema-arbol):not(.esquema-arbol *){font-family:'Nunito',sans-serif!important}
+.mz .esquema-arbol,.mz .esquema-arbol *{font-family:'Courier New',monospace!important}
 .mz b,.mz strong{font-weight:800}
 /* títulos de ejercicio */
 .mz .seccion-titulo,.mz .pregunta-enunciado,.mz .ej-titulo,.mz .instruccion,.mz .ej-enunciado,.mz .problema-enunciado{font-size:17px!important;font-weight:700!important;
@@ -323,9 +324,21 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
 .mz .hueco-w{display:inline-block;min-width:70px;border-bottom:1.5px solid #6f8a78;height:1em;vertical-align:baseline}
 .mz .page-break{display:none!important}
 .mz .page-2-ref{display:none!important}
+.mz .mini-tipo-resp{height:auto!important;min-height:30px;padding:2px 8px}
+.mz .valor{top:-22px!important}.mz .grafico-eje-y{top:-30px!important}
+.mz :is(.oracion-item,.col-prompt,.campo):has(> :is(.inline-resp,.hueco-w):last-child){display:flex;align-items:baseline;gap:6px}
+.mz :is(.oracion-item,.col-prompt,.campo) > :is(.inline-resp,.hueco-w):last-child{flex:1}
+.mz .arg-grid{grid-template-columns:max-content 1fr!important}
+.mz .rima-cell{min-height:56px!important}
+.mz :is(.ej-block,.pregunta-bloque) th{background:#eef5f0!important;color:#1F3D2B!important}
+.mz .def-titulo{color:#2e7d4f!important;font-weight:800!important;text-transform:uppercase;letter-spacing:.6px}
+.mz .campo em strong{min-width:0!important}
 .mz table:not(.op-t):not(:has(tr.linea)) :is(td.vacio,td:empty){height:40px!important}
 .mz tr.linea td{border-top-color:#222!important}
-.mz [class*="caja"]:empty{border-color:#6f8a78!important}
+.mz [class*="caja"]:empty:not(.supcaja){border-color:#6f8a78!important}
+.mz .supcaja{border-color:#222!important}
+.mz .tdiv td:first-child{border-right-color:#222!important}
+.mz .r3 td.h{border-bottom-color:#222!important}
 .mz .supcaja{border-radius:3px!important}
 .pagina .mz :is(.problema-enunciado,.ej-enunciado,.nb) b{font-size:inherit!important}
 .mz .ej-enunciado:not(:has(> .num)){display:block!important}
@@ -347,7 +360,7 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
 .mz [class*="blank"]{border-bottom-width:1.5px!important}
 .mz .blank{min-width:60px}
 .mz .opciones{margin-bottom:14px!important}
-.mz table:not(.op-t):not(:has(tr.linea)) td{height:40px}
+
 .fin{display:flex;justify-content:center;align-items:center;gap:14px;font:700 24px Nunito,sans-serif;color:#1F3D2B;margin-top:14px}
 .fin .e{font-family:'Apple Color Emoji','Segoe UI Emoji',sans-serif;font-size:30px}
 </style>
@@ -360,19 +373,20 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
 .m2l-umm,.m2l-dmm,.m2l-cmm,.m2l-um,.m2l-dm,.m2l-cm{font:800 1.3em 'Nunito',sans-serif;font-variation-settings:normal}
 </style>
 <style id="mates2-auto">
-.pagina .cat{font-size:15.0px!important}
-.pagina .g-tit{font-size:15.0px!important}
-.pagina .num{font-size:16.1px!important;font-family:'Nunito',sans-serif!important;font-weight:700!important;font-variation-settings:normal!important}
-.pagina .preg{font-size:15.0px!important}
-.pagina .preg > b{font-size:15.0px!important}
-.pagina .rec-ej{font-size:15.0px!important}
-.pagina .rec-linea{font-size:15.0px!important}
-.pagina .rec-linea > b{font-size:15.0px!important}
-.pagina .recuerda-titulo{font-size:15.0px!important}
-.pagina .tabla-a th{font-size:15.0px!important}
-.pagina .tipo-badge{font-size:15.0px!important}
+.pagina .mz .cat{font-size:15.0px!important}
+.pagina .mz .g-tit{font-size:15.0px!important}
+.pagina .mz .num{font-size:16.1px!important;font-family:'Nunito',sans-serif!important;font-weight:700!important;font-variation-settings:normal!important}
+.pagina .mz .preg{font-size:15.0px!important}
+.pagina .mz .preg > b{font-size:15.0px!important}
+.pagina .mz .rec-ej{font-size:15.0px!important}
+.pagina .mz .rec-linea{font-size:15.0px!important}
+.pagina .mz .rec-linea > b{font-size:15.0px!important}
+.pagina .mz .recuerda-titulo{font-size:15.0px!important}
+.pagina .mz .tabla-a th{font-size:15.0px!important}
+.pagina .mz .tipo-badge{font-size:15.0px!important}
 </style>
 <style>.fin.fin-justo{margin-top:0!important;line-height:1.15}</style>
+<style id="compacta">.ej-blq{margin-bottom:10px!important}.mz .lectura-box,.mz .lectura-box *{line-height:1.55!important}</style>
 </head>
 <body>
 <div class="topbar"><a class="back-btn" href="../../../../../../materiales.html">← Volver</a><a class="pdf-btn" href="graficos-de-barras-y-lineales-ficha-3-5-primaria.pdf" target="_blank" rel="noopener" data-umami-event="pdf-ficha">📄 Descargar PDF para imprimir</a></div>
@@ -383,6 +397,6 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
   </div></div></div><div class="ej-blq"><div class="mz"><div class="ej-block">
     <div class="ej-enunciado"><span class="num">2.</span><span class="ej-emo">✏️</span><span class="txt-flex"> Dos líneas en el mismo gráfico. Responde:</span></div>
     <div class="g-tit">Vasos vendidos en una cafetería</div><div class="g-fila"><svg class="graf" viewBox="0 0 318 146" width="318" xmlns="http://www.w3.org/2000/svg"><line x1="42.0" y1="114.0" x2="306.0" y2="114.0" stroke="#bdbdbd" stroke-width="0.8"/><text x="37.0" y="114.0" font-family="Poppins,sans-serif" font-size="9" font-weight="700" text-anchor="end" dominant-baseline="central" stroke="#fff" stroke-width="3" paint-order="stroke">0</text><line x1="42.0" y1="101.0" x2="306.0" y2="101.0" stroke="#bdbdbd" stroke-width="0.8"/><text x="37.0" y="101.0" font-family="Poppins,sans-serif" font-size="9" font-weight="700" text-anchor="end" dominant-baseline="central" stroke="#fff" stroke-width="3" paint-order="stroke">50</text><line x1="42.0" y1="88.0" x2="306.0" y2="88.0" stroke="#bdbdbd" stroke-width="0.8"/><text x="37.0" y="88.0" font-family="Poppins,sans-serif" font-size="9" font-weight="700" text-anchor="end" dominant-baseline="central" stroke="#fff" stroke-width="3" paint-order="stroke">100</text><line x1="42.0" y1="75.0" x2="306.0" y2="75.0" stroke="#bdbdbd" stroke-width="0.8"/><text x="37.0" y="75.0" font-family="Poppins,sans-serif" font-size="9" font-weight="700" text-anchor="end" dominant-baseline="central" stroke="#fff" stroke-width="3" paint-order="stroke">150</text><line x1="42.0" y1="62.0" x2="306.0" y2="62.0" stroke="#bdbdbd" stroke-width="0.8"/><text x="37.0" y="62.0" font-family="Poppins,sans-serif" font-size="9" font-weight="700" text-anchor="end" dominant-baseline="central" stroke="#fff" stroke-width="3" paint-order="stroke">200</text><line x1="42.0" y1="49.0" x2="306.0" y2="49.0" stroke="#bdbdbd" stroke-width="0.8"/><text x="37.0" y="49.0" font-family="Poppins,sans-serif" font-size="9" font-weight="700" text-anchor="end" dominant-baseline="central" stroke="#fff" stroke-width="3" paint-order="stroke">250</text><line x1="42.0" y1="36.0" x2="306.0" y2="36.0" stroke="#bdbdbd" stroke-width="0.8"/><text x="37.0" y="36.0" font-family="Poppins,sans-serif" font-size="9" font-weight="700" text-anchor="end" dominant-baseline="central" stroke="#fff" stroke-width="3" paint-order="stroke">300</text><line x1="42.0" y1="23.0" x2="306.0" y2="23.0" stroke="#bdbdbd" stroke-width="0.8"/><text x="37.0" y="23.0" font-family="Poppins,sans-serif" font-size="9" font-weight="700" text-anchor="end" dominant-baseline="central" stroke="#fff" stroke-width="3" paint-order="stroke">350</text><line x1="42.0" y1="10.0" x2="306.0" y2="10.0" stroke="#bdbdbd" stroke-width="0.8"/><text x="37.0" y="10.0" font-family="Poppins,sans-serif" font-size="9" font-weight="700" text-anchor="end" dominant-baseline="central" stroke="#fff" stroke-width="3" paint-order="stroke">400</text><line x1="42.0" y1="114.0" x2="312.0" y2="114.0" stroke="#000" stroke-width="2"/><line x1="42.0" y1="114.0" x2="42.0" y2="4.0" stroke="#000" stroke-width="2"/><text x="64.0" y="123.0" font-family="Poppins,sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" paint-order="stroke">Ene</text><text x="108.0" y="123.0" font-family="Poppins,sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" paint-order="stroke">Feb</text><text x="152.0" y="123.0" font-family="Poppins,sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" paint-order="stroke">Mar</text><text x="196.0" y="123.0" font-family="Poppins,sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" paint-order="stroke">Abr</text><text x="240.0" y="123.0" font-family="Poppins,sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" paint-order="stroke">May</text><text x="284.0" y="123.0" font-family="Poppins,sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="3" paint-order="stroke">Jun</text><polyline points="64.0,101.0 108.0,94.5 152.0,81.5 196.0,62.0 240.0,36.0 284.0,10.0" fill="none" stroke="#000" stroke-width="2.2"/><circle cx="64.0" cy="101.0" r="3.4" fill="#000"/><circle cx="108.0" cy="94.5" r="3.4" fill="#000"/><circle cx="152.0" cy="81.5" r="3.4" fill="#000"/><circle cx="196.0" cy="62.0" r="3.4" fill="#000"/><circle cx="240.0" cy="36.0" r="3.4" fill="#000"/><circle cx="284.0" cy="10.0" r="3.4" fill="#000"/><polyline points="64.0,23.0 108.0,36.0 152.0,55.5 196.0,75.0 240.0,94.5 284.0,107.5" fill="none" stroke="#000" stroke-width="2.2" stroke-dasharray="6,4"/><rect x="60.7" y="19.7" width="6.6" height="6.6" fill="#fff" stroke="#000" stroke-width="1.6"/><rect x="104.7" y="32.7" width="6.6" height="6.6" fill="#fff" stroke="#000" stroke-width="1.6"/><rect x="148.7" y="52.2" width="6.6" height="6.6" fill="#fff" stroke="#000" stroke-width="1.6"/><rect x="192.7" y="71.7" width="6.6" height="6.6" fill="#fff" stroke="#000" stroke-width="1.6"/><rect x="236.7" y="91.2" width="6.6" height="6.6" fill="#fff" stroke="#000" stroke-width="1.6"/><rect x="280.7" y="104.2" width="6.6" height="6.6" fill="#fff" stroke="#000" stroke-width="1.6"/><line x1="42" y1="139" x2="58" y2="139" stroke="#000" stroke-width="2.2"/><text x="62.0" y="139.0" font-family="Poppins,sans-serif" font-size="9.5" font-weight="700" text-anchor="start" dominant-baseline="central" stroke="#fff" stroke-width="3" paint-order="stroke">Helados</text><line x1="111.4" y1="139" x2="127.4" y2="139" stroke="#000" stroke-width="2.2" stroke-dasharray="5,3"/><text x="131.4" y="139.0" font-family="Poppins,sans-serif" font-size="9.5" font-weight="700" text-anchor="start" dominant-baseline="central" stroke="#fff" stroke-width="3" paint-order="stroke">Chocolate caliente</text></svg></div><div class="preg"><b>a)</b> ¿En qué meses se vendió más chocolate que helado? <span class="ln" style="width:170px"></span><br><b>b)</b> En junio, ¿cuántos helados más que chocolates se vendieron? <span class="cj md2"></span><br><b>c)</b> De enero a junio, los helados subieron <span class="cj md2"></span> y los chocolates bajaron <span class="cj md2"></span>.</div>
-  </div></div></div><div class="fin fin-justo"><span class="e">⭐</span><span>¡Muy bien!</span><span class="e">🏆</span></div><footer class="pie"><span>academiaesparta.es</span><span>Matemáticas · 5.º Primaria</span><span>Página 1 de 1</span></footer></section>
+  </div></div></div><div class="lema-pie">¡Estupendo!</div><div class="fin fin-justo"><span class="e">⭐</span><span>¡Muy bien!</span><span class="e">🏆</span></div><footer class="pie"><span>academiaesparta.es</span><span>Matemáticas · 5.º Primaria</span><span>Página 1 de 1</span></footer></section>
 </body>
 </html>

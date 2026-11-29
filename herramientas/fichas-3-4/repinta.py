@@ -56,7 +56,8 @@ MARCO = """
 # el interior antiguo, repintado (va DESPUÉS del CSS antiguo)
 INTERIOR = """
 .mz{font-family:'Nunito',sans-serif;color:#25302a;font-size:15px;line-height:1.6}
-.mz *:not(.ej-emo):not(.e){font-family:'Nunito',sans-serif!important}
+.mz *:not(.ej-emo):not(.e):not(.esquema-arbol):not(.esquema-arbol *){font-family:'Nunito',sans-serif!important}
+.mz .esquema-arbol,.mz .esquema-arbol *{font-family:'Courier New',monospace!important}
 .mz b,.mz strong{font-weight:800}
 /* títulos de ejercicio */
 .mz .seccion-titulo,.mz .pregunta-enunciado,.mz .ej-titulo,.mz .instruccion,.mz .ej-enunciado,.mz .problema-enunciado{font-size:17px!important;font-weight:700!important;
@@ -85,9 +86,21 @@ INTERIOR = """
 .mz .hueco-w{display:inline-block;min-width:70px;border-bottom:1.5px solid #6f8a78;height:1em;vertical-align:baseline}
 .mz .page-break{display:none!important}
 .mz .page-2-ref{display:none!important}
+.mz .mini-tipo-resp{height:auto!important;min-height:30px;padding:2px 8px}
+.mz .valor{top:-22px!important}.mz .grafico-eje-y{top:-30px!important}
+.mz :is(.oracion-item,.col-prompt,.campo):has(> :is(.inline-resp,.hueco-w):last-child){display:flex;align-items:baseline;gap:6px}
+.mz :is(.oracion-item,.col-prompt,.campo) > :is(.inline-resp,.hueco-w):last-child{flex:1}
+.mz .arg-grid{grid-template-columns:max-content 1fr!important}
+.mz .rima-cell{min-height:56px!important}
+.mz :is(.ej-block,.pregunta-bloque) th{background:#eef5f0!important;color:#1F3D2B!important}
+.mz .def-titulo{color:#2e7d4f!important;font-weight:800!important;text-transform:uppercase;letter-spacing:.6px}
+.mz .campo em strong{min-width:0!important}
 .mz table:not(.op-t):not(:has(tr.linea)) :is(td.vacio,td:empty){height:40px!important}
 .mz tr.linea td{border-top-color:#222!important}
-.mz [class*="caja"]:empty{border-color:#6f8a78!important}
+.mz [class*="caja"]:empty:not(.supcaja){border-color:#6f8a78!important}
+.mz .supcaja{border-color:#222!important}
+.mz .tdiv td:first-child{border-right-color:#222!important}
+.mz .r3 td.h{border-bottom-color:#222!important}
 .mz .supcaja{border-radius:3px!important}
 .pagina .mz :is(.problema-enunciado,.ej-enunciado,.nb) b{font-size:inherit!important}
 .mz .ej-enunciado:not(:has(> .num)){display:block!important}
@@ -109,13 +122,13 @@ INTERIOR = """
 .mz [class*="blank"]{border-bottom-width:1.5px!important}
 .mz .blank{min-width:60px}
 .mz .opciones{margin-bottom:14px!important}
-.mz table:not(.op-t):not(:has(tr.linea)) td{height:40px}
+
 .fin{display:flex;justify-content:center;align-items:center;gap:14px;font:700 24px Nunito,sans-serif;color:#1F3D2B;margin-top:14px}
 .fin .e{font-family:'Apple Color Emoji','Segoe UI Emoji',sans-serif;font-size:30px}
 """
 QUITAR_CSS = re.compile(r'(^|})\s*(html|body|\*|\.topbar|\.back-btn|\.print-btn|\.header|\.academia-nombre|\.ficha-ref|'
                         r'\.datos-alumno|\.dato|\.linea\b|\.separador|\.footer|@page|@media print)[^{]*\{[^}]*\}')
-INICIA = re.compile(r'^<\w+[^>]*class="[^"]*\b(seccion-titulo|pregunta-enunciado|ej-titulo|instruccion|pregunta-bloque|pregunta|preguntas-label|titulo-principal|ej-block|ej-enunciado|problema\d?|ej|ejemplo)(?![-\w])')
+INICIA = re.compile(r'^<\w+[^>]*class="[^"]*\b(seccion-titulo|pregunta-enunciado|ej-titulo|instruccion|pregunta-bloque|pregunta|preguntas-label|titulo-principal|ej-block|ej-enunciado|problema\d?|ej|ejemplo|mini-texto)(?![-\w])')
 
 
 EMOS = {  # emojis por tema (rotan por ejercicio)
@@ -256,9 +269,10 @@ def repinta(rel):
     b = re.sub(r'class="fin"', 'class="cierre-v"', b)
     viejo_css = re.sub(r'\.fin(?![-\w])', '.cierre-v', viejo_css)
     piezas = piezas_cuerpo(b)
-    lm = re.search(r'class="footer-msg"[^>]*>(.*?)</', b, re.S)
-    lema = _html.unescape(re.sub(r'<[^>]+>', '', lm.group(1))).strip() if lm else ''
-    if re.match(r'^[⭐🏆✨🌟]', lema) or re.search(r'buen trabajo|muy bien', lema, re.I): lema = ''
+    lemas = [_html.unescape(re.sub(r'<[^>]+>', '', x)).strip() for x in re.findall(r'class="footer-msg"[^>]*>(.*?)</', b, re.S)]
+    lemas = [x for x in lemas if x and not re.search(r'Ficha\s*\d+', x)]
+    lema = re.sub(r'^[^\wáéíóúÁÉÍÓÚñÑ¡¿«"]+', '', lemas[-1]).strip() if lemas else ''
+    if re.fullmatch(r'¡?(Buen trabajo|Bien hecho|Muy bien|Excelente trabajo|Sigue así|Así se hace)!?', lema, re.I): lema = ''
     partes = [p.strip() for p in ref.split('·')]
     asig = 'Matemáticas' if '/matematicas/' in rel else 'Lengua'
     tema = partes[-1] if partes else ''
@@ -267,7 +281,8 @@ def repinta(rel):
                'vocabulario-en-contexto': 'Vocabulario en contexto', 'velocidad-lectora': 'Velocidad lectora',
                'lectura-entonada': 'Lectura entonada', 'sustantivo': 'El sustantivo', 'adjetivo': 'El adjetivo',
                'verbo': 'El verbo', 'determinantes': 'Determinantes', 'familia-de-palabras': 'Familia de palabras',
-               'polisemia': 'Polisemia', 'ortografia': 'Ortografía'}
+               'polisemia': 'Polisemia', 'ortografia': 'Ortografía',
+               'mcm-y-mcd': 'mcm y mcd', 'fracciones-decimales-y-porcentajes': 'Fracciones, decimales y %'}
     nom = NOMBRES.get(rel.split('/')[-2])
     if not nom:   # el nombre bonito (con tildes) sale del ficha-ref; si no, de la carpeta
         cand = [x for x in partes[1:] if not re.search(r'Primaria|^\d|^Ficha\b|^Repaso', x)]
