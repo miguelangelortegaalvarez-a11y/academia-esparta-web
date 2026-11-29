@@ -116,6 +116,16 @@ def aplicar(src):
                     r'\1\2\3 fill="none" stroke="#000"', cuerpo)
     # en orden de aparición, para que figuras seguidas tengan colores distintos
     cuerpo = re.sub(r'<(?:polygon|rect|circle) [^>]*fill="none"\s+stroke="#000"[^>]*>', _figura, cuerpo)
+    # sin carita si el dibujo lleva más información (rayitas, grados, diagonales, letras, arcos):
+    # la cara la taparía
+    def sin_cara_si_info(m):
+        d = m.group(0)
+        if 'class="cara"' not in d: return d
+        resto = re.sub(r'<g class="cara".*?</g>', '', d, flags=re.S)
+        if re.search(r'<(?:line|path|polyline|text)\b', resto):
+            return re.sub(r'<g class="cara".*?</g>', '', d, flags=re.S)
+        return d
+    cuerpo = re.sub(r'<svg\b.*?</svg>', sin_cara_si_info, cuerpo, flags=re.S)
     # dibujos compuestos (casa, robot, mosaico: > 3 figuras en un mismo dibujo) → sin caritas
     cuerpo = re.sub(r'<svg\b.*?</svg>', lambda m: re.sub(r'<g class="cara".*?</g>', '', m.group(0), flags=re.S)
                     if m.group(0).count('class="geo"') > 3 else m.group(0), cuerpo, flags=re.S)

@@ -14,6 +14,13 @@ def aplicar(src):
     i = src.index('<body'); cab, cuerpo = src[:i], src[i:]
     def svg(m):
         n = [0]
+        g = m.group(0)
+        otros = [f for f in re.findall(r'<rect\b[^>]*fill="(#[0-9a-fA-F]{3,6})"', g) if f.lower() not in ('#d6d6d6', '#fff', '#ffffff')]
+        if len(otros) >= 2:   # dos series: un color por serie (y la leyenda igual)
+            g = g.replace('fill="#d6d6d6"', 'fill="#a9cdf5"')
+            oscuro = max(set(otros), key=otros.count)
+            g = g.replace(f'fill="{oscuro}"', 'fill="#f7a39b"')
+            return g.replace('font-family="sans-serif"', 'font-family="Nunito,sans-serif" font-weight="700"')
         def barra(t):
             f, b = PAL[n[0] % len(PAL)]; n[0] += 1
             return t.group(0).replace('fill="#d6d6d6"', f'fill="{f}"').replace('stroke="#000"', f'stroke="{b}"')

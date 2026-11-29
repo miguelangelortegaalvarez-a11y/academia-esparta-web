@@ -14,7 +14,7 @@ si falta, se recupera del historial: git show 70a804f:<ruta> > antiguas/<ruta>.
 Uso:  python3 herramientas/fichas-3-4/repinta.py recursos/primaria/<curso>/<asig>/.../<ficha>.html …
 Después: reparte.py (SIN --unir: aquí el enunciado no es .ej), mates2.py --medir (letra ≥15 px) y PDF.
 """
-import os, re, shutil, sys
+import html as _html, os, re, shutil, sys
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.abspath(os.path.join(AQUI, '..', '..'))
 sys.path.insert(0, os.path.join(RAIZ, 'herramientas', 'fichas-formato-nuevo'))
@@ -70,8 +70,10 @@ INTERIOR = """
 /* bordes: finos y gris verdoso en las CAJAS; las rayas con significado (cuentas, fracciones, cuadrículas) siguen oscuras */
 .mz :is([class*="box"],[class*="item"],[class*="caja"],[class*="bloque"],[class*="chip"],.opcion,.problema,table,th){border-color:#b9cdbf!important}
 .mz td{border-color:#9fb5a7!important}
-.mz :is(.barra,.res,.bar,.raya,.linea-op) {border-color:#222!important}
-.mz :is(.cuad .c,.barra-frac .celda,.celda){border-color:#555!important}
+.mz :is(.barra,.bar,.raya,.linea-op) {border-color:#222!important}
+.mz .res{border-top-color:#222!important}
+.mz :is(.cuad .c,.barra-frac .celda,.celda,.cel,.cuad100 .cc){border-color:#666!important}
+.mz .cuad100 .cc.on{background:#a9cdf5!important}
 .mz [class*="box"]:not([class*="recuerda"]),.mz [class*="bloque"],.mz [class*="item"]:not([class*="linea"]),.mz [class*="caja"],.mz .opcion,.mz [class*="chip"]{border-radius:10px}
 .mz [class*="linea"],.mz .ln{border-color:#6f8a78!important;border-bottom-width:1.5px!important}
 .mz .opcion,.mz [class*="chip"],.mz [class*="op-"]{background:#fff}
@@ -164,7 +166,7 @@ def bloques(cuerpo):
         if re.match(r'^<\w+[^>]*class="[^"]*page-2-header', t): out.append(t); pegar = True; continue
         if pegar:
             out[-1] += '\n' + t
-            pegar = not re.search(r'class="[^"]*(ej-enunciado|pregunta-enunciado|seccion-titulo|ej-titulo|esquema\b)', t)
+            pegar = not re.search(r'class="[^"]*(ej-enunciado|pregunta-enunciado|seccion-titulo|ej-titulo|esquema\b|preguntas-label|lectura-box)', t)
             continue
         caja = re.search(r'^<\w+[^>]*class="[^"]*(recuerda|def-box)', t)
         nuevo = (not out or INICIA.search(t[:200]) or caja
@@ -230,7 +232,7 @@ def repinta(rel):
     viejo_css = css_util(''.join(re.findall(r'<style[^>]*>(.*?)</style>', s, re.S)))
     b = s[s.index('<body'):]; b = b[b.index('>') + 1:b.rindex('</body>')]
     m = re.search(r'class="ficha-ref">(.*?)</span>', b, re.S)
-    ref = re.sub(r'<[^>]+>', '', m.group(1)).strip() if m else ''
+    ref = _html.unescape(re.sub(r'<[^>]+>', '', m.group(1))).strip() if m else ''
     piezas = piezas_cuerpo(b)
     partes = [p.strip() for p in ref.split('·')]
     asig = 'Matemáticas' if '/matematicas/' in rel else 'Lengua'
@@ -245,6 +247,7 @@ def repinta(rel):
     if not nom:   # el nombre bonito (con tildes) sale del ficha-ref; si no, de la carpeta
         cand = [x for x in partes[1:] if not re.search(r'Primaria|^\d|^Ficha\b|^Repaso', x)]
         nom = (cand[-1] if cand else rel.split('/')[-2].replace('-', ' ').capitalize()).split(' — ')[0]
+    nom = re.sub(r'\s*\(\d+\)$', '', nom or '')
     if nom and nom.lower().replace('el ', '') not in tema.lower():
         tema = nom + (' · Ficha de estudio' if 'estudio' in rel else '')
     tema_pill = nom or tema.split(' · ')[0]
