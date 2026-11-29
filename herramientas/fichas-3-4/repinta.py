@@ -252,6 +252,9 @@ def repinta(rel):
     b = s[s.index('<body'):]; b = b[b.index('>') + 1:b.rindex('</body>')]
     m = re.search(r'class="ficha-ref">(.*?)</span>', b, re.S)
     ref = _html.unescape(re.sub(r'<[^>]+>', '', m.group(1))).strip() if m else ''
+    # la ficha antigua puede usar la clase «fin» (choca con el «¡Muy bien!» y con reparte.py)
+    b = re.sub(r'class="fin"', 'class="cierre-v"', b)
+    viejo_css = re.sub(r'\.fin(?![-\w])', '.cierre-v', viejo_css)
     piezas = piezas_cuerpo(b)
     lm = re.search(r'class="footer-msg"[^>]*>(.*?)</', b, re.S)
     lema = _html.unescape(re.sub(r'<[^>]+>', '', lm.group(1))).strip() if lm else ''
