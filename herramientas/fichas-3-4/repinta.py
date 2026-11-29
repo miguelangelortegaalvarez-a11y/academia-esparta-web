@@ -72,13 +72,16 @@ INTERIOR = """
 .mz td{border-color:#9fb5a7!important}
 .mz :is(.barra,.res,.bar,.raya,.linea-op) {border-color:#222!important}
 .mz :is(.cuad .c,.barra-frac .celda,.celda){border-color:#555!important}
-.mz [class*="box"]:not([class*="recuerda"]),.mz [class*="bloque"],.mz [class*="item"],.mz [class*="caja"],.mz .opcion,.mz [class*="chip"]{border-radius:10px}
-.mz [class*="linea"],.mz .ln{border-color:#8fa597!important}
+.mz [class*="box"]:not([class*="recuerda"]),.mz [class*="bloque"],.mz [class*="item"]:not([class*="linea"]),.mz [class*="caja"],.mz .opcion,.mz [class*="chip"]{border-radius:10px}
+.mz [class*="linea"],.mz .ln{border-color:#6f8a78!important;border-bottom-width:1.5px!important}
 .mz .opcion,.mz [class*="chip"],.mz [class*="op-"]{background:#fff}
 /* textos de lectura */
 .mz [class*="texto"],.mz [class*="lectura"],.mz [class*="frag"]{line-height:1.75}
 .ej-blq{margin-bottom:20px}
 .pagina .mz svg:has(.geo){zoom:1!important}
+.mz .analisis-mini{grid-template-columns:repeat(2,max-content 1fr)!important;column-gap:8px!important;row-gap:8px!important}
+.mz .hueco-w{display:inline-block;min-width:70px;border-bottom:1.5px solid #6f8a78;height:1em;vertical-align:baseline}
+.mz .page-break{display:none!important}
 .pagina .mz .nota{font-size:11px!important;white-space:nowrap}
 .mz .reloj-item,.mz .frase-fila{min-width:0;flex-wrap:wrap}
 .mz .ej-emo{font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif!important;font-size:19px;line-height:1;flex:none}
@@ -98,7 +101,7 @@ INTERIOR = """
 """
 QUITAR_CSS = re.compile(r'(^|})\s*(html|body|\*|\.topbar|\.back-btn|\.print-btn|\.header|\.academia-nombre|\.ficha-ref|'
                         r'\.datos-alumno|\.dato|\.linea\b|\.separador|\.footer|@page|@media print)[^{]*\{[^}]*\}')
-INICIA = re.compile(r'^<\w+[^>]*class="[^"]*\b(seccion-titulo|pregunta-enunciado|ej-titulo|instruccion|pregunta-bloque|pregunta|preguntas-label|titulo-principal|ej-block|ej-enunciado|problema|ej|ejemplo)(?![-\w])')
+INICIA = re.compile(r'^<\w+[^>]*class="[^"]*\b(seccion-titulo|pregunta-enunciado|ej-titulo|instruccion|pregunta-bloque|pregunta|preguntas-label|titulo-principal|ej-block|ej-enunciado|problema\d?|ej|ejemplo)(?![-\w])')
 
 
 EMOS = {  # emojis por tema (rotan por ejercicio)
@@ -155,8 +158,14 @@ def guardar_antigua(rel):
 
 def bloques(cuerpo):
     """Un bloque = un ejercicio (enunciado + lo suyo) o una caja de teoría. La lectura va con su título."""
-    out = []
+    out = []; pegar = False
     for t in trozos_primer_nivel(cuerpo):
+        if 'class="page-break"' in t[:60]: continue
+        if re.match(r'^<\w+[^>]*class="[^"]*page-2-header', t): out.append(t); pegar = True; continue
+        if pegar:
+            out[-1] += '\n' + t
+            pegar = not re.search(r'class="[^"]*(ej-enunciado|pregunta-enunciado|seccion-titulo|ej-titulo|esquema\b)', t)
+            continue
         caja = re.search(r'^<\w+[^>]*class="[^"]*(recuerda|def-box)', t)
         nuevo = (not out or INICIA.search(t[:200]) or caja
                  or re.search(r'^<\w+[^>]*class="[^"]*(recuerda|def-box)', out[-1]))
@@ -199,6 +208,14 @@ def piezas_cuerpo(b):
         if re.search(r'(?<![\w-])(topbar|header|separador|footer)(?![\w-])', cls) or t.startswith('<hr') or t.startswith('<script'): continue
         if cls.split()[:1] and cls.split()[0] in ('wrapper', 'contenedor', 'ficha', 'preguntas-lista', 'preguntas', 'ejercicios', 'problemas'):
             inner = t[t.index('>') + 1:t.rindex('<')]; out += piezas_cuerpo(inner); continue
+        # un ejercicio con una lista de problemas dentro: enunciado + cada problema por separado
+        if re.match(r'^<div class="ej-block', t) and re.search(r'<div class="problemas\d?"', t):
+            inner = t[t.index('>') + 1:t.rindex('<')]
+            for x in trozos_primer_nivel(inner):
+                if re.match(r'<div class="problemas\d?"', x):
+                    out += trozos_primer_nivel(x[x.index('>') + 1:x.rindex('<')])
+                else: out.append(x)
+            continue
         out.append(t)
     return out
 
@@ -237,6 +254,7 @@ def repinta(rel):
     blq = ''.join(f'<div class="ej-blq"><div class="mz">{x}</div></div>' for x in bloques('\n'.join(piezas)))
     MATES[0] = '/matematicas/' in rel
     blq = emojis(blq, carpeta)
+    blq = re.sub(r'(?<![_\w>])_{3,}(?![_\w])', '<span class="hueco-w"></span>', blq)
     fin = '<div class="fin"><span class="e">⭐</span><span>¡Muy bien!</span><span class="e">🏆</span></div>'
     pagina = (f'<section class="pagina"><header class="banda"><div><img class="banda-logo" src="{R}img-fichas/logo-esparta.png" '
               f'alt="Academia Esparta"><div class="banda-lema">El esfuerzo de hoy es el éxito de mañana</div></div>'

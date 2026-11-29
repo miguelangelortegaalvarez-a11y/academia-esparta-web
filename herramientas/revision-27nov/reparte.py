@@ -71,7 +71,7 @@ def repartir(rel):
     for i, (p, h) in enumerate(zip(piezas, hs)):
         cont = not isinstance(p, str) and p['k'] > 0 and pags[-1] and not isinstance(pags[-1][-1], str) and pags[-1][-1]['id'] == p['id']
         h_ef = h - 30 if cont else h
-        solo_enun = isinstance(p, str) and 'ej-enunciado' in p and 'ej-blq' in p and not re.search(REJ, p)
+        solo_enun = isinstance(p, str) and h < 80 and 'ej-enunciado' in p and 'ej-blq' in p and not re.search(REJ, p)
         sig_h = hs[i + 1] if solo_enun and i + 1 < len(hs) else 0
         if y + h_ef + sig_h > cap and pags[-1]: pags.append([]); y = 0; h_ef = h
         pags[-1].append(p); y += h_ef
