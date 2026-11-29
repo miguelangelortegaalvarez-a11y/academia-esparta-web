@@ -84,6 +84,12 @@ INTERIOR = """
 .mz .analisis-mini{grid-template-columns:repeat(2,max-content 1fr)!important;column-gap:8px!important;row-gap:8px!important}
 .mz .hueco-w{display:inline-block;min-width:70px;border-bottom:1.5px solid #6f8a78;height:1em;vertical-align:baseline}
 .mz .page-break{display:none!important}
+.mz .page-2-ref{display:none!important}
+.mz td.vacio,.mz td:empty{height:40px!important}
+.mz tbody tr:only-child td.vacio{height:110px!important}
+.mz .pregunta-enunciado:not(:has(> .num)){display:block!important}
+.mz .pregunta-enunciado{margin-top:16px!important}
+.mz .linea-resp:not(:empty){height:auto!important;border-bottom:0!important;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-end}
 .pagina .mz .nota{font-size:11px!important;white-space:nowrap}
 .mz .reloj-item,.mz .frase-fila{min-width:0;flex-wrap:wrap}
 .mz .ej-emo{font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif!important;font-size:19px;line-height:1;flex:none}
@@ -118,6 +124,7 @@ MATES = [False]
 
 def emojis(html, tema):
     """Un emoji detrás del número de cada enunciado (como en 1º-2º)."""
+    html = re.sub(r'<div class="preguntas-label">\s*(\d+)\.\s*', r'<div class="pregunta-enunciado"><span class="num">\1.</span> ', html)
     lista = [c for c in re.findall(r'\X', ''.join(lista))] if False else _graf(EMOS.get(tema) or ('🔢✏️🧮🎯⭐📐' if MATES[0] else '✏️📖🎯⭐🧩💡'))
     n = [0]
     def pon(m):
@@ -210,6 +217,12 @@ def piezas_cuerpo(b):
         if re.search(r'(?<![\w-])(topbar|header|separador|footer)(?![\w-])', cls) or t.startswith('<hr') or t.startswith('<script'): continue
         if cls.split()[:1] and cls.split()[0] in ('wrapper', 'contenedor', 'ficha', 'preguntas-lista', 'preguntas', 'ejercicios', 'problemas'):
             inner = t[t.index('>') + 1:t.rindex('<')]; out += piezas_cuerpo(inner); continue
+        # <div> sin clase que envuelve una pregunta o la lista de preguntas: abrirlo
+        if re.match(r'^<div>', t):
+            inner = t[t.index('>') + 1:t.rindex('<')]
+            hijos = trozos_primer_nivel(inner)
+            if hijos and re.match(r'^<\w+[^>]*class="[^"]*(pregunta-enunciado|preguntas-label)', hijos[0].strip()):
+                out += hijos; continue
         # un ejercicio con una lista de problemas dentro: enunciado + cada problema por separado
         if re.match(r'^<div class="ej-block', t) and re.search(r'<div class="problemas\d?"', t):
             inner = t[t.index('>') + 1:t.rindex('<')]
@@ -257,7 +270,8 @@ def repinta(rel):
     blq = ''.join(f'<div class="ej-blq"><div class="mz">{x}</div></div>' for x in bloques('\n'.join(piezas)))
     MATES[0] = '/matematicas/' in rel
     blq = emojis(blq, carpeta)
-    blq = re.sub(r'(?<![_\w>])_{3,}(?![_\w])', '<span class="hueco-w"></span>', blq)
+    blq = re.sub(r'(?<![_\w])_{3,}(?![_\w])', lambda m: f'<span class="hueco-w" style="min-width:{min(320, max(70, len(m.group(0)) * 9))}px"></span>', blq)
+    blq = re.sub(r'(<[^>]*class="[^"]*tipo-badge[^"]*"[^>]*>.*?)\s*·\s*Ficha\s*\d+', r'\1', blq, flags=re.S)
     fin = '<div class="fin"><span class="e">⭐</span><span>¡Muy bien!</span><span class="e">🏆</span></div>'
     pagina = (f'<section class="pagina"><header class="banda"><div><img class="banda-logo" src="{R}img-fichas/logo-esparta.png" '
               f'alt="Academia Esparta"><div class="banda-lema">El esfuerzo de hoy es el éxito de mañana</div></div>'

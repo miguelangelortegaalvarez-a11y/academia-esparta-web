@@ -191,8 +191,10 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
 /* bordes: finos y gris verdoso en las CAJAS; las rayas con significado (cuentas, fracciones, cuadrículas) siguen oscuras */
 .mz :is([class*="box"],[class*="item"],[class*="caja"],[class*="bloque"],[class*="chip"],.opcion,.problema,table,th){border-color:#b9cdbf!important}
 .mz td{border-color:#9fb5a7!important}
-.mz :is(.barra,.res,.bar,.raya,.linea-op) {border-color:#222!important}
-.mz :is(.cuad .c,.barra-frac .celda,.celda){border-color:#555!important}
+.mz :is(.barra,.bar,.raya,.linea-op) {border-color:#222!important}
+.mz .res{border-top-color:#222!important}
+.mz :is(.cuad .c,.barra-frac .celda,.celda,.cel,.cuad100 .cc){border-color:#666!important}
+.mz .cuad100 .cc.on{background:#a9cdf5!important}
 .mz [class*="box"]:not([class*="recuerda"]),.mz [class*="bloque"],.mz [class*="item"]:not([class*="linea"]),.mz [class*="caja"],.mz .opcion,.mz [class*="chip"]{border-radius:10px}
 .mz [class*="linea"],.mz .ln{border-color:#6f8a78!important;border-bottom-width:1.5px!important}
 .mz .opcion,.mz [class*="chip"],.mz [class*="op-"]{background:#fff}
@@ -225,7 +227,8 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
 <style id="geocolor">.mz svg:has(.geo){zoom:1.4;overflow:visible}.geo{stroke-width:3px;stroke-linejoin:round;filter:drop-shadow(1.5px 2px 0 rgba(0,0,0,.16))}</style>
 <style id="mates2-fijo">
 .m2l-c,.m2l-d,.m2l-u{font:800 1.3em 'Nunito',sans-serif;font-variation-settings:normal}
-.m2l-c{color:#2e8b57}.m2l-d{color:#d64541}.m2l-u{color:#2f6fd6}
+.m2l-c{color:#2e8b57}.m2l-d{color:#d64541}.m2l-u{color:#2f6fd6}.m2l-um{color:#7e22ce}.m2l-dm{color:#c2410c}.m2l-cm{color:#a8701a}
+.m2l-um,.m2l-dm,.m2l-cm{font:800 1.3em 'Nunito',sans-serif;font-variation-settings:normal}
 </style>
 <style id="mates2-auto">
 .pagina .desc{font-size:15.0px!important}
@@ -248,7 +251,7 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
 <h1 class="tipo-badge">🔷 Regular o irregular · Las diagonales</h1></div></div><div class="ej-blq"><div class="mz"><div class="recuerda">
     <div class="recuerda-titulo">💡 RECUERDA</div>
     <div class="rec-cards">
-      <div class="rec-card"><span class="nom">Regular</span><svg class="psvg" viewBox="0 0 50 49" style="width:50px;height:49px"><polygon class="geo" points="25.1,8.0 8.0,20.4 14.5,40.6 35.7,40.6 42.2,20.4" fill="#f7a39b" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round"/><g class="cara" pointer-events="none"><circle cx="18.6" cy="23.4" r="3.3" fill="#fff" stroke="#333" stroke-width=".6"/><circle cx="31.6" cy="23.4" r="3.3" fill="#fff" stroke="#333" stroke-width=".6"/><circle cx="19.1" cy="23.7" r="1.6" fill="#222"/><circle cx="32.1" cy="23.7" r="1.6" fill="#222"/><path d="M19.9,29.6 Q25.1,34.8 30.3,29.6" fill="none" stroke="#333" stroke-width="1.6" stroke-linecap="round"/></g><line x1="18.9" y1="17.5" x2="14.2" y2="11.0" stroke="#000" stroke-width="1.6"/><line x1="15.1" y1="29.3" x2="7.5" y2="31.7" stroke="#000" stroke-width="1.6"/><line x1="25.1" y1="36.6" x2="25.1" y2="44.6" stroke="#000" stroke-width="1.6"/><line x1="35.2" y1="29.3" x2="42.8" y2="31.7" stroke="#000" stroke-width="1.6"/><line x1="31.3" y1="17.5" x2="36.0" y2="11.0" stroke="#000" stroke-width="1.6"/></svg><span class="desc">todos los lados iguales y todos los ángulos iguales</span></div>
+      <div class="rec-card"><span class="nom">Regular</span><svg class="psvg" viewBox="0 0 50 49" style="width:50px;height:49px"><polygon class="geo" points="25.1,8.0 8.0,20.4 14.5,40.6 35.7,40.6 42.2,20.4" fill="#f7a39b" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round"/><line x1="18.9" y1="17.5" x2="14.2" y2="11.0" stroke="#000" stroke-width="1.6"/><line x1="15.1" y1="29.3" x2="7.5" y2="31.7" stroke="#000" stroke-width="1.6"/><line x1="25.1" y1="36.6" x2="25.1" y2="44.6" stroke="#000" stroke-width="1.6"/><line x1="35.2" y1="29.3" x2="42.8" y2="31.7" stroke="#000" stroke-width="1.6"/><line x1="31.3" y1="17.5" x2="36.0" y2="11.0" stroke="#000" stroke-width="1.6"/></svg><span class="desc">todos los lados iguales y todos los ángulos iguales</span></div>
       <div class="rec-card"><span class="nom">Irregular</span><svg class="psvg" viewBox="0 0 60 42" style="width:60px;height:42px"><polygon class="geo" points="8.0,8.0 52.0,8.0 52.0,34.0 8.0,34.0" fill="#b4e2ad" stroke="#3d8a37" stroke-width="2.2" stroke-linejoin="round"/><g class="cara" pointer-events="none"><circle cx="24.8" cy="18.9" r="2.6" fill="#fff" stroke="#333" stroke-width=".6"/><circle cx="35.2" cy="18.9" r="2.6" fill="#fff" stroke="#333" stroke-width=".6"/><circle cx="25.2" cy="19.2" r="1.3" fill="#222"/><circle cx="35.6" cy="19.2" r="1.3" fill="#222"/><path d="M25.8,23.9 Q30.0,28.0 34.2,23.9" fill="none" stroke="#333" stroke-width="1.6" stroke-linecap="round"/></g></svg><span class="desc">sus lados o sus ángulos NO son todos iguales</span></div>
       <div class="rec-card" style="text-align:left;padding:5px 8px"><span class="nom" style="text-align:center">Diagonales</span><span class="desc" style="line-height:1.25">Une dos vértices <b>no seguidos</b>. Desde cada vértice salen diagonales a todos los demás menos a sus 2 vecinos.</span></div>
     </div>

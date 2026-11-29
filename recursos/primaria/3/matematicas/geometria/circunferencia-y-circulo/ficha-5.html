@@ -147,15 +147,26 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
 /* bordes: finos y gris verdoso en las CAJAS; las rayas con significado (cuentas, fracciones, cuadrículas) siguen oscuras */
 .mz :is([class*="box"],[class*="item"],[class*="caja"],[class*="bloque"],[class*="chip"],.opcion,.problema,table,th){border-color:#b9cdbf!important}
 .mz td{border-color:#9fb5a7!important}
-.mz :is(.barra,.res,.bar,.raya,.linea-op) {border-color:#222!important}
-.mz :is(.cuad .c,.barra-frac .celda,.celda){border-color:#555!important}
-.mz [class*="box"]:not([class*="recuerda"]),.mz [class*="bloque"],.mz [class*="item"],.mz [class*="caja"],.mz .opcion,.mz [class*="chip"]{border-radius:10px}
-.mz [class*="linea"],.mz .ln{border-color:#8fa597!important}
+.mz :is(.barra,.bar,.raya,.linea-op) {border-color:#222!important}
+.mz .res{border-top-color:#222!important}
+.mz :is(.cuad .c,.barra-frac .celda,.celda,.cel,.cuad100 .cc){border-color:#666!important}
+.mz .cuad100 .cc.on{background:#a9cdf5!important}
+.mz [class*="box"]:not([class*="recuerda"]),.mz [class*="bloque"],.mz [class*="item"]:not([class*="linea"]),.mz [class*="caja"],.mz .opcion,.mz [class*="chip"]{border-radius:10px}
+.mz [class*="linea"],.mz .ln{border-color:#6f8a78!important;border-bottom-width:1.5px!important}
 .mz .opcion,.mz [class*="chip"],.mz [class*="op-"]{background:#fff}
 /* textos de lectura */
 .mz [class*="texto"],.mz [class*="lectura"],.mz [class*="frag"]{line-height:1.75}
 .ej-blq{margin-bottom:20px}
 .pagina .mz svg:has(.geo){zoom:1!important}
+.mz .analisis-mini{grid-template-columns:repeat(2,max-content 1fr)!important;column-gap:8px!important;row-gap:8px!important}
+.mz .hueco-w{display:inline-block;min-width:70px;border-bottom:1.5px solid #6f8a78;height:1em;vertical-align:baseline}
+.mz .page-break{display:none!important}
+.mz .page-2-ref{display:none!important}
+.mz td.vacio,.mz td:empty{height:40px!important}
+.mz tbody tr:only-child td.vacio{height:110px!important}
+.mz .pregunta-enunciado:not(:has(> .num)){display:block!important}
+.mz .pregunta-enunciado{margin-top:16px!important}
+.mz .linea-resp:not(:empty){height:auto!important;border-bottom:0!important;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-end}
 .pagina .mz .nota{font-size:11px!important;white-space:nowrap}
 .mz .reloj-item,.mz .frase-fila{min-width:0;flex-wrap:wrap}
 .mz .ej-emo{font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif!important;font-size:19px;line-height:1;flex:none}
@@ -177,7 +188,8 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
 <style id="relojes-color">svg[class^="reloj"] text,svg.xm-reloj text{font-variation-settings:normal;font-weight:800}</style>
 <style id="mates2-fijo">
 .m2l-c,.m2l-d,.m2l-u{font:800 1.3em 'Nunito',sans-serif;font-variation-settings:normal}
-.m2l-c{color:#2e8b57}.m2l-d{color:#d64541}.m2l-u{color:#2f6fd6}
+.m2l-c{color:#2e8b57}.m2l-d{color:#d64541}.m2l-u{color:#2f6fd6}.m2l-um{color:#7e22ce}.m2l-dm{color:#c2410c}.m2l-cm{color:#a8701a}
+.m2l-um,.m2l-dm,.m2l-cm{font:800 1.3em 'Nunito',sans-serif;font-variation-settings:normal}
 </style>
 <style id="mates2-auto">
 .pagina .ej-block b{font-size:15.0px!important}
@@ -192,6 +204,8 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
 .pagina .txt{font-size:15.0px!important}
 .pagina .vf-pill{font-size:15.0px!important}
 </style>
+<style>.fin.fin-justo{margin-top:0!important;line-height:1.15}</style>
+<style id="compacta">.ej-blq{margin-bottom:10px!important}.mz .lectura-box,.mz .lectura-box *{line-height:1.55!important}</style>
 </head>
 <body>
 <div class="topbar"><a class="back-btn" href="../../../../../../materiales.html">← Volver</a><a class="pdf-btn" href="circunferencia-y-circulo-ficha-5-3-primaria.pdf" target="_blank" rel="noopener" data-umami-event="pdf-ficha">📄 Descargar PDF para imprimir</a></div>
@@ -211,9 +225,9 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
   </div></div></div><div class="ej-blq"><div class="mz"><div class="ej-block">
     <div class="ej-enunciado"><span class="num">3</span><span class="ej-emo">🧮</span><span class="txt-flex"><b>Rodea</b> solo los objetos que tienen forma de <b>circunferencia o círculo</b>.</span></div>
     <div class="fig-fila"><div class="fig-it"><svg class="csvg" viewBox="0 0 100 100" style="width:76px;height:76px"><circle cx="50" cy="50" r="34" fill="none" stroke="#000" stroke-width="2.4"/><circle cx="50" cy="50" r="2" fill="#000"/><line x1="50" y1="50" x2="50" y2="26" stroke="#000" stroke-width="2.4"/><line x1="50" y1="50" x2="70" y2="50" stroke="#000" stroke-width="2.4"/><line x1="84.0" y1="50.0" x2="80.0" y2="50.0" stroke="#000" stroke-width="1.4"/><line x1="79.4" y1="33.0" x2="76.0" y2="35.0" stroke="#000" stroke-width="1.4"/><line x1="67.0" y1="20.6" x2="65.0" y2="24.0" stroke="#000" stroke-width="1.4"/><line x1="50.0" y1="16.0" x2="50.0" y2="20.0" stroke="#000" stroke-width="1.4"/><line x1="33.0" y1="20.6" x2="35.0" y2="24.0" stroke="#000" stroke-width="1.4"/><line x1="20.6" y1="33.0" x2="24.0" y2="35.0" stroke="#000" stroke-width="1.4"/><line x1="16.0" y1="50.0" x2="20.0" y2="50.0" stroke="#000" stroke-width="1.4"/><line x1="20.6" y1="67.0" x2="24.0" y2="65.0" stroke="#000" stroke-width="1.4"/><line x1="33.0" y1="79.4" x2="35.0" y2="76.0" stroke="#000" stroke-width="1.4"/><line x1="50.0" y1="84.0" x2="50.0" y2="80.0" stroke="#000" stroke-width="1.4"/><line x1="67.0" y1="79.4" x2="65.0" y2="76.0" stroke="#000" stroke-width="1.4"/><line x1="79.4" y1="67.0" x2="76.0" y2="65.0" stroke="#000" stroke-width="1.4"/></svg><span class="et" style="font-size:10px;font-weight:700">reloj</span></div><div class="fig-it"><svg class="csvg" viewBox="0 0 100 100" style="width:76px;height:76px"><rect x="20" y="18" width="60" height="64" fill="none" stroke="#000" stroke-width="2.4"/><line x1="50" y1="18" x2="50" y2="82" stroke="#000" stroke-width="2"/><line x1="20" y1="50" x2="80" y2="50" stroke="#000" stroke-width="2"/></svg><span class="et" style="font-size:10px;font-weight:700">ventana</span></div><div class="fig-it"><svg class="csvg" viewBox="0 0 100 100" style="width:76px;height:76px"><circle cx="50" cy="50" r="34" fill="none" stroke="#000" stroke-width="2.4"/><circle cx="50" cy="50" r="8" fill="none" stroke="#000" stroke-width="2.4"/><circle cx="50" cy="50" r="2" fill="#000"/><line x1="58.0" y1="50.0" x2="84.0" y2="50.0" stroke="#000" stroke-width="2"/><line x1="55.7" y1="44.3" x2="74.0" y2="26.0" stroke="#000" stroke-width="2"/><line x1="50.0" y1="42.0" x2="50.0" y2="16.0" stroke="#000" stroke-width="2"/><line x1="44.3" y1="44.3" x2="26.0" y2="26.0" stroke="#000" stroke-width="2"/><line x1="42.0" y1="50.0" x2="16.0" y2="50.0" stroke="#000" stroke-width="2"/><line x1="44.3" y1="55.7" x2="26.0" y2="74.0" stroke="#000" stroke-width="2"/><line x1="50.0" y1="58.0" x2="50.0" y2="84.0" stroke="#000" stroke-width="2"/><line x1="55.7" y1="55.7" x2="74.0" y2="74.0" stroke="#000" stroke-width="2"/></svg><span class="et" style="font-size:10px;font-weight:700">rueda</span></div><div class="fig-it"><svg class="csvg" viewBox="0 0 100 100" style="width:76px;height:76px"><rect x="22" y="24" width="56" height="52" rx="3" fill="none" stroke="#000" stroke-width="2.4"/><line x1="50" y1="24" x2="50" y2="76" stroke="#000" stroke-width="2"/></svg><span class="et" style="font-size:10px;font-weight:700">libro</span></div><div class="fig-it"><svg class="csvg" viewBox="0 0 100 100" style="width:76px;height:76px"><circle cx="50" cy="50" r="36" fill="none" stroke="#000" stroke-width="2.4"/><circle cx="50" cy="50" r="26" fill="none" stroke="#000" stroke-width="2.4"/></svg><span class="et" style="font-size:10px;font-weight:700">plato</span></div><div class="fig-it"><svg class="csvg" viewBox="0 0 100 100" style="width:76px;height:76px"><polygon points="50,20 80,76 20,76" fill="none" stroke="#000" stroke-width="2.4"/></svg><span class="et" style="font-size:10px;font-weight:700">señal</span></div></div>
-  </div></div></div><footer class="pie"><span>academiaesparta.es</span><span>Matemáticas · 3.º Primaria</span><span>Página 1 de 2</span></footer></section><section class="pagina"><header class="banda"><div><img class="banda-logo" src="../../../../../../img-fichas/logo-esparta.png" alt="Academia Esparta"><div class="banda-lema">El esfuerzo de hoy es el éxito de mañana</div></div><div class="banda-d"><span class="pill">Matemáticas · Trazar con el compás</span><span class="banda-c">3.º Primaria · Matemáticas</span></div></header><div class="datos"><span>Nombre: <i></i></span><span>Fecha: <i></i></span></div><div class="rotulo"><span>Trazar con el compás</span><b></b></div><div class="ej-blq"><div class="mz"><div class="ej-block">
+  </div></div></div><div class="ej-blq"><div class="mz"><div class="ej-block">
     <div class="ej-enunciado"><span class="num">4</span><span class="ej-emo">🎯</span><span class="txt-flex">Rodea <b>V</b> o <b>F</b>.</span></div>
     <div class="vf-lista"><div class="vf-item"><span class="vf-pill">V</span><span class="vf-pill">F</span><span class="txt">El compás sirve para dibujar circunferencias.</span></div><div class="vf-item"><span class="vf-pill">V</span><span class="vf-pill">F</span><span class="txt">La punta del compás se clava en el centro.</span></div><div class="vf-item"><span class="vf-pill">V</span><span class="vf-pill">F</span><span class="txt">Si abrimos más el compás, la circunferencia es más pequeña.</span></div></div>
-  </div></div></div><div class="fin"><span class="e">⭐</span><span>¡Muy bien!</span><span class="e">🏆</span></div><footer class="pie"><span>academiaesparta.es</span><span>Matemáticas · 3.º Primaria</span><span>Página 2 de 2</span></footer></section>
+  </div></div></div><div class="fin fin-justo"><span class="e">⭐</span><span>¡Muy bien!</span><span class="e">🏆</span></div><footer class="pie"><span>academiaesparta.es</span><span>Matemáticas · 3.º Primaria</span><span>Página 1 de 1</span></footer></section>
 </body>
 </html>
