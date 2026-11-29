@@ -184,6 +184,8 @@ def aplicar(rel, todos=None):
     if 'id="extras56"' in s:
         s = quitar(s)
     nums = [int(x) for x in re.findall(r'<span class="num">(\d+)\.</span>', s)]
+    # si la ficha numera problemas sueltos (1., 2., 3., 4.), el ejercicio nuevo sigue después del último
+    nums += [int(x) for x in re.findall(r'class="problema-num">(\d+)\.<', s)]
     n = max(nums) + 1
     html = (todos or EXTRAS)[rel](n)
     ult = s.rfind('<section class="pagina">')
