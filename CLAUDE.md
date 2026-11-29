@@ -31,10 +31,10 @@ Al abrir, **solo este fichero**. Lo de fichas se lee cuando Miguel pide algo de 
 |---|---|---|---|
 | 1º | 92 | 71 | ✅ **Nuevo** (página + PDF, ligada Playwrite) |
 | 2º | 130 | 131 | ✅ **Nuevo** (página + PDF, ligada más suave) |
-| 3º | 79 | 198 | Piloto nuevo en **6** (Nunito); las otras 271 en formato antiguo — **aparcado** |
-| 4º | 108 | 198 | Antiguo |
-| 5º | 150 | 204 | Antiguo |
-| 6º | 150 | 114 (19/34) | Antiguo — Mates **parado** desde el 27-sep |
+| 3º | 79 | 198 | ✅ **Nuevo** (Nunito, página + PDF, 29-nov-2026) |
+| 4º | 108 | 198 | ✅ **Nuevo** (Nunito, 29-nov-2026) |
+| 5º | 150 | 204 | ✅ **Nuevo** (Nunito, 29-nov-2026) |
+| 6º | 150 | 114 (19/34) | ✅ **Nuevo** (Nunito, 29-nov-2026) — Mates con 15 sub-bloques sin hacer |
 
 Además: 1º ESO Mates solo álgebra (4 páginas) · blog con 9 artículos · servicios Logopedia, Psicología, Quiénes somos.
 
@@ -138,7 +138,7 @@ Template aprobado **26 abril 2026** — no variar tamaños ni márgenes.
 ## Roadmap
 
 ### Prioridad alta
-1. **Formato nuevo en 3º** — 271 fichas aparcadas. Propuesta sin decidir: «repintado» por programa con muestra variada de 5-6 fichas, Lengua primero. Luego 4º.
+1. **Decisiones dudosas del repintado 3º-6º** (noche 28→29-nov, todo subido y auditado con `herramientas/fichas-3-4/repinta.py`): repasarlas con Miguel — memoria `decisiones_noche_29nov` y `project_noche_3_a_6`.
 2. **6º de Mates** — 15 sub-bloques sin hacer. Decidir con Miguel si se sigue y en qué formato (`mates-6.md`).
 
 ### Prioridad media — más adelante
