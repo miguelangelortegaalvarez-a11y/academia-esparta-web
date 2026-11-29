@@ -21,11 +21,14 @@ def reloj(m):
         a = re.sub(r'stroke="#(?:000|1a1a1a)"', f'stroke="{BORDE}"', a)
         return re.sub(r'stroke-width="[\d.]+"', 'stroke-width="4"', a)
     d = re.sub(r'<circle\b[^>]*/?>', esfera, d)
+    desde = lambda a: f'x1="{cx}"' in a or f'x1="{float(cx):g}"' in a
+    anchos = [float((re.search(r'stroke-width="([\d.]+)"', l) or [0, 2.5])[1]) for l in re.findall(r'<line\b[^>]*/?>', d) if desde(l)]
+    gruesa = max(anchos) if anchos else 99
     def aguja(t):
         a = t.group(0)
-        if f'x1="{cx}"' not in a and f'x1="{float(cx):g}"' not in a: return a
+        if not desde(a): return a
         w = float((re.search(r'stroke-width="([\d.]+)"', a) or [0, 2.5])[1])
-        col = HORA if w >= 3.5 else MIN
+        col = HORA if (w >= gruesa and len(set(anchos)) > 1) or (len(set(anchos)) == 1 and w >= 3.5) else MIN
         return re.sub(r'stroke="#(?:000|1a1a1a)"', f'stroke="{col}"', a)
     d = re.sub(r'<line\b[^>]*/?>', aguja, d)
     d = d.replace('font-family="sans-serif"', 'font-family="Nunito,sans-serif"')

@@ -67,8 +67,11 @@ INTERIOR = """
 .mz [class*="recuerda"][class*="box"],.mz .def-box,.mz .recuerda,.mz .ficha-estudio-box,.mz .teoria-box{
   background:#eef5f0!important;border:0!important;border-left:6px solid #2e7d4f!important;border-radius:0 12px 12px 0!important;padding:10px 16px!important}
 .mz [class*="recuerda-titulo"],.mz .def-cabecera{color:#2e7d4f!important;font-weight:800!important;text-transform:uppercase;letter-spacing:.6px;font-size:13px!important}
-/* bordes: finos y gris verdoso, nada de negro */
-.mz *{border-color:#b9cdbf!important}
+/* bordes: finos y gris verdoso en las CAJAS; las rayas con significado (cuentas, fracciones, cuadrículas) siguen oscuras */
+.mz :is([class*="box"],[class*="item"],[class*="caja"],[class*="bloque"],[class*="chip"],.opcion,.problema,table,th){border-color:#b9cdbf!important}
+.mz td{border-color:#9fb5a7!important}
+.mz :is(.barra,.res,.bar,.raya,.linea-op) {border-color:#222!important}
+.mz :is(.cuad .c,.barra-frac .celda,.celda){border-color:#555!important}
 .mz [class*="box"]:not([class*="recuerda"]),.mz [class*="bloque"],.mz [class*="item"],.mz [class*="caja"],.mz .opcion,.mz [class*="chip"]{border-radius:10px}
 .mz [class*="linea"],.mz .ln{border-color:#8fa597!important}
 .mz .opcion,.mz [class*="chip"],.mz [class*="op-"]{background:#fff}
@@ -76,6 +79,7 @@ INTERIOR = """
 .mz [class*="texto"],.mz [class*="lectura"],.mz [class*="frag"]{line-height:1.75}
 .ej-blq{margin-bottom:20px}
 .pagina .mz svg:has(.geo){zoom:1!important}
+.pagina .mz .nota{font-size:11px!important;white-space:nowrap}
 .mz .reloj-item,.mz .frase-fila{min-width:0;flex-wrap:wrap}
 .mz .ej-emo{font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif!important;font-size:19px;line-height:1;flex:none}
 .mz .frag-respuesta{margin-top:10px!important}
@@ -94,7 +98,7 @@ INTERIOR = """
 """
 QUITAR_CSS = re.compile(r'(^|})\s*(html|body|\*|\.topbar|\.back-btn|\.print-btn|\.header|\.academia-nombre|\.ficha-ref|'
                         r'\.datos-alumno|\.dato|\.linea\b|\.separador|\.footer|@page|@media print)[^{]*\{[^}]*\}')
-INICIA = re.compile(r'^<\w+[^>]*class="[^"]*\b(seccion-titulo|pregunta-enunciado|ej-titulo|instruccion|pregunta-bloque|pregunta|preguntas-label|titulo-principal|ej-block|ej-enunciado|problema|ej)\b')
+INICIA = re.compile(r'^<\w+[^>]*class="[^"]*\b(seccion-titulo|pregunta-enunciado|ej-titulo|instruccion|pregunta-bloque|pregunta|preguntas-label|titulo-principal|ej-block|ej-enunciado|problema|ej)(?![-\w])')
 
 
 EMOS = {  # emojis por tema (rotan por ejercicio)
@@ -156,7 +160,8 @@ def bloques(cuerpo):
         caja = re.search(r'^<\w+[^>]*class="[^"]*(recuerda|def-box)', t)
         nuevo = (not out or INICIA.search(t[:200]) or caja
                  or re.search(r'^<\w+[^>]*class="[^"]*(recuerda|def-box)', out[-1]))
-        if nuevo: out.append(t)
+        sola = out and re.match(r'^<\w+[^>]*class="[^"]*(tipo-badge|lectura-label|titulo-principal)', out[-1]) and out[-1].count('<div') <= 1
+        if nuevo and not sola: out.append(t)
         else: out[-1] += '\n' + t
     return out
 
@@ -192,7 +197,7 @@ def piezas_cuerpo(b):
     for t in trozos_primer_nivel(b):
         cls = (re.match(r'<\w+[^>]*class="([^"]*)"', t) or [None, ''])[1]
         if re.search(r'(?<![\w-])(topbar|header|separador|footer)(?![\w-])', cls) or t.startswith('<hr') or t.startswith('<script'): continue
-        if cls.split()[:1] and cls.split()[0] in ('wrapper', 'contenedor', 'ficha', 'preguntas-lista', 'preguntas', 'ejercicios'):
+        if cls.split()[:1] and cls.split()[0] in ('wrapper', 'contenedor', 'ficha', 'preguntas-lista', 'preguntas', 'ejercicios', 'problemas'):
             inner = t[t.index('>') + 1:t.rindex('<')]; out += piezas_cuerpo(inner); continue
         out.append(t)
     return out
@@ -221,7 +226,7 @@ def repinta(rel):
                'polisemia': 'Polisemia', 'ortografia': 'Ortografía'}
     nom = NOMBRES.get(rel.split('/')[-2])
     if not nom:   # el nombre bonito (con tildes) sale del ficha-ref; si no, de la carpeta
-        cand = [x for x in partes[1:] if not re.search(r'Primaria|^\d', x)]
+        cand = [x for x in partes[1:] if not re.search(r'Primaria|^\d|^Ficha\b|^Repaso', x)]
         nom = (cand[-1] if cand else rel.split('/')[-2].replace('-', ' ').capitalize()).split(' — ')[0]
     if nom and nom.lower().replace('el ', '') not in tema.lower():
         tema = nom + (' · Ficha de estudio' if 'estudio' in rel else '')

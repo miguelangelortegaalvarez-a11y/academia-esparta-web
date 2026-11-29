@@ -39,6 +39,17 @@ def _cara(cx, cy, t):
             f'fill="none" stroke="#333" stroke-width="1.6" stroke-linecap="round"/></g>')
 
 
+def _convexo(tag):
+    if not tag.startswith('<polygon'): return True
+    pts = [tuple(map(float, q.split(','))) for q in re.search(r'points="([^"]+)"', tag).group(1).split()]
+    sg = set()
+    for i in range(len(pts)):
+        (ax, ay), (bx, by), (cx, cy) = pts[i], pts[(i + 1) % len(pts)], pts[(i + 2) % len(pts)]
+        z = (bx - ax) * (cy - by) - (by - ay) * (cx - bx)
+        if abs(z) > 1e-6: sg.add(z > 0)
+    return len(sg) <= 1
+
+
 def _centro(tag):
     if tag.startswith('<polygon'):
         pts = [tuple(map(float, q.split(','))) for q in re.search(r'points="([^"]+)"', tag).group(1).split()]
@@ -89,7 +100,7 @@ def _figura(m):
     else: t = _circulo(m)
     if CARAS and 'class="geo"' in t:
         cx, cy, tam = _centro(tag)
-        if tam >= 18: t += _cara(cx, cy, tam)
+        if tam >= 18 and _convexo(tag): t += _cara(cx, cy, tam)
     return t
 
 
