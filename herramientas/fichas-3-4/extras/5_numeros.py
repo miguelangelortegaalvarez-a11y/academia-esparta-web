@@ -199,7 +199,7 @@ def frac_eq_f2(n):
     assert sol == [(5, 8), (3, 5), (5, 7), (4, 5)]
     for (a, b), (x, y) in zip(casos, sol):
         assert (x, y) != (a, b)
-    cuerpo = mira(f'<div class="x56-fila">{fr(16, 24)} = {fr(8, 12)} = {fr(2, 3, True)} &nbsp;(÷2 y luego ÷4)</div>')
+    cuerpo = mira(f'<div class="x56-fila">{fr(20, 30)} = {fr(10, 15)} = {fr(2, 3, True)} &nbsp;(÷2 y luego ÷5)</div>')
     cuerpo += grid([f'{fr(a, b)} = {frh()}' for a, b in casos])
     e1 = ejercicio(n, '✂️', 'Escribe la <b>fracción irreducible</b> de cada una:', cuerpo)
     grupos = [[(8, 12), (7, 10), (6, 14)], [(9, 15), (10, 22), (11, 15)], [(13, 20), (12, 16), (15, 25)],

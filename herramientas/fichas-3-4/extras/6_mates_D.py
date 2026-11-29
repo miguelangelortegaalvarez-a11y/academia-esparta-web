@@ -161,11 +161,11 @@ def apot_f1(n):
 
 # ───────────── Medida: tiempo y velocidad ─────────────
 def vel_f4(n):
-    assert 150 / 2.5 == 60
+    assert 250 / 2.5 == 100
     casos = [(270, '3 h', 3), (35, '30 min', 0.5), (120, '1 h 30 min', 1.5), (18, '45 min', 0.75)]
     v = [dk / t for dk, _, t in casos]
     assert v == [90, 70, 80, 24]
-    cuerpo = mira(f'<div class="x56-fila">150 km en 2 h 30 min → 150 : 2,5 = {c("60", 50)} km/h</div>')
+    cuerpo = mira(f'<div class="x56-fila">250 km en 2 h 30 min → 250 : 2,5 = {c("100", 50)} km/h</div>')
     cuerpo += grid([f'{dk} km en {ts} → {c(w=54)} km/h' for dk, ts, _ in casos])
     e1 = ejercicio(n, '🚗', 'Calcula la velocidad media:', cuerpo)
     t = 315 / 140

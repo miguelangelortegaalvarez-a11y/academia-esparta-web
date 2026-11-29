@@ -141,7 +141,7 @@ def circ_f3(n):
 
 
 def circ_f6(n):
-    assert (2 * 5, L(10)) == (10, 31.4)
+    assert (2 * 9, L(18)) == (18, 56.52)
     filas = [('r', 3), ('d', 8), ('r', 7), ('d', 30)]
     sol = []
     for t, v in filas:
@@ -150,7 +150,7 @@ def circ_f6(n):
     assert sol == [(3, 6, 18.84), (4, 8, 25.12), (7, 14, 43.96), (15, 30, 94.2)]
     rows = [((f'{v} cm', '', '') if t == 'r' else ('', f'{v} cm', '')) for t, v in filas]
     e1 = ejercicio(n, '⭕', 'Completa la tabla (usa π ≈ 3,14). La primera fila es el modelo:',
-                   tabla(['Radio', 'Diámetro', 'Longitud'], ['5 cm', '10 cm', '31,4 cm'], rows))
+                   tabla(['Radio', 'Diámetro', 'Longitud'], ['9 cm', '18 cm', '56,52 cm'], rows))
     trozos = [3, 5, 6, 10, 12, 9]
     ang = [360 // k for k in trozos]
     assert all(360 % k == 0 for k in trozos) and ang == [120, 72, 60, 36, 30, 40]
