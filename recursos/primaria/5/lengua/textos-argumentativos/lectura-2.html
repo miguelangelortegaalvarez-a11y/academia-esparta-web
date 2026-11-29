@@ -123,8 +123,10 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
 /* bordes: finos y gris verdoso en las CAJAS; las rayas con significado (cuentas, fracciones, cuadrículas) siguen oscuras */
 .mz :is([class*="box"],[class*="item"],[class*="caja"],[class*="bloque"],[class*="chip"],.opcion,.problema,table,th){border-color:#b9cdbf!important}
 .mz td{border-color:#9fb5a7!important}
-.mz :is(.barra,.res,.bar,.raya,.linea-op) {border-color:#222!important}
-.mz :is(.cuad .c,.barra-frac .celda,.celda){border-color:#555!important}
+.mz :is(.barra,.bar,.raya,.linea-op) {border-color:#222!important}
+.mz .res{border-top-color:#222!important}
+.mz :is(.cuad .c,.barra-frac .celda,.celda,.cel,.cuad100 .cc){border-color:#666!important}
+.mz .cuad100 .cc.on{background:#a9cdf5!important}
 .mz [class*="box"]:not([class*="recuerda"]),.mz [class*="bloque"],.mz [class*="item"]:not([class*="linea"]),.mz [class*="caja"],.mz .opcion,.mz [class*="chip"]{border-radius:10px}
 .mz [class*="linea"],.mz .ln{border-color:#6f8a78!important;border-bottom-width:1.5px!important}
 .mz .opcion,.mz [class*="chip"],.mz [class*="op-"]{background:#fff}
@@ -135,6 +137,12 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
 .mz .analisis-mini{grid-template-columns:repeat(2,max-content 1fr)!important;column-gap:8px!important;row-gap:8px!important}
 .mz .hueco-w{display:inline-block;min-width:70px;border-bottom:1.5px solid #6f8a78;height:1em;vertical-align:baseline}
 .mz .page-break{display:none!important}
+.mz .page-2-ref{display:none!important}
+.mz td.vacio,.mz td:empty{height:40px!important}
+.mz tbody tr:only-child td.vacio{height:110px!important}
+.mz .pregunta-enunciado:not(:has(> .num)){display:block!important}
+.mz .pregunta-enunciado{margin-top:16px!important}
+.mz .linea-resp:not(:empty){height:auto!important;border-bottom:0!important;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-end}
 .pagina .mz .nota{font-size:11px!important;white-space:nowrap}
 .mz .reloj-item,.mz .frase-fila{min-width:0;flex-wrap:wrap}
 .mz .ej-emo{font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif!important;font-size:19px;line-height:1;flex:none}
@@ -154,7 +162,8 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
 </style>
 <style id="mates2-fijo">
 .m2l-c,.m2l-d,.m2l-u{font:800 1.3em 'Nunito',sans-serif;font-variation-settings:normal}
-.m2l-c{color:#2e8b57}.m2l-d{color:#d64541}.m2l-u{color:#2f6fd6}
+.m2l-c{color:#2e8b57}.m2l-d{color:#d64541}.m2l-u{color:#2f6fd6}.m2l-um{color:#7e22ce}.m2l-dm{color:#c2410c}.m2l-cm{color:#a8701a}
+.m2l-um,.m2l-dm,.m2l-cm{font:800 1.3em 'Nunito',sans-serif;font-variation-settings:normal}
 </style>
 <style id="mates2-auto">
 .pagina .lectura-label{font-size:15.0px!important}
@@ -199,36 +208,21 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
     <div class="recuerda-titulo">🎯 Tu objetivo:</div>
     Subraya en el texto la frase que recoge la <strong>tesis</strong> del autor. Después contesta a las preguntas.
   </div>
-<div class="preguntas-label">Responde de forma clara:</div>
-<div>
-      <div class="pregunta-enunciado"><span class="num">1.</span><span class="ej-emo">✏️</span><span class="txt-flex"> ¿Cuál es el <strong>tema</strong> del texto? ¿Y cuál es la <strong>tesis</strong> del autor?</span></div>
-      <div class="linea-resp"></div>
-      <div class="linea-resp"></div>
-      <div class="linea-resp"></div>
-    </div>
-<div>
-      <div class="pregunta-enunciado"><span class="num">2.</span><span class="ej-emo">📖</span><span class="txt-flex"> El autor toma una postura clara. ¿Está <strong>a favor</strong> o <strong>en contra</strong> de poner muchos deberes? ¿En qué frase lo deja más claro?</span></div>
-      <div class="linea-resp"></div>
-      <div class="linea-resp"></div>
-    </div>
-<div>
-      <div class="pregunta-enunciado"><span class="num">3.</span><span class="ej-emo">🎯</span><span class="txt-flex"> ¿Por qué este tema sí es <em>discutible</em>? Imagina qué diría alguien que defendiera lo contrario.</span></div>
-      <div class="linea-resp"></div>
-      <div class="linea-resp"></div>
-    </div>
-<div>
-      <div class="pregunta-enunciado"><span class="num">4.</span><span class="ej-emo">⭐</span><span class="txt-flex"> Marca verdadero (V) o falso (F):</span></div>
-      <div class="vf-list">
+<div class="preguntas-label">Responde de forma clara:</div></div></div><div class="ej-blq"><div class="mz"><div class="pregunta-enunciado"><span class="num">1.</span><span class="ej-emo">✏️</span><span class="txt-flex"> ¿Cuál es el <strong>tema</strong> del texto? ¿Y cuál es la <strong>tesis</strong> del autor?</span></div>
+<div class="linea-resp"></div>
+<div class="linea-resp"></div>
+<div class="linea-resp"></div></div></div><div class="ej-blq"><div class="mz"><div class="pregunta-enunciado"><span class="num">2.</span><span class="ej-emo">📖</span><span class="txt-flex"> El autor toma una postura clara. ¿Está <strong>a favor</strong> o <strong>en contra</strong> de poner muchos deberes? ¿En qué frase lo deja más claro?</span></div>
+<div class="linea-resp"></div>
+<div class="linea-resp"></div></div></div><div class="ej-blq"><div class="mz"><div class="pregunta-enunciado"><span class="num">3.</span><span class="ej-emo">🎯</span><span class="txt-flex"> ¿Por qué este tema sí es <em>discutible</em>? Imagina qué diría alguien que defendiera lo contrario.</span></div>
+<div class="linea-resp"></div>
+<div class="linea-resp"></div></div></div><div class="ej-blq"><div class="mz"><div class="pregunta-enunciado"><span class="num">4.</span><span class="ej-emo">⭐</span><span class="txt-flex"> Marca verdadero (V) o falso (F):</span></div>
+<div class="vf-list">
         <div class="vf-fila"><span class="vf-letra">a)</span><span class="vf-frase">La tesis del texto es que hay que poner muchísimos deberes.</span><span class="vf-resp"></span></div>
         <div class="vf-fila"><span class="vf-letra">b)</span><span class="vf-frase">La tesis aparece al principio y se repite al final.</span><span class="vf-resp"></span></div>
         <div class="vf-fila"><span class="vf-letra">c)</span><span class="vf-frase">El autor reconoce que algunas personas opinan lo contrario que él.</span><span class="vf-resp"></span></div>
         <div class="vf-fila"><span class="vf-letra">d)</span><span class="vf-frase">El autor cree que jugar y descansar también es educar.</span><span class="vf-resp"></span></div>
-      </div>
-    </div>
-<div>
-      <div class="pregunta-enunciado"><span class="num">5.</span><span class="ej-emo">🧩</span><span class="txt-flex"> ¿Y tú qué piensas? Escribe en una sola frase tu propia tesis sobre los deberes en Primaria.</span></div>
-      <div class="linea-resp"></div>
-      <div class="linea-resp"></div>
-    </div></div></div><div class="fin"><span class="e">⭐</span><span>¡Muy bien!</span><span class="e">🏆</span></div><footer class="pie"><span>academiaesparta.es</span><span>Lengua · 5.º Primaria</span><span>Página 2 de 2</span></footer></section>
+      </div></div></div><div class="ej-blq"><div class="mz"><div class="pregunta-enunciado"><span class="num">5.</span><span class="ej-emo">🧩</span><span class="txt-flex"> ¿Y tú qué piensas? Escribe en una sola frase tu propia tesis sobre los deberes en Primaria.</span></div>
+<div class="linea-resp"></div>
+<div class="linea-resp"></div></div></div><div class="fin"><span class="e">⭐</span><span>¡Muy bien!</span><span class="e">🏆</span></div><footer class="pie"><span>academiaesparta.es</span><span>Lengua · 5.º Primaria</span><span>Página 2 de 2</span></footer></section>
 </body>
 </html>

@@ -20,7 +20,8 @@ LINK = ('<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;60
 CSS = """<style id="mates2-fijo">
 .m2l-c,.m2l-d,.m2l-u{font:800 1.3em 'Nunito',sans-serif;font-variation-settings:normal}
 .m2l-c{color:#2e8b57}.m2l-d{color:#d64541}.m2l-u{color:#2f6fd6}.m2l-um{color:#7e22ce}.m2l-dm{color:#c2410c}.m2l-cm{color:#a8701a}
-.m2l-um,.m2l-dm,.m2l-cm{font:800 1.3em 'Nunito',sans-serif;font-variation-settings:normal}
+.m2l-umm{color:#7e22ce}.m2l-dmm{color:#c2410c}.m2l-cmm{color:#a8701a}
+.m2l-umm,.m2l-dmm,.m2l-cmm,.m2l-um,.m2l-dm,.m2l-cm{font:800 1.3em 'Nunito',sans-serif;font-variation-settings:normal}
 </style>"""
 FIN_MB = '<div class="fin pw vv-fin"><span class="e">⭐</span><span>¡Muy bien!</span><span class="e">🏆</span></div>'
 
@@ -63,8 +64,11 @@ def fijo(src, ruta):
     if '/numeros/' in ruta and 'ordinales' not in ruta and 'class="m2l-' not in src:
         cuerpo_i = src.index('<body')
         cab, cuerpo = src[:cuerpo_i], src[cuerpo_i:]
-        cuerpo = re.sub(r'>(\s*\d*\s*)(CM|DM|UM|C|D|U)(\s*)<',
-                        lambda m: f'>{m.group(1)}<b class="m2l-{m.group(2).lower()}">{m.group(2)}</b>{m.group(3)}<', cuerpo)
+        trozos = re.split(r'(<svg\b.*?</svg>)', cuerpo, flags=re.S)   # dentro de un SVG no se toca
+        cuerpo = ''.join(t if t.startswith('<svg') else
+                         re.sub(r'>(\s*\d*\s*)(UMM|DMM|CMM|CM|DM|UM|C|D|U)(\s*)<',
+                                lambda m: f'>{m.group(1)}<b class="m2l-{m.group(2).lower()}">{m.group(2)}</b>{m.group(3)}<', t)
+                         for t in trozos)
         src = cab + cuerpo
     src = re.sub(r'<div class="fin pw">\s*⭐\s*¡Buen trabajo!\s*</div>', FIN_MB, src)
     return src

@@ -137,8 +137,10 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
 /* bordes: finos y gris verdoso en las CAJAS; las rayas con significado (cuentas, fracciones, cuadrículas) siguen oscuras */
 .mz :is([class*="box"],[class*="item"],[class*="caja"],[class*="bloque"],[class*="chip"],.opcion,.problema,table,th){border-color:#b9cdbf!important}
 .mz td{border-color:#9fb5a7!important}
-.mz :is(.barra,.res,.bar,.raya,.linea-op) {border-color:#222!important}
-.mz :is(.cuad .c,.barra-frac .celda,.celda){border-color:#555!important}
+.mz :is(.barra,.bar,.raya,.linea-op) {border-color:#222!important}
+.mz .res{border-top-color:#222!important}
+.mz :is(.cuad .c,.barra-frac .celda,.celda,.cel,.cuad100 .cc){border-color:#666!important}
+.mz .cuad100 .cc.on{background:#a9cdf5!important}
 .mz [class*="box"]:not([class*="recuerda"]),.mz [class*="bloque"],.mz [class*="item"]:not([class*="linea"]),.mz [class*="caja"],.mz .opcion,.mz [class*="chip"]{border-radius:10px}
 .mz [class*="linea"],.mz .ln{border-color:#6f8a78!important;border-bottom-width:1.5px!important}
 .mz .opcion,.mz [class*="chip"],.mz [class*="op-"]{background:#fff}
@@ -149,7 +151,19 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
 .mz .analisis-mini{grid-template-columns:repeat(2,max-content 1fr)!important;column-gap:8px!important;row-gap:8px!important}
 .mz .hueco-w{display:inline-block;min-width:70px;border-bottom:1.5px solid #6f8a78;height:1em;vertical-align:baseline}
 .mz .page-break{display:none!important}
-.pagina .mz .nota{font-size:11px!important;white-space:nowrap}
+.mz .page-2-ref{display:none!important}
+.mz table:not(.op-t):not(:has(tr.linea)) :is(td.vacio,td:empty){height:40px!important}
+.mz tr.linea td{border-top-color:#222!important}
+.mz [class*="caja"]:empty{border-color:#6f8a78!important}
+.mz .supcaja{border-radius:3px!important}
+.pagina .mz :is(.problema-enunciado,.ej-enunciado,.nb) b{font-size:inherit!important}
+.mz .ej-enunciado:not(:has(> .num)){display:block!important}
+.lema-pie{text-align:center;font:700 16px Nunito,sans-serif;color:#2e7d4f;margin-top:10px}
+.mz tbody tr:only-child td.vacio{height:110px!important}
+.mz .pregunta-enunciado:not(:has(> .num)){display:block!important}
+.mz .pregunta-enunciado{margin-top:16px!important}
+.mz .linea-resp:not(:empty){height:auto!important;border-bottom:0!important;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-end}
+.pagina .mz .fila > .nota{font-size:11px!important;white-space:nowrap}
 .mz .reloj-item,.mz .frase-fila{min-width:0;flex-wrap:wrap}
 .mz .ej-emo{font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif!important;font-size:19px;line-height:1;flex:none}
 .mz .frag-respuesta{margin-top:10px!important}
@@ -162,13 +176,15 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
 .mz [class*="blank"]{border-bottom-width:1.5px!important}
 .mz .blank{min-width:60px}
 .mz .opciones{margin-bottom:14px!important}
-.mz table td{height:40px}
+.mz table:not(.op-t):not(:has(tr.linea)) td{height:40px}
 .fin{display:flex;justify-content:center;align-items:center;gap:14px;font:700 24px Nunito,sans-serif;color:#1F3D2B;margin-top:14px}
 .fin .e{font-family:'Apple Color Emoji','Segoe UI Emoji',sans-serif;font-size:30px}
 </style>
 <style id="mates2-fijo">
 .m2l-c,.m2l-d,.m2l-u{font:800 1.3em 'Nunito',sans-serif;font-variation-settings:normal}
-.m2l-c{color:#2e8b57}.m2l-d{color:#d64541}.m2l-u{color:#2f6fd6}
+.m2l-c{color:#2e8b57}.m2l-d{color:#d64541}.m2l-u{color:#2f6fd6}.m2l-um{color:#7e22ce}.m2l-dm{color:#c2410c}.m2l-cm{color:#a8701a}
+.m2l-umm{color:#7e22ce}.m2l-dmm{color:#c2410c}.m2l-cmm{color:#a8701a}
+.m2l-umm,.m2l-dmm,.m2l-cmm,.m2l-um,.m2l-dm,.m2l-cm{font:800 1.3em 'Nunito',sans-serif;font-variation-settings:normal}
 </style>
 <style id="mates2-auto">
 .pagina .adv-marca{font-size:15.0px!important}
@@ -196,7 +212,7 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
 </head>
 <body>
 <div class="topbar"><a class="back-btn" href="../../../../../materiales.html">← Volver</a><a class="pdf-btn" href="conjugacion-regular-ficha-2-4-primaria.pdf" target="_blank" rel="noopener" data-umami-event="pdf-ficha">📄 Descargar PDF para imprimir</a></div>
-<section class="pagina"><header class="banda"><div><img class="banda-logo" src="../../../../../img-fichas/logo-esparta.png" alt="Academia Esparta"><div class="banda-lema">El esfuerzo de hoy es el éxito de mañana</div></div><div class="banda-d"><span class="pill">Lengua · Conjugación regular</span><span class="banda-c">4.º Primaria · Lengua</span></div></header><div class="datos"><span>Nombre: <i></i></span><span>Fecha: <i></i></span></div><div class="rotulo"><span>Conjugación regular</span><b></b></div><div class="ej-blq"><div class="mz"><h1 class="tipo-badge">✏️ Gramática · Ficha 2</h1>
+<section class="pagina"><header class="banda"><div><img class="banda-logo" src="../../../../../img-fichas/logo-esparta.png" alt="Academia Esparta"><div class="banda-lema">El esfuerzo de hoy es el éxito de mañana</div></div><div class="banda-d"><span class="pill">Lengua · Conjugación regular</span><span class="banda-c">4.º Primaria · Lengua</span></div></header><div class="datos"><span>Nombre: <i></i></span><span>Fecha: <i></i></span></div><div class="rotulo"><span>Conjugación regular</span><b></b></div><div class="ej-blq"><div class="mz"><h1 class="tipo-badge">✏️ Gramática</h1>
 <div class="teoria-titulo">El presente de indicativo</div>
 <div class="def-box">
     <div class="def-titulo">Desinencias del presente de indicativo</div>
@@ -257,7 +273,7 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
   </div></div></div><div class="ej-blq"><div class="mz"><div class="par-ej">
     <div class="col-ej">
       <div class="ej-enunciado"><span class="num">3.</span><span class="ej-emo">🎯</span><span class="txt-flex"> Completa el texto con los verbos en presente:</span></div>
-      <div class="col-prompt">«Cada mañana, Juan <span class="adv-marca">se levanta</span> a las ocho, (desayunar) <span class="hueco-w"></span> y (salir) <span class="hueco-w"></span> hacia el colegio.»</div>
+      <div class="col-prompt">«Cada mañana, Juan <span class="adv-marca">se levanta</span> a las ocho, (desayunar) <span class="hueco-w" style="min-width:70px"></span> y (salir) <span class="hueco-w" style="min-width:70px"></span> hacia el colegio.»</div>
       <div class="linea-resp"></div>
       <div class="linea-resp"></div>
     </div>
@@ -271,6 +287,6 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
       <div class="linea-resp"></div>
       <div class="linea-resp"></div>
     </div>
-  </div></div></div><div class="fin"><span class="e">⭐</span><span>¡Muy bien!</span><span class="e">🏆</span></div><footer class="pie"><span>academiaesparta.es</span><span>Lengua · 4.º Primaria</span><span>Página 2 de 2</span></footer></section>
+  </div></div></div><div class="lema-pie">📄 Conjugación · Ficha 2</div><div class="fin"><span class="e">⭐</span><span>¡Muy bien!</span><span class="e">🏆</span></div><footer class="pie"><span>academiaesparta.es</span><span>Lengua · 4.º Primaria</span><span>Página 2 de 2</span></footer></section>
 </body>
 </html>

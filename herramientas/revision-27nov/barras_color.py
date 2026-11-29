@@ -26,7 +26,7 @@ def aplicar(src):
             return t.group(0).replace('fill="#d6d6d6"', f'fill="{f}"').replace('stroke="#000"', f'stroke="{b}"')
         d = re.sub(r'<rect\b[^>]*fill="#d6d6d6"[^>]*>', barra, m.group(0))
         return d.replace('font-family="sans-serif"', 'font-family="Nunito,sans-serif" font-weight="700"')
-    cuerpo = re.sub(r'<svg class="grafico[^"]*".*?</svg>', svg, cuerpo, flags=re.S)
+    cuerpo = re.sub(r'<svg class="(?:grafico|graf)\b[^"]*".*?</svg>', svg, cuerpo, flags=re.S)
     if 'id="barras-color"' not in cab:
         cab = cab.replace('</head>', '<style id="barras-color">.mz svg.grafico text,.mz svg.grafico-mini text{font-variation-settings:normal}</style>\n</head>', 1)
     return cab + cuerpo

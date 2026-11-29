@@ -85,12 +85,18 @@ INTERIOR = """
 .mz .hueco-w{display:inline-block;min-width:70px;border-bottom:1.5px solid #6f8a78;height:1em;vertical-align:baseline}
 .mz .page-break{display:none!important}
 .mz .page-2-ref{display:none!important}
-.mz td.vacio,.mz td:empty{height:40px!important}
+.mz table:not(.op-t):not(:has(tr.linea)) :is(td.vacio,td:empty){height:40px!important}
+.mz tr.linea td{border-top-color:#222!important}
+.mz [class*="caja"]:empty{border-color:#6f8a78!important}
+.mz .supcaja{border-radius:3px!important}
+.pagina .mz :is(.problema-enunciado,.ej-enunciado,.nb) b{font-size:inherit!important}
+.mz .ej-enunciado:not(:has(> .num)){display:block!important}
+.lema-pie{text-align:center;font:700 16px Nunito,sans-serif;color:#2e7d4f;margin-top:10px}
 .mz tbody tr:only-child td.vacio{height:110px!important}
 .mz .pregunta-enunciado:not(:has(> .num)){display:block!important}
 .mz .pregunta-enunciado{margin-top:16px!important}
 .mz .linea-resp:not(:empty){height:auto!important;border-bottom:0!important;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-end}
-.pagina .mz .nota{font-size:11px!important;white-space:nowrap}
+.pagina .mz .fila > .nota{font-size:11px!important;white-space:nowrap}
 .mz .reloj-item,.mz .frase-fila{min-width:0;flex-wrap:wrap}
 .mz .ej-emo{font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif!important;font-size:19px;line-height:1;flex:none}
 .mz .frag-respuesta{margin-top:10px!important}
@@ -103,7 +109,7 @@ INTERIOR = """
 .mz [class*="blank"]{border-bottom-width:1.5px!important}
 .mz .blank{min-width:60px}
 .mz .opciones{margin-bottom:14px!important}
-.mz table td{height:40px}
+.mz table:not(.op-t):not(:has(tr.linea)) td{height:40px}
 .fin{display:flex;justify-content:center;align-items:center;gap:14px;font:700 24px Nunito,sans-serif;color:#1F3D2B;margin-top:14px}
 .fin .e{font-family:'Apple Color Emoji','Segoe UI Emoji',sans-serif;font-size:30px}
 """
@@ -247,6 +253,9 @@ def repinta(rel):
     m = re.search(r'class="ficha-ref">(.*?)</span>', b, re.S)
     ref = _html.unescape(re.sub(r'<[^>]+>', '', m.group(1))).strip() if m else ''
     piezas = piezas_cuerpo(b)
+    lm = re.search(r'class="footer-msg"[^>]*>(.*?)</', b, re.S)
+    lema = _html.unescape(re.sub(r'<[^>]+>', '', lm.group(1))).strip() if lm else ''
+    if re.match(r'^[⭐🏆✨🌟]', lema) or re.search(r'buen trabajo|muy bien', lema, re.I): lema = ''
     partes = [p.strip() for p in ref.split('·')]
     asig = 'Matemáticas' if '/matematicas/' in rel else 'Lengua'
     tema = partes[-1] if partes else ''
@@ -261,6 +270,7 @@ def repinta(rel):
         cand = [x for x in partes[1:] if not re.search(r'Primaria|^\d|^Ficha\b|^Repaso', x)]
         nom = (cand[-1] if cand else rel.split('/')[-2].replace('-', ' ').capitalize()).split(' — ')[0]
     nom = re.sub(r'\s*\(\d+\)$', '', nom or '')
+    if len(nom) > 32 and ' y ' in nom: nom = nom.split(' y ')[0]
     if nom and nom.lower().replace('el ', '') not in tema.lower():
         tema = nom + (' · Ficha de estudio' if 'estudio' in rel else '')
     tema_pill = nom or tema.split(' · ')[0]
@@ -272,7 +282,7 @@ def repinta(rel):
     blq = emojis(blq, carpeta)
     blq = re.sub(r'(?<![_\w])_{3,}(?![_\w])', lambda m: f'<span class="hueco-w" style="min-width:{min(320, max(70, len(m.group(0)) * 9))}px"></span>', blq)
     blq = re.sub(r'(<[^>]*class="[^"]*tipo-badge[^"]*"[^>]*>.*?)\s*·\s*Ficha\s*\d+', r'\1', blq, flags=re.S)
-    fin = '<div class="fin"><span class="e">⭐</span><span>¡Muy bien!</span><span class="e">🏆</span></div>'
+    fin = (f'<div class="lema-pie">{lema}</div>' if lema else '') + '<div class="fin"><span class="e">⭐</span><span>¡Muy bien!</span><span class="e">🏆</span></div>'
     pagina = (f'<section class="pagina"><header class="banda"><div><img class="banda-logo" src="{R}img-fichas/logo-esparta.png" '
               f'alt="Academia Esparta"><div class="banda-lema">El esfuerzo de hoy es el éxito de mañana</div></div>'
               f'<div class="banda-d"><span class="pill">{asig} · {tema_pill}</span><span class="banda-c">{curso}.º Primaria · {asig}</span></div></header>'

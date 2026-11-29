@@ -132,8 +132,10 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
 /* bordes: finos y gris verdoso en las CAJAS; las rayas con significado (cuentas, fracciones, cuadrículas) siguen oscuras */
 .mz :is([class*="box"],[class*="item"],[class*="caja"],[class*="bloque"],[class*="chip"],.opcion,.problema,table,th){border-color:#b9cdbf!important}
 .mz td{border-color:#9fb5a7!important}
-.mz :is(.barra,.res,.bar,.raya,.linea-op) {border-color:#222!important}
-.mz :is(.cuad .c,.barra-frac .celda,.celda){border-color:#555!important}
+.mz :is(.barra,.bar,.raya,.linea-op) {border-color:#222!important}
+.mz .res{border-top-color:#222!important}
+.mz :is(.cuad .c,.barra-frac .celda,.celda,.cel,.cuad100 .cc){border-color:#666!important}
+.mz .cuad100 .cc.on{background:#a9cdf5!important}
 .mz [class*="box"]:not([class*="recuerda"]),.mz [class*="bloque"],.mz [class*="item"]:not([class*="linea"]),.mz [class*="caja"],.mz .opcion,.mz [class*="chip"]{border-radius:10px}
 .mz [class*="linea"],.mz .ln{border-color:#6f8a78!important;border-bottom-width:1.5px!important}
 .mz .opcion,.mz [class*="chip"],.mz [class*="op-"]{background:#fff}
@@ -144,6 +146,12 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
 .mz .analisis-mini{grid-template-columns:repeat(2,max-content 1fr)!important;column-gap:8px!important;row-gap:8px!important}
 .mz .hueco-w{display:inline-block;min-width:70px;border-bottom:1.5px solid #6f8a78;height:1em;vertical-align:baseline}
 .mz .page-break{display:none!important}
+.mz .page-2-ref{display:none!important}
+.mz td.vacio,.mz td:empty{height:40px!important}
+.mz tbody tr:only-child td.vacio{height:110px!important}
+.mz .pregunta-enunciado:not(:has(> .num)){display:block!important}
+.mz .pregunta-enunciado{margin-top:16px!important}
+.mz .linea-resp:not(:empty){height:auto!important;border-bottom:0!important;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-end}
 .pagina .mz .nota{font-size:11px!important;white-space:nowrap}
 .mz .reloj-item,.mz .frase-fila{min-width:0;flex-wrap:wrap}
 .mz .ej-emo{font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif!important;font-size:19px;line-height:1;flex:none}
@@ -163,22 +171,22 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
 </style>
 <style id="mates2-fijo">
 .m2l-c,.m2l-d,.m2l-u{font:800 1.3em 'Nunito',sans-serif;font-variation-settings:normal}
-.m2l-c{color:#2e8b57}.m2l-d{color:#d64541}.m2l-u{color:#2f6fd6}
+.m2l-c{color:#2e8b57}.m2l-d{color:#d64541}.m2l-u{color:#2f6fd6}.m2l-um{color:#7e22ce}.m2l-dm{color:#c2410c}.m2l-cm{color:#a8701a}
+.m2l-um,.m2l-dm,.m2l-cm{font:800 1.3em 'Nunito',sans-serif;font-variation-settings:normal}
 </style>
 <style id="mates2-auto">
 .pagina .clickbait-cabecera{font-size:15.0px!important}
 .pagina .clickbait-celda{font-size:15.0px!important}
 .pagina .clickbait-num{font-size:15.0px!important;font-family:'Nunito',sans-serif!important;font-weight:700!important;font-variation-settings:normal!important}
+.pagina .ej-blq div{font-size:15.0px!important}
 .pagina .lectura-firma{font-size:15.0px!important}
 .pagina .lectura-label{font-size:15.0px!important}
 .pagina .lectura-texto > p{font-size:15.0px!important}
 .pagina .lectura-texto em{font-size:15.0px!important}
 .pagina .lectura-texto strong{font-size:15.0px!important}
-.pagina .mz div{font-size:15.0px!important}
 .pagina .num{font-size:16.1px!important;font-family:'Nunito',sans-serif!important;font-weight:700!important;font-variation-settings:normal!important}
 .pagina .page-2-ref{font-size:15.0px!important}
 .pagina .palabras-count{font-size:15.0px!important}
-.pagina .preguntas-label{font-size:15.0px!important}
 .pagina .recuerda-box{font-size:15.0px!important}
 .pagina .recuerda-box > strong{font-size:15.0px!important}
 .pagina .recuerda-titulo{font-size:15.0px!important}
@@ -212,7 +220,7 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
     <div class="recuerda-titulo">🎯 Tu objetivo:</div>
     Detectar las <strong>marcas del cebo</strong> y reescribir un titular en versión seria.
   </div>
-<div class="preguntas-label">1. Para cada titular, marca con una X si es CEBO (clickbait) o titular SERIO:</div>
+<div class="pregunta-enunciado"><span class="num">1.</span><span class="ej-emo">✏️</span><span class="txt-flex"> Para cada titular, marca con una X si es CEBO (clickbait) o titular SERIO:</span></div>
 <div class="clickbait-grid">
     <div class="clickbait-cabecera">#</div>
     <div class="clickbait-cabecera">Titular</div>
@@ -237,21 +245,15 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
     <div class="clickbait-num">5</div>
     <div class="clickbait-celda">«Mira esto antes de que lo borren: el truco que cambiará tu vida en 5 segundos.»</div>
     <div class="clickbait-resp"></div>
-  </div>
-<div>
-      <div class="pregunta-enunciado"><span class="num">2.</span><span class="ej-emo">✏️</span><span class="txt-flex"> Reescribe este titular-cebo en versión SERIA (puedes inventar el tema):</span></div>
-      <div style="font-size:12.5px; margin-top:4px;">«¡ALUCINANTE! Lo que descubrió esta niña en su cajón los expertos no se lo creen.»</div>
-      <div class="linea-resp"></div>
-      <div class="linea-resp"></div>
-    </div>
-<div>
-      <div class="pregunta-enunciado"><span class="num">3.</span><span class="ej-emo">📖</span><span class="txt-flex"> Marca verdadero (V) o falso (F):</span></div>
-      <div class="vf-list">
+  </div></div></div><div class="ej-blq"><div class="mz"><div class="pregunta-enunciado"><span class="num">2.</span><span class="ej-emo">📖</span><span class="txt-flex"> Reescribe este titular-cebo en versión SERIA (puedes inventar el tema):</span></div>
+<div style="font-size:12.5px; margin-top:4px;">«¡ALUCINANTE! Lo que descubrió esta niña en su cajón los expertos no se lo creen.»</div>
+<div class="linea-resp"></div>
+<div class="linea-resp"></div></div></div><div class="ej-blq"><div class="mz"><div class="pregunta-enunciado"><span class="num">3.</span><span class="ej-emo">🎯</span><span class="txt-flex"> Marca verdadero (V) o falso (F):</span></div>
+<div class="vf-list">
         <div class="vf-fila"><span class="vf-letra">a)</span><span class="vf-frase">El clickbait promete mucho y cumple poco.</span><span class="vf-resp"></span></div>
         <div class="vf-fila"><span class="vf-letra">b)</span><span class="vf-frase">«Increíble» y «no te creerás» son palabras típicas del cebo.</span><span class="vf-resp"></span></div>
         <div class="vf-fila"><span class="vf-letra">c)</span><span class="vf-frase">Un titular serio responde a qué, quién y cuándo.</span><span class="vf-resp"></span></div>
         <div class="vf-fila"><span class="vf-letra">d)</span><span class="vf-frase">Los titulares con muchos signos de exclamación y mayúsculas son siempre fiables.</span><span class="vf-resp"></span></div>
-      </div>
-    </div></div></div><div class="fin"><span class="e">⭐</span><span>¡Muy bien!</span><span class="e">🏆</span></div><footer class="pie"><span>academiaesparta.es</span><span>Lengua · 5.º Primaria</span><span>Página 2 de 2</span></footer></section>
+      </div></div></div><div class="fin"><span class="e">⭐</span><span>¡Muy bien!</span><span class="e">🏆</span></div><footer class="pie"><span>academiaesparta.es</span><span>Lengua · 5.º Primaria</span><span>Página 2 de 2</span></footer></section>
 </body>
 </html>
