@@ -88,8 +88,6 @@ INTERIOR = """
 .mz .page-2-ref{display:none!important}
 .mz .mini-tipo-resp{height:auto!important;min-height:30px;padding:2px 8px}
 .mz .valor{top:-22px!important}.mz .grafico-eje-y{top:-30px!important}
-.mz :is(.oracion-item,.col-prompt,.campo):has(> :is(.inline-resp,.hueco-w):last-child){display:flex;align-items:baseline;gap:6px}
-.mz :is(.oracion-item,.col-prompt,.campo) > :is(.inline-resp,.hueco-w):last-child{flex:1}
 .mz .arg-grid{grid-template-columns:max-content 1fr!important}
 .mz .rima-cell{min-height:56px!important}
 .mz :is(.ej-block,.pregunta-bloque) th{background:#eef5f0!important;color:#1F3D2B!important}

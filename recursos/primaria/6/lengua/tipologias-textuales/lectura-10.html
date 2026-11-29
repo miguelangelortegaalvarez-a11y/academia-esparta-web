@@ -105,7 +105,8 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
 </style>
 <style id="repinta3">
 .mz{font-family:'Nunito',sans-serif;color:#25302a;font-size:15px;line-height:1.6}
-.mz *:not(.ej-emo):not(.e){font-family:'Nunito',sans-serif!important}
+.mz *:not(.ej-emo):not(.e):not(.esquema-arbol):not(.esquema-arbol *){font-family:'Nunito',sans-serif!important}
+.mz .esquema-arbol,.mz .esquema-arbol *{font-family:'Courier New',monospace!important}
 .mz b,.mz strong{font-weight:800}
 /* títulos de ejercicio */
 .mz .seccion-titulo,.mz .pregunta-enunciado,.mz .ej-titulo,.mz .instruccion,.mz .ej-enunciado,.mz .problema-enunciado{font-size:17px!important;font-weight:700!important;
@@ -134,9 +135,19 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
 .mz .hueco-w{display:inline-block;min-width:70px;border-bottom:1.5px solid #6f8a78;height:1em;vertical-align:baseline}
 .mz .page-break{display:none!important}
 .mz .page-2-ref{display:none!important}
+.mz .mini-tipo-resp{height:auto!important;min-height:30px;padding:2px 8px}
+.mz .valor{top:-22px!important}.mz .grafico-eje-y{top:-30px!important}
+.mz .arg-grid{grid-template-columns:max-content 1fr!important}
+.mz .rima-cell{min-height:56px!important}
+.mz :is(.ej-block,.pregunta-bloque) th{background:#eef5f0!important;color:#1F3D2B!important}
+.mz .def-titulo{color:#2e7d4f!important;font-weight:800!important;text-transform:uppercase;letter-spacing:.6px}
+.mz .campo em strong{min-width:0!important}
 .mz table:not(.op-t):not(:has(tr.linea)) :is(td.vacio,td:empty){height:40px!important}
 .mz tr.linea td{border-top-color:#222!important}
-.mz [class*="caja"]:empty{border-color:#6f8a78!important}
+.mz [class*="caja"]:empty:not(.supcaja){border-color:#6f8a78!important}
+.mz .supcaja{border-color:#222!important}
+.mz .tdiv td:first-child{border-right-color:#222!important}
+.mz .r3 td.h{border-bottom-color:#222!important}
 .mz .supcaja{border-radius:3px!important}
 .pagina .mz :is(.problema-enunciado,.ej-enunciado,.nb) b{font-size:inherit!important}
 .mz .ej-enunciado:not(:has(> .num)){display:block!important}
@@ -158,7 +169,7 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
 .mz [class*="blank"]{border-bottom-width:1.5px!important}
 .mz .blank{min-width:60px}
 .mz .opciones{margin-bottom:14px!important}
-.mz table:not(.op-t):not(:has(tr.linea)) td{height:40px}
+
 .fin{display:flex;justify-content:center;align-items:center;gap:14px;font:700 24px Nunito,sans-serif;color:#1F3D2B;margin-top:14px}
 .fin .e{font-family:'Apple Color Emoji','Segoe UI Emoji',sans-serif;font-size:30px}
 </style>
@@ -169,17 +180,17 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
 .m2l-umm,.m2l-dmm,.m2l-cmm,.m2l-um,.m2l-dm,.m2l-cm{font:800 1.3em 'Nunito',sans-serif;font-variation-settings:normal}
 </style>
 <style id="mates2-auto">
-.pagina .mini-cuerpo{font-size:15.0px!important}
-.pagina .mini-letra{font-size:15.0px!important}
-.pagina .mini-tipo-resp{font-size:15.0px!important}
-.pagina .page-2-ref{font-size:15.0px!important}
-.pagina .prod-instruccion{font-size:15.0px!important}
-.pagina .prod-titulo{font-size:15.0px!important}
-.pagina .recuerda-box{font-size:15.0px!important}
-.pagina .recuerda-box > em{font-size:15.0px!important}
-.pagina .recuerda-box > strong{font-size:15.0px!important}
-.pagina .recuerda-titulo{font-size:15.0px!important}
-.pagina .tipo-badge{font-size:15.0px!important}
+.pagina .mz .mini-cuerpo{font-size:15.0px!important}
+.pagina .mz .mini-letra{font-size:15.0px!important}
+.pagina .mz .mini-tipo-resp{font-size:15.0px!important}
+.pagina .mz .page-2-ref{font-size:15.0px!important}
+.pagina .mz .prod-instruccion{font-size:15.0px!important}
+.pagina .mz .prod-titulo{font-size:15.0px!important}
+.pagina .mz .recuerda-box{font-size:15.0px!important}
+.pagina .mz .recuerda-box > em{font-size:15.0px!important}
+.pagina .mz .recuerda-box > strong{font-size:15.0px!important}
+.pagina .mz .recuerda-titulo{font-size:15.0px!important}
+.pagina .mz .tipo-badge{font-size:15.0px!important}
 </style>
 </head>
 <body>
@@ -188,24 +199,19 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
 <div class="recuerda-box">
     <div class="recuerda-titulo">📌 Última revisión</div>
     Después de ocho fichas ya conoces bien los tres tipos: <strong>expositivo</strong> (informa), <strong>argumentativo</strong> (defiende una opinión) e <strong>instructivo</strong> (explica cómo hacer algo). En esta ficha vas a tener que <em>clasificar</em> mini-textos y, en la página 2, <em>escribir tú</em> uno de cada tipo sobre el mismo tema.
-  </div>
-<div class="mini-texto">
+  </div></div></div><div class="ej-blq"><div class="mz"><div class="mini-texto">
     <div class="mini-titulo"><span><span class="mini-letra">A.</span></span><span class="mini-tipo-resp">Tipo: <span class="hueco-w" style="min-width:108px"></span></span></div>
     <div class="mini-cuerpo">Para preparar un bocadillo de tortilla francesa, bate dos huevos con una pizca de sal. Echa el huevo batido en una sartén con aceite caliente, deja cuajar un minuto y dóblalo. Después, coloca la tortilla dentro de un pan partido por la mitad y aprieta.</div>
-  </div>
-<div class="mini-texto">
+  </div></div></div><div class="ej-blq"><div class="mz"><div class="mini-texto">
     <div class="mini-titulo"><span><span class="mini-letra">B.</span></span><span class="mini-tipo-resp">Tipo: <span class="hueco-w" style="min-width:108px"></span></span></div>
     <div class="mini-cuerpo">Las ballenas no son peces, sino mamíferos marinos. Respiran aire a través de unos orificios situados encima de su cabeza, llamados espiráculos, y necesitan subir a la superficie cada cierto tiempo. Sus crías nacen vivas, no de huevos, y se alimentan de la leche materna.</div>
-  </div>
-<div class="mini-texto">
+  </div></div></div><div class="ej-blq"><div class="mz"><div class="mini-texto">
     <div class="mini-titulo"><span><span class="mini-letra">C.</span></span><span class="mini-tipo-resp">Tipo: <span class="hueco-w" style="min-width:108px"></span></span></div>
     <div class="mini-cuerpo">Creo que en mi colegio deberíamos plantar más árboles en el patio. En verano, el suelo de hormigón se calienta tanto que es imposible jugar al sol. Unos cuantos árboles darían sombra, refrescarían el ambiente y serían el sitio favorito de los pájaros del barrio.</div>
-  </div>
-<div class="mini-texto">
+  </div></div></div><div class="ej-blq"><div class="mz"><div class="mini-texto">
     <div class="mini-titulo"><span><span class="mini-letra">D.</span></span><span class="mini-tipo-resp">Tipo: <span class="hueco-w" style="min-width:108px"></span></span></div>
     <div class="mini-cuerpo">El Camino de Santiago es una red de rutas que recorren el norte de España y terminan en la catedral de Santiago de Compostela. La más conocida es el Camino Francés, que parte desde los Pirineos y atraviesa Navarra, La Rioja, Castilla y León y Galicia.</div>
-  </div>
-<div class="mini-texto">
+  </div></div></div><div class="ej-blq"><div class="mz"><div class="mini-texto">
     <div class="mini-titulo"><span><span class="mini-letra">E.</span></span><span class="mini-tipo-resp">Tipo: <span class="hueco-w" style="min-width:108px"></span></span></div>
     <div class="mini-cuerpo">Para encestar en baloncesto: 1) Colócate frente a la canasta con los pies separados. 2) Sujeta el balón con la mano hábil debajo y la otra de apoyo lateral. 3) Flexiona las piernas, salta y empuja el balón hacia arriba con un movimiento limpio de muñeca.</div>
   </div></div></div><footer class="pie"><span>academiaesparta.es</span><span>Lengua · 6.º Primaria</span><span>Página 1 de 2</span></footer></section><section class="pagina"><header class="banda"><div><img class="banda-logo" src="../../../../../img-fichas/logo-esparta.png" alt="Academia Esparta"><div class="banda-lema">El esfuerzo de hoy es el éxito de mañana</div></div><div class="banda-d"><span class="pill">Lengua · Tipologías textuales</span><span class="banda-c">6.º Primaria · Lengua</span></div></header><div class="datos"><span>Nombre: <i></i></span><span>Fecha: <i></i></span></div><div class="rotulo"><span>Tipologías textuales</span><b></b></div><div class="ej-blq"><div class="mz"><div class="page-2-header">
@@ -239,6 +245,6 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
     <div class="prod-linea"></div>
     <div class="prod-linea"></div>
     <div class="prod-linea"></div>
-  </div></div></div><div class="lema-pie">📄 Lectura · Ficha 10</div><div class="fin"><span class="e">⭐</span><span>¡Muy bien!</span><span class="e">🏆</span></div><footer class="pie"><span>academiaesparta.es</span><span>Lengua · 6.º Primaria</span><span>Página 2 de 2</span></footer></section>
+  </div></div></div><div class="fin"><span class="e">⭐</span><span>¡Muy bien!</span><span class="e">🏆</span></div><footer class="pie"><span>academiaesparta.es</span><span>Lengua · 6.º Primaria</span><span>Página 2 de 2</span></footer></section>
 </body>
 </html>

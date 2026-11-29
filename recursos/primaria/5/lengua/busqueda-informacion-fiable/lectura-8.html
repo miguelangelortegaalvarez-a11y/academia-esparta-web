@@ -116,7 +116,8 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
 </style>
 <style id="repinta3">
 .mz{font-family:'Nunito',sans-serif;color:#25302a;font-size:15px;line-height:1.6}
-.mz *:not(.ej-emo):not(.e){font-family:'Nunito',sans-serif!important}
+.mz *:not(.ej-emo):not(.e):not(.esquema-arbol):not(.esquema-arbol *){font-family:'Nunito',sans-serif!important}
+.mz .esquema-arbol,.mz .esquema-arbol *{font-family:'Courier New',monospace!important}
 .mz b,.mz strong{font-weight:800}
 /* títulos de ejercicio */
 .mz .seccion-titulo,.mz .pregunta-enunciado,.mz .ej-titulo,.mz .instruccion,.mz .ej-enunciado,.mz .problema-enunciado{font-size:17px!important;font-weight:700!important;
@@ -145,12 +146,28 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
 .mz .hueco-w{display:inline-block;min-width:70px;border-bottom:1.5px solid #6f8a78;height:1em;vertical-align:baseline}
 .mz .page-break{display:none!important}
 .mz .page-2-ref{display:none!important}
-.mz td.vacio,.mz td:empty{height:40px!important}
+.mz .mini-tipo-resp{height:auto!important;min-height:30px;padding:2px 8px}
+.mz .valor{top:-22px!important}.mz .grafico-eje-y{top:-30px!important}
+.mz .arg-grid{grid-template-columns:max-content 1fr!important}
+.mz .rima-cell{min-height:56px!important}
+.mz :is(.ej-block,.pregunta-bloque) th{background:#eef5f0!important;color:#1F3D2B!important}
+.mz .def-titulo{color:#2e7d4f!important;font-weight:800!important;text-transform:uppercase;letter-spacing:.6px}
+.mz .campo em strong{min-width:0!important}
+.mz table:not(.op-t):not(:has(tr.linea)) :is(td.vacio,td:empty){height:40px!important}
+.mz tr.linea td{border-top-color:#222!important}
+.mz [class*="caja"]:empty:not(.supcaja){border-color:#6f8a78!important}
+.mz .supcaja{border-color:#222!important}
+.mz .tdiv td:first-child{border-right-color:#222!important}
+.mz .r3 td.h{border-bottom-color:#222!important}
+.mz .supcaja{border-radius:3px!important}
+.pagina .mz :is(.problema-enunciado,.ej-enunciado,.nb) b{font-size:inherit!important}
+.mz .ej-enunciado:not(:has(> .num)){display:block!important}
+.lema-pie{text-align:center;font:700 16px Nunito,sans-serif;color:#2e7d4f;margin-top:10px}
 .mz tbody tr:only-child td.vacio{height:110px!important}
 .mz .pregunta-enunciado:not(:has(> .num)){display:block!important}
 .mz .pregunta-enunciado{margin-top:16px!important}
 .mz .linea-resp:not(:empty){height:auto!important;border-bottom:0!important;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-end}
-.pagina .mz .nota{font-size:11px!important;white-space:nowrap}
+.pagina .mz .fila > .nota{font-size:11px!important;white-space:nowrap}
 .mz .reloj-item,.mz .frase-fila{min-width:0;flex-wrap:wrap}
 .mz .ej-emo{font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif!important;font-size:19px;line-height:1;flex:none}
 .mz .frag-respuesta{margin-top:10px!important}
@@ -163,32 +180,33 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
 .mz [class*="blank"]{border-bottom-width:1.5px!important}
 .mz .blank{min-width:60px}
 .mz .opciones{margin-bottom:14px!important}
-.mz table td{height:40px}
+
 .fin{display:flex;justify-content:center;align-items:center;gap:14px;font:700 24px Nunito,sans-serif;color:#1F3D2B;margin-top:14px}
 .fin .e{font-family:'Apple Color Emoji','Segoe UI Emoji',sans-serif;font-size:30px}
 </style>
 <style id="mates2-fijo">
 .m2l-c,.m2l-d,.m2l-u{font:800 1.3em 'Nunito',sans-serif;font-variation-settings:normal}
 .m2l-c{color:#2e8b57}.m2l-d{color:#d64541}.m2l-u{color:#2f6fd6}.m2l-um{color:#7e22ce}.m2l-dm{color:#c2410c}.m2l-cm{color:#a8701a}
-.m2l-um,.m2l-dm,.m2l-cm{font:800 1.3em 'Nunito',sans-serif;font-variation-settings:normal}
+.m2l-umm{color:#7e22ce}.m2l-dmm{color:#c2410c}.m2l-cmm{color:#a8701a}
+.m2l-umm,.m2l-dmm,.m2l-cmm,.m2l-um,.m2l-dm,.m2l-cm{font:800 1.3em 'Nunito',sans-serif;font-variation-settings:normal}
 </style>
 <style id="mates2-auto">
-.pagina .fuente-box > div{font-size:15.0px!important}
-.pagina .fuente-box strong{font-size:15.0px!important}
-.pagina .fuente-meta{font-size:15.0px!important}
-.pagina .fuente-titulo{font-size:15.0px!important}
-.pagina .lectura-label{font-size:15.0px!important}
-.pagina .num{font-size:16.1px!important;font-family:'Nunito',sans-serif!important;font-weight:700!important;font-variation-settings:normal!important}
-.pagina .opcion-fila > span{font-size:15.0px!important}
-.pagina .page-2-ref{font-size:15.0px!important}
-.pagina .palabras-count{font-size:15.0px!important}
-.pagina .recuerda-box{font-size:15.0px!important}
-.pagina .recuerda-box > em{font-size:15.0px!important}
-.pagina .recuerda-box > strong{font-size:15.0px!important}
-.pagina .recuerda-titulo{font-size:15.0px!important}
-.pagina .tipo-badge{font-size:15.0px!important}
-.pagina .vf-frase{font-size:15.0px!important}
-.pagina .vf-letra{font-size:15.0px!important}
+.pagina .mz .fuente-box > div{font-size:15.0px!important}
+.pagina .mz .fuente-box strong{font-size:15.0px!important}
+.pagina .mz .fuente-meta{font-size:15.0px!important}
+.pagina .mz .fuente-titulo{font-size:15.0px!important}
+.pagina .mz .lectura-label{font-size:15.0px!important}
+.pagina .mz .num{font-size:16.1px!important;font-family:'Nunito',sans-serif!important;font-weight:700!important;font-variation-settings:normal!important}
+.pagina .mz .opcion-fila > span{font-size:15.0px!important}
+.pagina .mz .page-2-ref{font-size:15.0px!important}
+.pagina .mz .palabras-count{font-size:15.0px!important}
+.pagina .mz .recuerda-box{font-size:15.0px!important}
+.pagina .mz .recuerda-box > em{font-size:15.0px!important}
+.pagina .mz .recuerda-box > strong{font-size:15.0px!important}
+.pagina .mz .recuerda-titulo{font-size:15.0px!important}
+.pagina .mz .tipo-badge{font-size:15.0px!important}
+.pagina .mz .vf-frase{font-size:15.0px!important}
+.pagina .mz .vf-letra{font-size:15.0px!important}
 </style>
 </head>
 <body>

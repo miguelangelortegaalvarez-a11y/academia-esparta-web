@@ -114,7 +114,8 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
 </style>
 <style id="repinta3">
 .mz{font-family:'Nunito',sans-serif;color:#25302a;font-size:15px;line-height:1.6}
-.mz *:not(.ej-emo):not(.e){font-family:'Nunito',sans-serif!important}
+.mz *:not(.ej-emo):not(.e):not(.esquema-arbol):not(.esquema-arbol *){font-family:'Nunito',sans-serif!important}
+.mz .esquema-arbol,.mz .esquema-arbol *{font-family:'Courier New',monospace!important}
 .mz b,.mz strong{font-weight:800}
 /* títulos de ejercicio */
 .mz .seccion-titulo,.mz .pregunta-enunciado,.mz .ej-titulo,.mz .instruccion,.mz .ej-enunciado,.mz .problema-enunciado{font-size:17px!important;font-weight:700!important;
@@ -143,9 +144,19 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
 .mz .hueco-w{display:inline-block;min-width:70px;border-bottom:1.5px solid #6f8a78;height:1em;vertical-align:baseline}
 .mz .page-break{display:none!important}
 .mz .page-2-ref{display:none!important}
+.mz .mini-tipo-resp{height:auto!important;min-height:30px;padding:2px 8px}
+.mz .valor{top:-22px!important}.mz .grafico-eje-y{top:-30px!important}
+.mz .arg-grid{grid-template-columns:max-content 1fr!important}
+.mz .rima-cell{min-height:56px!important}
+.mz :is(.ej-block,.pregunta-bloque) th{background:#eef5f0!important;color:#1F3D2B!important}
+.mz .def-titulo{color:#2e7d4f!important;font-weight:800!important;text-transform:uppercase;letter-spacing:.6px}
+.mz .campo em strong{min-width:0!important}
 .mz table:not(.op-t):not(:has(tr.linea)) :is(td.vacio,td:empty){height:40px!important}
 .mz tr.linea td{border-top-color:#222!important}
-.mz [class*="caja"]:empty{border-color:#6f8a78!important}
+.mz [class*="caja"]:empty:not(.supcaja){border-color:#6f8a78!important}
+.mz .supcaja{border-color:#222!important}
+.mz .tdiv td:first-child{border-right-color:#222!important}
+.mz .r3 td.h{border-bottom-color:#222!important}
 .mz .supcaja{border-radius:3px!important}
 .pagina .mz :is(.problema-enunciado,.ej-enunciado,.nb) b{font-size:inherit!important}
 .mz .ej-enunciado:not(:has(> .num)){display:block!important}
@@ -167,7 +178,7 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
 .mz [class*="blank"]{border-bottom-width:1.5px!important}
 .mz .blank{min-width:60px}
 .mz .opciones{margin-bottom:14px!important}
-.mz table:not(.op-t):not(:has(tr.linea)) td{height:40px}
+
 .fin{display:flex;justify-content:center;align-items:center;gap:14px;font:700 24px Nunito,sans-serif;color:#1F3D2B;margin-top:14px}
 .fin .e{font-family:'Apple Color Emoji','Segoe UI Emoji',sans-serif;font-size:30px}
 </style>
@@ -178,23 +189,23 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
 .m2l-umm,.m2l-dmm,.m2l-cmm,.m2l-um,.m2l-dm,.m2l-cm{font:800 1.3em 'Nunito',sans-serif;font-variation-settings:normal}
 </style>
 <style id="mates2-auto">
-.pagina .clasif-titulo{font-size:15.0px!important}
-.pagina .mini-cuerpo{font-size:15.0px!important}
-.pagina .mini-letra{font-size:15.0px!important}
-.pagina .mini-tipo-resp{font-size:15.0px!important}
-.pagina .mini-titulo > span{font-size:15.0px!important}
-.pagina .num{font-size:16.1px!important;font-family:'Nunito',sans-serif!important;font-weight:700!important;font-variation-settings:normal!important}
-.pagina .page-2-ref{font-size:15.0px!important}
-.pagina .preguntas-label{font-size:15.0px!important}
-.pagina .recuerda-box{font-size:15.0px!important}
-.pagina .recuerda-box > strong{font-size:15.0px!important}
-.pagina .recuerda-box em{font-size:15.0px!important}
-.pagina .recuerda-box li{font-size:15.0px!important}
-.pagina .recuerda-box strong{font-size:15.0px!important}
-.pagina .recuerda-titulo{font-size:15.0px!important}
-.pagina .tipo-badge{font-size:15.0px!important}
-.pagina .vf-frase{font-size:15.0px!important}
-.pagina .vf-letra{font-size:15.0px!important}
+.pagina .mz .clasif-titulo{font-size:15.0px!important}
+.pagina .mz .mini-cuerpo{font-size:15.0px!important}
+.pagina .mz .mini-letra{font-size:15.0px!important}
+.pagina .mz .mini-tipo-resp{font-size:15.0px!important}
+.pagina .mz .mini-titulo > span{font-size:15.0px!important}
+.pagina .mz .num{font-size:16.1px!important;font-family:'Nunito',sans-serif!important;font-weight:700!important;font-variation-settings:normal!important}
+.pagina .mz .page-2-ref{font-size:15.0px!important}
+.pagina .mz .preguntas-label{font-size:15.0px!important}
+.pagina .mz .recuerda-box{font-size:15.0px!important}
+.pagina .mz .recuerda-box > strong{font-size:15.0px!important}
+.pagina .mz .recuerda-box em{font-size:15.0px!important}
+.pagina .mz .recuerda-box li{font-size:15.0px!important}
+.pagina .mz .recuerda-box strong{font-size:15.0px!important}
+.pagina .mz .recuerda-titulo{font-size:15.0px!important}
+.pagina .mz .tipo-badge{font-size:15.0px!important}
+.pagina .mz .vf-frase{font-size:15.0px!important}
+.pagina .mz .vf-letra{font-size:15.0px!important}
 </style>
 </head>
 <body>
@@ -208,16 +219,13 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
       <li><strong>Argumentativo:</strong> defiende una <em>opinión</em> con argumentos. Se ve en artículos de opinión, debates y reseñas.</li>
       <li><strong>Instructivo:</strong> indica <em>cómo hacer algo</em>, paso a paso. Aparece en recetas, manuales y reglas de juego.</li>
     </ul>
-  </div></div></div><div class="ej-blq"><div class="mz"><div class="preguntas-label" style="font-size: 12px; margin-bottom: 6px;">Lee los tres mini-textos y escribe al lado de qué tipo es cada uno:</div>
-<div class="mini-texto">
+  </div></div></div><div class="ej-blq"><div class="mz"><div class="preguntas-label" style="font-size: 12px; margin-bottom: 6px;">Lee los tres mini-textos y escribe al lado de qué tipo es cada uno:</div></div></div><div class="ej-blq"><div class="mz"><div class="mini-texto">
     <div class="mini-titulo"><span><span class="mini-letra">A.</span> El sistema solar</span><span class="mini-tipo-resp">Tipo: <span class="hueco-w" style="min-width:108px"></span></span></div>
     <div class="mini-cuerpo">El sistema solar está formado por una estrella, el Sol, y ocho planetas que giran a su alrededor. Los cuatro más cercanos al Sol —Mercurio, Venus, la Tierra y Marte— son rocosos y de pequeño tamaño. Los otros cuatro —Júpiter, Saturno, Urano y Neptuno— son gigantes y están formados, sobre todo, por gases.</div>
-  </div>
-<div class="mini-texto">
+  </div></div></div><div class="ej-blq"><div class="mz"><div class="mini-texto">
     <div class="mini-titulo"><span><span class="mini-letra">B.</span> Cómo plantar una lenteja</span><span class="mini-tipo-resp">Tipo: <span class="hueco-w" style="min-width:108px"></span></span></div>
     <div class="mini-cuerpo">1. Coge un vaso transparente y coloca un algodón húmedo en el fondo. 2. Pon dos o tres lentejas encima del algodón, separadas entre sí. 3. Coloca el vaso cerca de una ventana donde reciba luz. 4. Vigila cada día que el algodón no se seque y añade unas gotas de agua si es necesario. 5. En pocos días empezarás a ver salir las primeras raíces.</div>
-  </div>
-<div class="mini-texto">
+  </div></div></div><div class="ej-blq"><div class="mz"><div class="mini-texto">
     <div class="mini-titulo"><span><span class="mini-letra">C.</span> Más recreo, mejor aprendizaje</span><span class="mini-tipo-resp">Tipo: <span class="hueco-w" style="min-width:108px"></span></span></div>
     <div class="mini-cuerpo">Creo que los recreos del colegio deberían ser más largos. Cuando jugamos al aire libre, el cerebro descansa y luego rinde mejor en clase. Además, durante el recreo aprendemos a convivir, a resolver pequeños conflictos y a hacer amigos. Por eso, alargar el recreo no es perder tiempo: es ganar tiempo de aprendizaje real.</div>
   </div></div></div><footer class="pie"><span>academiaesparta.es</span><span>Lengua · 6.º Primaria</span><span>Página 1 de 2</span></footer></section><section class="pagina"><header class="banda"><div><img class="banda-logo" src="../../../../../img-fichas/logo-esparta.png" alt="Academia Esparta"><div class="banda-lema">El esfuerzo de hoy es el éxito de mañana</div></div><div class="banda-d"><span class="pill">Lengua · Tipologías textuales</span><span class="banda-c">6.º Primaria · Lengua</span></div></header><div class="datos"><span>Nombre: <i></i></span><span>Fecha: <i></i></span></div><div class="rotulo"><span>Tipologías textuales</span><b></b></div><div class="ej-blq"><div class="mz"><div class="page-2-header">
@@ -267,6 +275,6 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
         <div class="vf-fila"><span class="vf-letra">c)</span><span class="vf-frase">Indicar paso a paso cómo apuntarse al concurso de cuentos.</span><span class="vf-resp" style="width: 110px; font-size: 11px;"></span></div>
       </div></div></div><div class="ej-blq"><div class="mz"><div class="pregunta-enunciado"><span class="num">4.</span><span class="ej-emo">⭐</span><span class="txt-flex"> Escribe <strong>una frase</strong> que pudiera aparecer en un texto argumentativo a favor de tener más libros en la biblioteca del colegio.</span></div>
 <div class="linea-resp"></div>
-<div class="linea-resp"></div></div></div><div class="lema-pie">📄 Lectura · Ficha 1</div><div class="fin"><span class="e">⭐</span><span>¡Muy bien!</span><span class="e">🏆</span></div><footer class="pie"><span>academiaesparta.es</span><span>Lengua · 6.º Primaria</span><span>Página 2 de 2</span></footer></section>
+<div class="linea-resp"></div></div></div><div class="fin"><span class="e">⭐</span><span>¡Muy bien!</span><span class="e">🏆</span></div><footer class="pie"><span>academiaesparta.es</span><span>Lengua · 6.º Primaria</span><span>Página 2 de 2</span></footer></section>
 </body>
 </html>

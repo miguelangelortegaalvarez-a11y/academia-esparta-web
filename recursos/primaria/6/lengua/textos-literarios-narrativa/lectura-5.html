@@ -114,7 +114,8 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
 </style>
 <style id="repinta3">
 .mz{font-family:'Nunito',sans-serif;color:#25302a;font-size:15px;line-height:1.6}
-.mz *:not(.ej-emo):not(.e){font-family:'Nunito',sans-serif!important}
+.mz *:not(.ej-emo):not(.e):not(.esquema-arbol):not(.esquema-arbol *){font-family:'Nunito',sans-serif!important}
+.mz .esquema-arbol,.mz .esquema-arbol *{font-family:'Courier New',monospace!important}
 .mz b,.mz strong{font-weight:800}
 /* títulos de ejercicio */
 .mz .seccion-titulo,.mz .pregunta-enunciado,.mz .ej-titulo,.mz .instruccion,.mz .ej-enunciado,.mz .problema-enunciado{font-size:17px!important;font-weight:700!important;
@@ -143,9 +144,19 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
 .mz .hueco-w{display:inline-block;min-width:70px;border-bottom:1.5px solid #6f8a78;height:1em;vertical-align:baseline}
 .mz .page-break{display:none!important}
 .mz .page-2-ref{display:none!important}
+.mz .mini-tipo-resp{height:auto!important;min-height:30px;padding:2px 8px}
+.mz .valor{top:-22px!important}.mz .grafico-eje-y{top:-30px!important}
+.mz .arg-grid{grid-template-columns:max-content 1fr!important}
+.mz .rima-cell{min-height:56px!important}
+.mz :is(.ej-block,.pregunta-bloque) th{background:#eef5f0!important;color:#1F3D2B!important}
+.mz .def-titulo{color:#2e7d4f!important;font-weight:800!important;text-transform:uppercase;letter-spacing:.6px}
+.mz .campo em strong{min-width:0!important}
 .mz table:not(.op-t):not(:has(tr.linea)) :is(td.vacio,td:empty){height:40px!important}
 .mz tr.linea td{border-top-color:#222!important}
-.mz [class*="caja"]:empty{border-color:#6f8a78!important}
+.mz [class*="caja"]:empty:not(.supcaja){border-color:#6f8a78!important}
+.mz .supcaja{border-color:#222!important}
+.mz .tdiv td:first-child{border-right-color:#222!important}
+.mz .r3 td.h{border-bottom-color:#222!important}
 .mz .supcaja{border-radius:3px!important}
 .pagina .mz :is(.problema-enunciado,.ej-enunciado,.nb) b{font-size:inherit!important}
 .mz .ej-enunciado:not(:has(> .num)){display:block!important}
@@ -167,7 +178,7 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
 .mz [class*="blank"]{border-bottom-width:1.5px!important}
 .mz .blank{min-width:60px}
 .mz .opciones{margin-bottom:14px!important}
-.mz table:not(.op-t):not(:has(tr.linea)) td{height:40px}
+
 .fin{display:flex;justify-content:center;align-items:center;gap:14px;font:700 24px Nunito,sans-serif;color:#1F3D2B;margin-top:14px}
 .fin .e{font-family:'Apple Color Emoji','Segoe UI Emoji',sans-serif;font-size:30px}
 </style>
@@ -178,23 +189,23 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
 .m2l-umm,.m2l-dmm,.m2l-cmm,.m2l-um,.m2l-dm,.m2l-cm{font:800 1.3em 'Nunito',sans-serif;font-variation-settings:normal}
 </style>
 <style id="mates2-auto">
-.pagina .clasif-titulo{font-size:15.0px!important}
-.pagina .mini-cuerpo{font-size:15.0px!important}
-.pagina .mini-letra{font-size:15.0px!important}
-.pagina .mini-tipo-resp{font-size:15.0px!important}
-.pagina .mini-titulo > span{font-size:15.0px!important}
-.pagina .num{font-size:16.1px!important;font-family:'Nunito',sans-serif!important;font-weight:700!important;font-variation-settings:normal!important}
-.pagina .page-2-ref{font-size:15.0px!important}
-.pagina .preguntas-label{font-size:15.0px!important}
-.pagina .recuerda-box{font-size:15.0px!important}
-.pagina .recuerda-box > em{font-size:15.0px!important}
-.pagina .recuerda-box em{font-size:15.0px!important}
-.pagina .recuerda-box li{font-size:15.0px!important}
-.pagina .recuerda-box strong{font-size:15.0px!important}
-.pagina .recuerda-titulo{font-size:15.0px!important}
-.pagina .tipo-badge{font-size:15.0px!important}
-.pagina .vf-frase{font-size:15.0px!important}
-.pagina .vf-letra{font-size:15.0px!important}
+.pagina .mz .clasif-titulo{font-size:15.0px!important}
+.pagina .mz .mini-cuerpo{font-size:15.0px!important}
+.pagina .mz .mini-letra{font-size:15.0px!important}
+.pagina .mz .mini-tipo-resp{font-size:15.0px!important}
+.pagina .mz .mini-titulo > span{font-size:15.0px!important}
+.pagina .mz .num{font-size:16.1px!important;font-family:'Nunito',sans-serif!important;font-weight:700!important;font-variation-settings:normal!important}
+.pagina .mz .page-2-ref{font-size:15.0px!important}
+.pagina .mz .preguntas-label{font-size:15.0px!important}
+.pagina .mz .recuerda-box{font-size:15.0px!important}
+.pagina .mz .recuerda-box > em{font-size:15.0px!important}
+.pagina .mz .recuerda-box em{font-size:15.0px!important}
+.pagina .mz .recuerda-box li{font-size:15.0px!important}
+.pagina .mz .recuerda-box strong{font-size:15.0px!important}
+.pagina .mz .recuerda-titulo{font-size:15.0px!important}
+.pagina .mz .tipo-badge{font-size:15.0px!important}
+.pagina .mz .vf-frase{font-size:15.0px!important}
+.pagina .mz .vf-letra{font-size:15.0px!important}
 </style>
 </head>
 <body>
@@ -208,16 +219,13 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
       <li><strong>Narrador omnisciente</strong> (3ª persona): lo sabe <em>todo</em>. Conoce los pensamientos y los sentimientos de los personajes, incluso los que ellos esconden.</li>
       <li><strong>Narrador observador</strong> (3ª persona): solo cuenta lo que se ve y se oye, como si fuera una cámara. No entra en lo que piensan los personajes.</li>
     </ul>
-  </div></div></div><div class="ej-blq"><div class="mz"><div class="preguntas-label" style="font-size: 12px; margin-bottom: 6px;">Lee los tres mini-textos y escribe al lado qué tipo de narrador usa cada uno:</div>
-<div class="mini-texto">
+  </div></div></div><div class="ej-blq"><div class="mz"><div class="preguntas-label" style="font-size: 12px; margin-bottom: 6px;">Lee los tres mini-textos y escribe al lado qué tipo de narrador usa cada uno:</div></div></div><div class="ej-blq"><div class="mz"><div class="mini-texto">
     <div class="mini-titulo"><span><span class="mini-letra">A.</span> El examen</span><span class="mini-tipo-resp">Narrador: <span class="hueco-w" style="min-width:108px"></span></span></div>
     <div class="mini-cuerpo">Aquella mañana entré en clase con el corazón a mil. No había estudiado el último tema y rezaba para que la profesora no preguntara los reyes godos. Cuando vi el examen sobre la mesa, sentí un escalofrío. «Tranquilo —me dije—, tú puedes con esto.»</div>
-  </div>
-<div class="mini-texto">
+  </div></div></div><div class="ej-blq"><div class="mz"><div class="mini-texto">
     <div class="mini-titulo"><span><span class="mini-letra">B.</span> El parque a las cinco</span><span class="mini-tipo-resp">Narrador: <span class="hueco-w" style="min-width:108px"></span></span></div>
     <div class="mini-cuerpo">Una niña pequeña empujaba un columpio vacío. Un hombre mayor leía un periódico en el banco de al lado. Dos chicos pasaron corriendo detrás de un balón. El reloj de la iglesia dio las cinco y, poco a poco, el parque empezó a llenarse de gente.</div>
-  </div>
-<div class="mini-texto">
+  </div></div></div><div class="ej-blq"><div class="mz"><div class="mini-texto">
     <div class="mini-titulo"><span><span class="mini-letra">C.</span> La carta</span><span class="mini-tipo-resp">Narrador: <span class="hueco-w" style="min-width:108px"></span></span></div>
     <div class="mini-cuerpo">Elena abrió el buzón con desgana, sin saber que aquella carta iba a cambiarle el verano. Por dentro, le temblaban las manos sin que ella misma supiera por qué. En el segundo piso, su madre la espiaba desde la ventana y sonreía: sabía perfectamente lo que decía la carta.</div>
   </div></div></div><footer class="pie"><span>academiaesparta.es</span><span>Lengua · 6.º Primaria</span><span>Página 1 de 2</span></footer></section><section class="pagina"><header class="banda"><div><img class="banda-logo" src="../../../../../img-fichas/logo-esparta.png" alt="Academia Esparta"><div class="banda-lema">El esfuerzo de hoy es el éxito de mañana</div></div><div class="banda-d"><span class="pill">Lengua · Textos literarios: narrativa</span><span class="banda-c">6.º Primaria · Lengua</span></div></header><div class="datos"><span>Nombre: <i></i></span><span>Fecha: <i></i></span></div><div class="rotulo"><span>Textos literarios: narrativa</span><b></b></div><div class="ej-blq"><div class="mz"><div class="page-2-header">
@@ -251,6 +259,6 @@ body{font-family:'Nunito',sans-serif;color:var(--tinta);background:#e9e9e9;paddi
       </div></div></div><div class="ej-blq"><div class="mz"><div class="pregunta-enunciado"><span class="num">3.</span><span class="ej-emo">🎯</span><span class="txt-flex"> Reescribe el comienzo del texto A («Aquella mañana entré en clase...») usando un <strong>narrador omnisciente</strong> (3ª persona, sabiendo lo que el personaje piensa). Llama al personaje <em>Hugo</em>:</span></div>
 <div class="linea-resp"></div>
 <div class="linea-resp"></div>
-<div class="linea-resp"></div></div></div><div class="lema-pie">📄 Lectura · Ficha 5</div><div class="fin"><span class="e">⭐</span><span>¡Muy bien!</span><span class="e">🏆</span></div><footer class="pie"><span>academiaesparta.es</span><span>Lengua · 6.º Primaria</span><span>Página 2 de 2</span></footer></section>
+<div class="linea-resp"></div></div></div><div class="fin"><span class="e">⭐</span><span>¡Muy bien!</span><span class="e">🏆</span></div><footer class="pie"><span>academiaesparta.es</span><span>Lengua · 6.º Primaria</span><span>Página 2 de 2</span></footer></section>
 </body>
 </html>
