@@ -15,7 +15,7 @@ Al abrir, **solo este fichero**. Lo de fichas se lee cuando Miguel pide algo de 
 |---|---|
 | **Fichas en formato nuevo** (letras, conciencia, convertir 1º-2º, 3º-4º en Nunito, Leoni, interactivas con voz) | `.claude/contexto/formato-nuevo.md` |
 | **Fichas de Mates** (cualquier curso, sub-bloques, recetas, asserts, validador) | `.claude/contexto/fichas-mates.md` |
-| **Seguir con 6º de Mates** | `.claude/contexto/mates-6.md` (+ `fichas-mates.md`) |
+| **Algo de 6º de Mates** | `.claude/contexto/mates-6.md` (19 temas antiguos) + memoria `project_mates6_15_temas` y `herramientas/mates-6-nuevas/` (los 15 nuevos) |
 | **Algo de lo hecho en Mates 1º-5º** (cómo se hizo un sub-bloque, sus niveles, un componente SVG) | `.claude/contexto/historico/mates-N.md` (buscar con grep, no leer entero) |
 | **Rendimiento, fuentes, SRI, árbol completo de carpetas** | `.claude/contexto/web-tecnico.md` |
 | **Diseño de páginas web** | `DISENO.md` |
@@ -34,7 +34,7 @@ Al abrir, **solo este fichero**. Lo de fichas se lee cuando Miguel pide algo de 
 | 3º | 79 | 198 | ✅ **Nuevo** (Nunito, página + PDF, 29-nov-2026) |
 | 4º | 108 | 198 | ✅ **Nuevo** (Nunito, 29-nov-2026) |
 | 5º | 150 | 204 | ✅ **Nuevo** (Nunito, 29-nov-2026) |
-| 6º | 150 | 114 (19/34) | ✅ **Nuevo** (Nunito, 29-nov-2026) — Mates con 15 sub-bloques sin hacer |
+| 6º | 150 | 204 (34/34) | ✅ **Nuevo** (Nunito, 29-nov-2026) — los 15 temas que faltaban de Mates, creados el 29-nov-2026 (211a2e7a) |
 
 Además: 1º ESO Mates solo álgebra (4 páginas) · blog con 9 artículos · servicios Logopedia, Psicología, Quiénes somos.
 
@@ -139,7 +139,7 @@ Template aprobado **26 abril 2026** — no variar tamaños ni márgenes.
 
 ### Prioridad alta
 1. **Decisiones dudosas del repintado 3º-6º** (noche 28→29-nov, todo subido y auditado con `herramientas/fichas-3-4/repinta.py`): repasarlas con Miguel — memoria `decisiones_noche_29nov` y `project_noche_3_a_6`.
-2. **6º de Mates** — 15 sub-bloques sin hacer. Decidir con Miguel si se sigue y en qué formato (`mates-6.md`).
+2. **6º de Mates — revisar con Miguel las dudas de los 15 temas nuevos** (29-nov, 90 fichas, commit 211a2e7a): memoria `project_mates6_15_temas`. Herramienta para rehacer o ampliar: `herramientas/mates-6-nuevas/` (motor.py + un script por tema; `python3 temas/<slug>.py --puerto 99xx`).
 
 ### Prioridad media — más adelante
 
