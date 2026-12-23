@@ -2951,25 +2951,25 @@
           <div class="luz-cap">
             <p class="luz-anio">2009 <span>El inicio</span></p>
             <h3>Dos amigos. Dos&nbsp;aulas. Cero&nbsp;garantías.</h3>
-            <p>Un local pequeño, que compaginábamos con otros trabajos. Lo que nos sobraba era convicción.</p>
-            <p class="luz-gancho">Y entonces llegó la tormenta.</p>
+            <p>Abrimos en un local pequeño, con 11 alumnos. Lo que nos sobraba era convicción.</p>
+            <p class="luz-gancho">Abrir fue lo fácil.</p>
           </div>
           <div class="luz-cap">
-            <p class="luz-anio luz-anio-txt">Años difíciles</p>
-            <h3>Lo fácil era apagar la&nbsp;luz</h3>
-            <p>Fueron años muy duros. Pero dentro había alumnos que contaban con nosotros, y la luz siguió encendida.</p>
-            <p class="luz-gancho">Hasta que un día…</p>
+            <p class="luz-anio luz-anio-txt">2009–2011 <span>Los primeros años</span></p>
+            <h3>Lo difícil era mantener la luz&nbsp;encendida</h3>
+            <p>Con tan pocos alumnos no había beneficios. Teníamos otros trabajos para poder mantener la academia abierta.</p>
+            <p class="luz-gancho">Y en 2012, por fin, dejó de llover.</p>
           </div>
           <div class="luz-cap">
             <p class="luz-anio">2016 <span>Primera mudanza</span></p>
             <h3>Ya no cabíamos</h3>
-            <p>Cada vez venían más familias. Cogimos nuestra luz y nos la llevamos a un sitio más grande, con nuevos compañeros.</p>
-            <p class="luz-gancho">Todo iba bien. Y el mundo se paró.</p>
+            <p>Las cosas ya iban bien y cada vez venían más familias. Cogimos nuestra luz y nos la llevamos a un local más grande.</p>
+            <p class="luz-gancho">Todo iba bien. Hasta que llegó 2020.</p>
           </div>
           <div class="luz-cap">
             <p class="luz-anio">2020 <span>El COVID</span></p>
             <h3>El COVID apagó las aulas. Las clases,&nbsp;no.</h3>
-            <p>En 48 horas, la academia estaba en casa de cada alumno. Cero parones.</p>
+            <p>Volvieron las dificultades. Pero en 48 horas la academia estaba en casa de cada alumno. Cero parones.</p>
             <p class="luz-gancho">¿Y al volver?</p>
           </div>
           <div class="luz-cap">
@@ -3194,7 +3194,7 @@
         for (const [ini, de, a2] of [[2.38, AX, BX], [4.5, BX, NX]]) { const viaje = lim((s - ini) / .34); if (viaje > 0 && viaje < 1) for (let k = 0; k < 16; k++) { const q = lim(viaje - k * .016), e = q * q * (3 - 2 * q), x = mez(de, a2, e), y = mez(-56, -94, e) - 74 * sin(PI * e), a = (1 - k / 16) * min(1, viaje * 9, (1 - viaje) * 9); halo(LUZ, x, y, 70 - k * 3, 70 - k * 3, a * .8); if (!k) { cx.globalAlpha = a; cx.fillStyle = '#fff6df'; cx.beginPath(); cx.arc(x, y, 5, 0, 7); cx.fill(); cx.globalAlpha = 1; } } }
 
         // Gente
-        const cuantos = pista(s, [[.7, 0], [1, 4], [1.6, 4], [1.85, 1], [2.3, 1], [2.75, 10], [3.4, 10], [3.6, 0], [4.32, 0], [4.46, 9], [5.1, 16], [6, 22]]), pX = s < 3.5 ? mez(AX, BX + 54, paso(s, 2.5, 2.85)) : mez(BX + 54, NX + 32, paso(s, 4.56, 4.9));
+        const cuantos = pista(s, [[.6, 0], [.95, 11], [1.55, 11], [1.85, 1], [2.3, 1], [2.75, 10], [3.4, 10], [3.6, 0], [4.32, 0], [4.46, 9], [5.1, 16], [6, 22]]), pX = s < 3.5 ? mez(AX, BX + 54, paso(s, 2.5, 2.85)) : mez(BX + 54, NX + 32, paso(s, 4.56, 4.9));
         gente.forEach((q, i) => {
           const vis = lim(cuantos - i); if (!vis) return;
           const f = (t * q.v * (150 / q.r) + q.o) % 1, dist = q.r * (1 - f), a = vis * min(1, f * 6, dist / 14); if (a <= .02) return;
@@ -3227,9 +3227,9 @@
       medir();
       if (quieto) return;
 
-      const ETAPAS = ['', '2009', '', '2016', '2020', '2025', 'Hoy'];
+      const ETAPAS = ['', '2009', '2011', '2016', '2020', '2025', 'Hoy'];
       const irA = i => { const r = sec.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * (i / FIN), behavior: 'smooth' }); };
-      const puntos = ETAPAS.map((n, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; if (!n) b.setAttribute('aria-label', i ? 'Años difíciles' : 'Inicio de la historia'); b.addEventListener('click', () => irA(i)); guia.append(b); return b; });
+      const puntos = ETAPAS.map((n, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; if (!n) b.setAttribute('aria-label', 'Inicio de la historia'); b.addEventListener('click', () => irA(i)); guia.append(b); return b; });
       let act = -1;
       const meta = () => { const r = sec.getBoundingClientRect(); return lim(-r.top / (r.height - caja.clientHeight)) * FIN; };
       function textos() {
