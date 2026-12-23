@@ -1305,150 +1305,6 @@
       .recursos-portal { display: none; }
 
       /* =============================================
-         10. SERVICES
-         ============================================= */
-      /* ── Service row layout ── */
-      .svc-section { padding: 4rem 2rem; }
-      #speech  { background: var(--light); }
-      #psychology { background: #fff; }
-
-      .svc-row {
-        display: grid;
-        grid-template-columns: 260px 1fr;
-        gap: 3.5rem;
-        max-width: 960px;
-        margin: 0 auto;
-        align-items: start;
-      }
-      .svc-row-reverse { grid-template-columns: 1fr 260px; }
-      .svc-row-reverse .svc-card { order: 2; }
-      .svc-row-reverse .svc-details { order: 1; }
-
-      .svc-card {
-        background: linear-gradient(150deg, var(--primary-darker) 0%, var(--primary) 100%);
-        border-radius: 20px;
-        padding: 2.5rem 1.8rem;
-        text-align: center;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 1rem;
-        position: sticky;
-        top: 90px;
-        box-shadow: 0 12px 36px rgba(14,147,67,0.28);
-      }
-      .svc-card-emoji {
-        font-size: 3.4rem;
-        width: 90px; height: 90px;
-        border-radius: 50%;
-        background: rgba(255,255,255,0.14);
-        border: 2px solid rgba(255,255,255,0.28);
-        display: flex; align-items: center; justify-content: center;
-        transition: transform 0.3s ease;
-      }
-      .svc-card:hover .svc-card-emoji { transform: scale(1.1) rotate(-4deg); }
-      .svc-card h2 { color: #fff; font-size: 1.55rem; font-weight: 800; }
-      .svc-card p  { color: rgba(255,255,255,0.65); font-size: 0.82rem; line-height: 1.5; }
-
-      .svc-details {
-        display: flex;
-        flex-direction: column;
-        gap: 1.2rem;
-      }
-      .svc-label {
-        font-size: 0.7rem;
-        font-weight: 700;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: var(--primary);
-      }
-      .svc-details h3 {
-        font-size: 1.65rem;
-        font-weight: 800;
-        color: var(--dark);
-        line-height: 1.2;
-        margin-top: -0.3rem;
-      }
-      .svc-details p {
-        font-size: 0.95rem;
-        color: var(--gray);
-        line-height: 1.72;
-      }
-      .service-chips {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-      }
-      .service-chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.35rem;
-        background: #fff;
-        border: 1.5px solid rgba(14,147,67,0.2);
-        color: var(--primary-darker);
-        font-size: 0.81rem;
-        font-weight: 600;
-        padding: 0.36rem 0.82rem;
-        border-radius: 9999px;
-        transition: var(--ease);
-        cursor: help;
-        position: relative;
-      }
-      #speech .service-chip { background: #f0fdf4; }
-      .service-chip:hover {
-        background: var(--primary);
-        color: #fff;
-        border-color: var(--primary);
-        transform: translateY(-4px);
-        z-index: 10;
-      }
-
-      /* Tooltip */
-      .service-chip::before {
-        content: attr(data-tip);
-        position: absolute;
-        bottom: calc(100% + 11px);
-        left: 50%;
-        transform: translateX(-50%) translateY(6px);
-        background: var(--primary-darker);
-        color: #fff;
-        font-size: 0.75rem;
-        font-weight: 500;
-        font-style: normal;
-        line-height: 1.55;
-        letter-spacing: 0;
-        padding: 0.7rem 1rem;
-        border-radius: 10px;
-        width: 210px;
-        text-align: left;
-        pointer-events: none;
-        opacity: 0;
-        transition: opacity 0.22s ease, transform 0.22s ease;
-        z-index: 200;
-        box-shadow: 0 8px 28px rgba(0,0,0,0.22);
-        white-space: normal;
-      }
-      /* Arrow */
-      .service-chip::after {
-        content: '';
-        position: absolute;
-        bottom: calc(100% + 5px);
-        left: 50%;
-        transform: translateX(-50%) translateY(6px);
-        border: 5px solid transparent;
-        border-top-color: var(--primary-darker);
-        pointer-events: none;
-        opacity: 0;
-        transition: opacity 0.22s ease, transform 0.22s ease;
-        z-index: 200;
-      }
-      .service-chip:hover::before,
-      .service-chip:hover::after {
-        opacity: 1;
-        transform: translateX(-50%) translateY(0);
-      }
-
-      /* =============================================
          11. CONTACT
          ============================================= */
       .contact-grid {
@@ -1605,10 +1461,6 @@
         .stat-item:nth-last-child(-n+2) { border-bottom: none; }
         .stat-item:last-child { border-right: none; }
 
-        .svc-row, .svc-row-reverse { grid-template-columns: 1fr; gap: 2rem; }
-        .svc-row-reverse .svc-card { order: 0; }
-        .svc-row-reverse .svc-details { order: 1; }
-        .svc-card { position: static; }
         .portales-duo { grid-template-columns: 1fr; }
 
         .section { padding: 3.5rem 1.5rem; }
@@ -2357,137 +2209,6 @@
       }
       @media (max-width: 768px) {
         .levels-premium { padding: 4rem 1rem 4.5rem !important; }
-      }
-
-      /* LOGOPEDIA + PSICOLOGÍA PREMIUM (svc-section) */
-      .svc-premium {
-        position: relative;
-        color: #ecfdf5;
-        padding: 5rem 1.5rem 5rem !important;
-        overflow: hidden;
-      }
-      .svc-premium-a { background: #064e3b !important; }
-      .svc-premium-b { background: #053a2c !important; }
-      .svc-premium .reveal { opacity: 1 !important; transform: none !important; }
-      .svc-premium .svc-row {
-        position: relative;
-        z-index: 2;
-        max-width: 1100px;
-        margin: 0 auto;
-        gap: 3rem !important;
-      }
-      .svc-premium .svc-card {
-        background: rgba(6,78,59,0.55) !important;
-        border: 1px solid rgba(74,222,128,0.2) !important;
-        backdrop-filter: blur(12px);
-        border-radius: 22px !important;
-        padding: 2.5rem 2rem !important;
-        text-align: center !important;
-        box-shadow: 0 12px 36px rgba(0,0,0,0.25) !important;
-      }
-      .svc-premium .svc-card-emoji {
-        font-size: 3.5rem !important;
-        margin-bottom: 1rem !important;
-        filter: drop-shadow(0 0 20px rgba(74,222,128,0.35));
-      }
-      .svc-premium .svc-card h2 {
-        font-family: 'Fraunces', 'Cormorant Garamond', serif !important;
-        font-weight: 400 !important;
-        font-size: 2rem !important;
-        color: #ffffff !important;
-        letter-spacing: -0.02em !important;
-        margin-bottom: 0.5rem !important;
-      }
-      .svc-premium .svc-card p {
-        font-family: 'Poppins', sans-serif !important;
-        font-weight: 300 !important;
-        color: rgba(236,253,245,0.65) !important;
-        font-size: 0.98rem !important;
-      }
-      .svc-premium .svc-details {
-        max-width: 600px;
-      }
-      .svc-premium .svc-label {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.55rem;
-        padding: 0.4rem 1rem;
-        border-radius: 9999px;
-        border: 1px solid rgba(74,222,128,0.25);
-        background: rgba(74,222,128,0.06);
-        font-family: 'Poppins', sans-serif !important;
-        font-size: 0.62rem !important;
-        letter-spacing: 0.22em !important;
-        text-transform: uppercase;
-        font-weight: 500 !important;
-        color: rgba(167,243,208,0.9) !important;
-        margin-bottom: 1.25rem !important;
-      }
-      .svc-premium .svc-details h3 {
-        font-family: 'Fraunces', 'Cormorant Garamond', serif !important;
-        font-weight: 400 !important;
-        font-size: clamp(1.6rem, 3vw, 2.2rem) !important;
-        line-height: 1.15 !important;
-        letter-spacing: -0.02em !important;
-        color: #ffffff !important;
-        margin-bottom: 1rem !important;
-      }
-      .svc-premium .svc-details > p {
-        font-family: 'Poppins', sans-serif !important;
-        font-weight: 300 !important;
-        font-size: 1rem !important;
-        line-height: 1.65 !important;
-        color: rgba(236,253,245,0.75) !important;
-        margin-bottom: 1.5rem !important;
-      }
-      .svc-premium .svc-details > p strong {
-        color: #ffffff !important;
-        font-weight: 500 !important;
-      }
-      .svc-premium .service-chips {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.6rem !important;
-        margin-bottom: 1.75rem !important;
-      }
-      .svc-premium .service-chip {
-        background: rgba(74,222,128,0.08) !important;
-        border: 1px solid rgba(74,222,128,0.22) !important;
-        color: rgba(236,253,245,0.95) !important;
-        font-family: 'Poppins', sans-serif !important;
-        font-size: 0.78rem !important;
-        font-weight: 400 !important;
-        padding: 0.45rem 0.95rem !important;
-        border-radius: 9999px !important;
-        transition: all 0.25s ease;
-      }
-      .svc-premium .service-chip:hover {
-        background: rgba(74,222,128,0.16) !important;
-        border-color: rgba(74,222,128,0.45) !important;
-        transform: translateY(-1px);
-      }
-      .svc-premium .btn-primary {
-        display: inline-flex !important;
-        align-items: center;
-        gap: 0.55rem;
-        background: #ffffff !important;
-        color: #064e3b !important;
-        font-family: 'Poppins', sans-serif !important;
-        font-weight: 600 !important;
-        padding: 0.9rem 1.7rem !important;
-        border-radius: 9999px !important;
-        text-decoration: none;
-        box-shadow: 0 10px 26px -8px rgba(74,222,128,0.4);
-        transition: transform .25s ease, box-shadow .25s ease;
-        border: none !important;
-      }
-      .svc-premium .btn-primary:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 14px 32px -8px rgba(74,222,128,0.55);
-      }
-      @media (max-width: 768px) {
-        .svc-premium { padding: 4rem 1rem !important; }
-        .svc-premium .svc-row { gap: 2rem !important; }
       }
 
       /* RECURSOS PREMIUM */
@@ -3849,60 +3570,426 @@
       </div>
     </section>
 
-    <!-- ==================== LOGOPEDIA ==================== -->
-    <!-- ==================== LOGOPEDIA ==================== -->
-    <section id="speech" class="svc-section svc-premium svc-premium-a">
-      <div class="svc-row">
-        <div class="svc-card">
-          <div class="svc-card-emoji">🗣️</div>
+    <!-- ==================== LOGOPEDIA («la voz que toma forma») + PSICOLOGÍA («del nudo a la calma») ==================== -->
+    <style>
+      .voz, .calma { position: relative; color: #ecfdf5; font-family: 'Poppins', sans-serif; overflow: hidden; overflow: clip; }
+      #speech.voz { background: #064e3b; } #psychology.calma { background: #0b3327; }
+      .voz { padding: 6rem 0 5rem; }
+      .calma { padding: 5.5rem 0 5rem; }
+      .esp-caja { position: relative; z-index: 2; width: min(1160px, 100% - 3rem); margin: 0 auto; }
+      .esp-cab { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1.1rem; margin-bottom: 1.3rem; }
+      .esp-label { flex: none; padding: .4rem 1rem; border-radius: 99px; border: 1px solid rgba(74,222,128,.3); font-size: .64rem; letter-spacing: .22em; text-transform: uppercase; font-weight: 500; color: #a7f3d0; }
+      .esp-cab h2 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 1.55rem; line-height: 1.2; color: #a7f3d0; letter-spacing: -.01em; }
+      .esp-cab p { font-weight: 300; font-size: .95rem; color: rgba(236,253,245,.72); }
+      .voz h3, .calma h3 { font-family: 'Fraunces', serif; font-weight: 400; color: #fff; letter-spacing: -.03em; text-wrap: balance; }
+      .voz h3 { margin-bottom: 1.6rem; font-size: clamp(2.9rem, 8.1vw, 6.6rem); line-height: 1; }
+      .calma h3 { font-size: clamp(2.2rem, 4.1vw, 3.5rem); line-height: 1.06; }
+      .esp-texto { font-weight: 300; font-size: 1.02rem; line-height: 1.7; color: rgba(236,253,245,.8); }
+      .esp-texto strong { color: #fff; font-weight: 500; }
+      .esp-btn { display: inline-flex; align-items: center; min-height: 50px; padding: .8rem 1.7rem; border-radius: 99px; background: #fff; color: #064e3b; font-weight: 600; font-size: .95rem; transition: transform .25s ease; }
+      .esp-btn:hover { transform: translateY(-2px); }
+      .esp-btn:focus-visible, .esp-areas button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+      /* Áreas: sin JavaScript es una lista normal, nombre + frase */
+      .esp-areas { list-style: none; display: grid; gap: 0 1.6rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .esp-areas li { padding: .7rem 0; border-top: 1px solid rgba(236,253,245,.18); }
+      .esp-areas button { font: inherit; font-weight: 500; color: #fff; background: none; border: 0; text-align: left; }
+      .esp-areas li p, .esp-frase p { font-weight: 300; color: rgba(236,253,245,.8); }
+      .esp-areas li p { font-size: .9rem; }
+      .esp-frase { display: none; }
+      .esp-lienzo { display: none; }
+
+      /* Con JavaScript: palabras que se tocan + una frase */
+      .esp-js .esp-lienzo { display: block; }
+      .esp-js .esp-areas li { padding: 0; border: 0; }
+      .esp-js .esp-areas button { position: relative; display: flex; align-items: center; width: 100%; height: 100%; min-height: 52px; padding: .5rem 0; font-size: 1.02rem; line-height: 1.25; font-weight: 400; color: rgba(236,253,245,.82); cursor: pointer; border-top: 1px solid rgba(236,253,245,.2); transition: color .25s; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+      .esp-js .esp-areas button::before { content: ''; position: absolute; left: 0; right: 0; top: -2px; height: 3px; background: var(--tono); transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+      .esp-js .esp-areas button:hover { color: #fff; }
+      .esp-js .esp-areas button[aria-pressed="true"] { color: #fff; font-weight: 500; }
+      .esp-js .esp-areas button[aria-pressed="true"]::before { transform: scaleX(1); }
+      .esp-js .esp-frase { display: grid; align-items: center; }
+      .esp-js .esp-frase p { grid-area: 1 / 1; font-family: 'Fraunces', serif; font-weight: 400; font-size: clamp(1.18rem, 2vw, 1.5rem); line-height: 1.35; color: var(--tono); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s, transform .2s, visibility 0s .2s; text-wrap: balance; }
+      .esp-js .esp-frase p.ve { opacity: 1; visibility: visible; transform: none; transition: opacity .4s .12s, transform .4s .12s; }
+
+      /* Logopedia */
+      .voz { --tono: #86efac; }
+      .voz h3 .pal { display: inline-block; white-space: nowrap; }
+      .voz h3 .let { display: inline-block; }
+      .voz.formando h3 .let { will-change: transform, opacity; }
+      .voz-onda { position: relative; z-index: 1; height: clamp(230px, 34vw, 350px); margin: -2.8rem 0 .6rem; touch-action: pan-y; }
+      .voz-onda canvas, .calma-lienzo canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+      .voz .esp-frase { min-height: 4.2rem; margin-bottom: 1rem; }
+      .voz-pie { display: grid; gap: 1.6rem; margin-top: 2.2rem; justify-items: start; }
+      .esp-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+      /* Psicología */
+      .calma { --tono: #fbd09a; }
+      .calma .esp-label { border-color: rgba(251,208,154,.4); color: #fbd09a; }
+      .calma .esp-cab h2 { color: #fbd09a; }
+      .calma-luz { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+      .esp-js .calma-luz { background: radial-gradient(circle var(--lr, 400px) at var(--lx, 50%) var(--ly, 50%), rgba(238,150,84,.42), rgba(214,120,72,.16) 48%, transparent 74%); }
+      .calma .esp-texto { margin: 1.1rem 0 1.4rem; max-width: 34rem; }
+      .calma-lienzo { position: relative; height: min(108vw, 440px); margin: 0 -1.5rem .4rem; touch-action: pan-y; }
+      .calma .esp-frase { min-height: 4.4rem; margin-bottom: .6rem; }
+      .calma .esp-btn { margin-top: 1.8rem; }
+
+      @media (min-width: 760px) {
+        .voz .esp-areas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        .voz-pie { grid-template-columns: minmax(0, 40rem) auto; justify-content: space-between; align-items: center; gap: 3rem; }
+        .calma-lienzo { height: 520px; }
+      }
+      /* Ordenador: la escena se queda fija mientras el hilo se desenreda */
+      @media (min-width: 1000px) and (min-height: 780px) {
+        .calma.esp-js { padding: 0; height: 210vh; }
+        .calma.esp-js .calma-fija { position: sticky; top: 0; height: 100vh; min-height: 700px; display: flex; align-items: center; padding: 64px 0 44px; }
+        .calma.esp-js .calma-col { width: 47%; }
+        .calma.esp-js .calma-lienzo { position: absolute; inset: 64px 0 0; height: auto; margin: 0; z-index: 1; }
+        .calma.esp-js .esp-caja { position: static; }
+        .calma.esp-js .calma-col > :not(.calma-lienzo) { position: relative; z-index: 2; }
+        .calma.esp-js .esp-areas button { min-height: 44px; }
+        .calma.esp-js .esp-frase { min-height: 4.2rem; margin: 0 0 .9rem; }
+        .calma.esp-js .esp-btn { margin-top: 1.1rem; }
+      }
+      @media (min-width: 1000px) and (max-height: 779px) {
+        .calma.esp-js .calma-lienzo { height: 460px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .calma.esp-js { height: auto !important; }
+        .esp-js .esp-frase p, .esp-js .esp-areas button, .esp-js .esp-areas button::before, .esp-btn { transition: none !important; }
+      }
+    </style>
+
+    <section id="speech" class="voz">
+      <div class="esp-caja">
+        <div class="esp-cab">
+          <span class="esp-label">Especialidad</span>
           <h2>Logopedia</h2>
           <p>Comunicación, lenguaje y habla para cada alumno</p>
         </div>
-        <div class="svc-details reveal">
-          <span class="svc-label">Especialidad</span>
-          <h3>Hablar mejor para aprender mejor</h3>
-          <p>Intervenimos de forma <strong>personalizada</strong> en todas las áreas del lenguaje oral y escrito, adaptando el ritmo y los objetivos a cada alumno para lograr resultados reales y duraderos.</p>
-          <div class="service-chips">
-            <span class="service-chip" data-tip="Corrección de la pronunciación de sonidos y palabras para una comunicación más clara y natural.">🗣️ Articulación</span>
-            <span class="service-chip" data-tip="Trabajo sobre lectura y escritura: dislexia, disgrafía y otras dificultades del aprendizaje escrito.">📖 Lectoescritura</span>
-            <span class="service-chip" data-tip="Entender mensajes, instrucciones y textos escuchados con mayor precisión y efectividad.">👂 Comprensión oral</span>
-            <span class="service-chip" data-tip="Comunicarse con fluidez, coherencia y corrección en distintas situaciones del día a día.">💬 Expresión oral</span>
-            <span class="service-chip" data-tip="Ampliar el repertorio de palabras para expresarse con mayor riqueza y precisión en el lenguaje.">📝 Vocabulario</span>
-            <span class="service-chip" data-tip="Construir frases correctas usando bien los tiempos verbales, concordancias y estructuras gramaticales.">🔤 Morfosintaxis</span>
-            <span class="service-chip" data-tip="Distinguir y producir correctamente los sonidos del lenguaje hablado de la lengua.">🔊 Fonología</span>
-            <span class="service-chip" data-tip="Reconocer y manipular los sonidos de las palabras, base fundamental para aprender a leer y escribir.">🧩 Conciencia fonológica</span>
-          </div>
-          <a href="logopedia.html" class="btn btn-primary" style="width:fit-content;">Saber más sobre logopedia →</a>
+        <h3>Hablar mejor para aprender mejor</h3>
+      </div>
+      <div class="voz-onda esp-lienzo" aria-hidden="true"><canvas></canvas></div>
+      <div class="esp-caja">
+        <div class="esp-frase"></div>
+        <ul class="esp-areas">
+          <li><button type="button">Articulación</button><p>Trabajamos cómo se pronuncia cada sonido, uno a uno.</p></li>
+          <li><button type="button">Lectoescritura</button><p>Leer y escribir, también cuando hay dislexia o disgrafía.</p></li>
+          <li><button type="button">Comprensión oral</button><p>Entender lo que se escucha: mensajes, instrucciones, historias.</p></li>
+          <li><button type="button">Expresión oral</button><p>Contar lo que uno piensa, con orden y con sus palabras.</p></li>
+          <li><button type="button">Vocabulario</button><p>Más palabras para decir justo lo que se quiere decir.</p></li>
+          <li><button type="button">Morfosintaxis</button><p>Unir las palabras para construir frases que se entienden.</p></li>
+          <li><button type="button">Fonología</button><p>Distinguir sonidos que se parecen, como en «pata» y «bata».</p></li>
+          <li><button type="button">Conciencia fonológica</button><p>Descubrir los sonidos que hay dentro de una palabra: ca-sa.</p></li>
+        </ul>
+        <div class="voz-pie">
+          <p class="esp-texto">Intervenimos de forma <strong>personalizada</strong> en todas las áreas del lenguaje oral y escrito, adaptando el ritmo y los objetivos a cada alumno para lograr resultados reales y duraderos.</p>
+          <a href="logopedia.html" class="esp-btn">Saber más sobre logopedia →</a>
         </div>
       </div>
     </section>
 
-    <!-- ==================== PSICOLOGÍA ==================== -->
-    <section id="psychology" class="svc-section svc-premium svc-premium-b">
-      <div class="svc-row svc-row-reverse">
-        <div class="svc-details reveal">
-          <span class="svc-label">Especialidad</span>
-          <h3>Bienestar emocional y crecimiento personal</h3>
-          <p>Acompañamos a <strong>niños y adultos</strong> con herramientas prácticas y objetivos claros para lograr un desarrollo más seguro, equilibrado y autónomo dentro y fuera del aula.</p>
-          <div class="service-chips">
-            <span class="service-chip" data-tip="Identificar, comprender y regular emociones para responder de forma equilibrada ante cualquier situación.">❤️ Gestión emocional</span>
-            <span class="service-chip" data-tip="Construir una imagen positiva de uno mismo, con confianza y seguridad en las propias capacidades.">⭐ Autoestima</span>
-            <span class="service-chip" data-tip="Despertar el interés y el esfuerzo hacia los objetivos académicos y personales de forma sostenida.">🎯 Motivación</span>
-            <span class="service-chip" data-tip="Relacionarse con los demás de forma asertiva, empática y respetuosa en distintos contextos sociales.">🤝 Habilidades sociales</span>
-            <span class="service-chip" data-tip="Manejar impulsos y comportamientos para actuar de forma más reflexiva y adaptada al entorno.">🛡️ Regulación conducta</span>
-            <span class="service-chip" data-tip="Desarrollar hábitos y actitudes que favorecen la salud emocional, el equilibrio y la satisfacción personal.">🌱 Bienestar personal</span>
-            <span class="service-chip" data-tip="Organizar el tiempo y el espacio de trabajo para estudiar con más eficacia y menos esfuerzo.">📚 Hábitos de estudio</span>
-            <span class="service-chip" data-tip="Estrategias prácticas para afrontar la presión académica y las situaciones difíciles con calma.">🧘 Gestión del estrés</span>
+    <section id="psychology" class="calma">
+      <div class="calma-fija">
+        <div class="calma-luz" aria-hidden="true"></div>
+        <div class="esp-caja">
+          <div class="calma-col">
+            <div class="esp-cab">
+              <span class="esp-label">Especialidad</span>
+              <h2>Psicología</h2>
+              <p>Bienestar emocional y desarrollo personal</p>
+            </div>
+            <h3>Bienestar emocional y crecimiento personal</h3>
+            <p class="esp-texto">Acompañamos a <strong>niños y adultos</strong> con herramientas prácticas y objetivos claros para lograr un desarrollo más seguro, equilibrado y autónomo dentro y fuera del aula.</p>
+            <div class="calma-lienzo esp-lienzo" aria-hidden="true"><canvas></canvas></div>
+            <div class="esp-frase"></div>
+            <ul class="esp-areas">
+              <li><button type="button">Gestión emocional</button><p>Poner nombre a lo que se siente y aprender a manejarlo.</p></li>
+              <li><button type="button">Autoestima</button><p>Mirarse con más cariño y reconocer lo que uno hace bien.</p></li>
+              <li><button type="button">Motivación</button><p>Encontrar un porqué y marcarse metas posibles.</p></li>
+              <li><button type="button">Habilidades sociales</button><p>Escuchar, pedir, decir que no: convivir con los demás.</p></li>
+              <li><button type="button">Regulación conducta</button><p>Aprender a parar y pensar antes de actuar.</p></li>
+              <li><button type="button">Bienestar personal</button><p>Cuidarse cada día, también por dentro.</p></li>
+              <li><button type="button">Hábitos de estudio</button><p>Organizar el tiempo y el sitio donde se estudia.</p></li>
+              <li><button type="button">Gestión del estrés</button><p>Herramientas para los exámenes y los días difíciles.</p></li>
+            </ul>
+            <a href="psicologia.html" class="esp-btn">Saber más sobre psicología →</a>
           </div>
-          <a href="psicologia.html" class="btn btn-primary" style="width:fit-content;">Saber más sobre psicología →</a>
-        </div>
-        <div class="svc-card">
-          <div class="svc-card-emoji">🧠</div>
-          <h2>Psicología</h2>
-          <p>Bienestar emocional y desarrollo personal</p>
         </div>
       </div>
     </section>
+
+    <script>
+    (() => {
+      if (!('IntersectionObserver' in window) || !('ResizeObserver' in window)) return;
+      const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const { sin, cos, abs, pow, min, max, PI } = Math;
+      const lim = (x, a = 0, b = 1) => min(b, max(a, x));
+      const suave = x => { x = lim(x); return x * x * (3 - 2 * x); };
+      const mez = (a, b, k) => a + (b - a) * k;
+
+      // Palabras que se tocan + una sola frase a la vista
+      function areas(sec, alCambiar) {
+        const bots = [...sec.querySelectorAll('.esp-areas button')], caja = sec.querySelector('.esp-frase');
+        const frases = bots.map(b => caja.appendChild(b.nextElementSibling));
+        const poner = n => {
+          bots.forEach((b, i) => b.setAttribute('aria-pressed', i === n));
+          frases.forEach((f, i) => f.classList.toggle('ve', i === n));
+          alCambiar(n);
+        };
+        const tocar = n => { caja.setAttribute('aria-live', 'polite'); poner.tocado = true; poner(n); };
+        bots.forEach((b, i) => {
+          b.addEventListener('click', () => tocar(i));
+          b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') tocar(i); });
+        });
+        poner.tocar = tocar;
+        return poner;
+      }
+      // Lienzo nítido que se ajusta solo
+      function lienzo(caja, alMedir) {
+        const cv = caja.querySelector('canvas'), cx = cv.getContext('2d'), m = { cx, W: 0, H: 0 };
+        const medir = () => {
+          const d = min(window.devicePixelRatio || 1, 2);
+          m.W = caja.clientWidth; m.H = caja.clientHeight;
+          cv.width = m.W * d; cv.height = m.H * d; cx.setTransform(d, 0, 0, d, 0, 0);
+          alMedir(m);
+        };
+        new ResizeObserver(medir).observe(caja);
+        return m;
+      }
+      // Solo se mueve mientras está a la vista
+      function motor(el, pintar) {
+        let id = 0, antes = 0;
+        const paso = ms => { const dt = min(.05, (ms - antes) / 1000 || 0); antes = ms; pintar(dt); id = requestAnimationFrame(paso); };
+        new IntersectionObserver(([e]) => {
+          cancelAnimationFrame(id); id = 0;
+          if (e.isIntersecting) { antes = performance.now(); id = requestAnimationFrame(paso); }
+        }).observe(el);
+      }
+
+      /* ───────── LOGOPEDIA: la voz que toma forma ───────── */
+      (() => {
+        const sec = document.getElementById('speech'), caja = sec.querySelector('.voz-onda'), h3 = sec.querySelector('h3');
+        sec.classList.add('esp-js');
+        // Cada forma: u = sitio (0-1), k = hilo (-1 a 1), t = tiempo, q = anchura → [desvío x, altura, visible]
+        const borde = u => pow(sin(PI * lim(u)), .7);
+        const FORMAS = [
+          // Articulación: golpes de voz claros y separados
+          (u, k, t, q) => { const p = pow(abs(sin(PI * u * 5 * q - t * .25)), 2.2); return [0, p * borde(u) * sin(u * 62 * q - t * 4 + k * .9) * (.95 - .35 * abs(k)), 1]; },
+          // Lectoescritura: la onda se vuelve letra ligada
+          (u, k, t, q) => { const v = 2 * PI * 11 * q, a = u * v - t * 1.5, alto = .34 + .3 * (.5 + .5 * sin(u * 17 * q + 1)); const y = -alto * cos(a) - alto + .42; return [(1.75 * sin(a)) / v - y * .012 + k * .004, y + k * .035, 1]; },
+          // Comprensión oral: de muchos sonidos a uno claro
+          (u, k, t, q) => { const a = pow(1 - u, 1.25); return [0, a * borde(u * .85 + .12) * sin(u * 24 * q - t * 2.6 + k * 3.4) * 1.05 + (1 - a) * .1 * sin(u * 9 - t * 2.6), 1]; },
+          // Expresión oral: la voz se abre
+          (u, k, t, q) => { const a = pow(u, 1.35); return [0, a * (k * .6 + .5 * sin(u * 24 * q - t * 3 + k * .8)), 1]; },
+          // Vocabulario: cada hilo, distinto
+          (u, k, t, q) => [0, borde(u) * (k * .6 + .34 * sin(u * (15 + 11 * k) * q - t * 1.6 + k * 9)), 1],
+          // Morfosintaxis: eslabones encadenados
+          (u, k, t, q) => [0, k * .78 * pow(abs(sin(PI * u * 6 * q - t * .22)), .75) * borde(u) , 1],
+          // Fonología: sonidos graves y agudos
+          (u, k, t, q) => { const g = .5 + .5 * sin(u * 10 * q - t * .5); return [0, borde(u) * mez(.38, .95, g) * sin(u * 40 * q + 5.5 * cos(u * 10 * q - t * .5) - t * 2.6 + k * .75), 1]; },
+          // Conciencia fonológica: la palabra partida en trozos
+          (u, k, t, q) => { const n = q < .7 ? 3 : 5, s = u * n, f = s - Math.floor(s), g = (f - .1) / .8; return [0, g > 0 && g < 1 ? pow(sin(PI * g), .6) * .8 * sin(g * 11 - t * 3 + k * .9 + Math.floor(s) * 1.7) : 0, g > 0 && g < 1 ? 1 : 0]; }
+        ];
+        const HABLA = (u, k, t, q) => { const s = .28 + .72 * pow(abs(sin(u * 8.5 * q - t * .8) * cos(u * 3.1 - t * .37)), .8); return [0, borde(u) * s * (.68 * sin(u * 27 * q - t * 3 + k * 1.15) + .32 * sin(u * 12 * q + t * 1.6 + k * 2.2)), 1]; };
+
+        let de = HABLA, a = HABLA, paso = 1, t = 0, voz = .55, vozA = .55, q = 1, hilos = 14, trazo = null;
+        let dedo = { x: 0, f: 0, fA: 0 };
+        const m = lienzo(caja, m => {
+          q = lim(m.W / 1200, .42, 1.25); hilos = m.W < 700 ? 11 : 17;
+          trazo = m.cx.createLinearGradient(0, 0, m.W, 0);
+          [[0, '74,222,128,0'], [.1, '74,222,128,.9'], [.5, '187,247,208,1'], [.9, '52,211,153,.9'], [1, '52,211,153,0']].forEach(([p, c]) => trazo.addColorStop(p, `rgba(${c})`));
+          pintar();
+        });
+        function punto(u, k) {
+          let A = a(u, k, t, q);
+          if (paso < 1) { const e = suave(paso), D = de(u, k, t, q); A = [mez(D[0], A[0], e), mez(D[1], A[1], e), mez(D[2], A[2], e)]; }
+          const x = (u + A[0]) * m.W, d = (x - dedo.x) / 130;
+          return [x, m.H / 2 + A[1] * m.H * .46 * voz * (1 + dedo.f * .7 * Math.exp(-d * d)), A[2]];
+        }
+        function pintar() {
+          const { cx, W, H } = m; if (!W) return;
+          cx.clearRect(0, 0, W, H); cx.strokeStyle = trazo; cx.lineJoin = 'round'; cx.lineCap = 'round';
+          const N = W < 700 ? 190 : 340;
+          for (let i = 0; i < hilos; i++) {
+            const k = i / (hilos - 1) * 2 - 1, centro = 1 - abs(k);
+            cx.globalAlpha = .26 + .72 * centro * centro; cx.lineWidth = .9 + 2.1 * pow(centro, 3);
+            cx.beginPath(); let abierto = false;
+            for (let j = 0; j <= N; j++) {
+              const p = punto(j / N, k);
+              if (p[2] < .5) { abierto = false; continue; }
+              abierto ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1]); abierto = true;
+            }
+            cx.stroke();
+          }
+          cx.globalAlpha = 1;
+        }
+        const poner = areas(sec, n => { de = a; a = FORMAS[n]; paso = quieto ? 1 : 0; vozA = 1; if (quieto) { voz = 1; pintar(); } });
+        if (quieto) { t = 1.2; voz = 1; poner(0); return; }
+
+        // El titular se parte en letras (el texto entero queda para lectores de pantalla)
+        const texto = h3.textContent, letras = [];
+        h3.innerHTML = `<span class="esp-oculto">${texto}</span>`;
+        const vista = document.createElement('span'); vista.setAttribute('aria-hidden', 'true');
+        texto.split(' ').forEach((p, i) => {
+          if (i) vista.append(' ');
+          const pal = document.createElement('span'); pal.className = 'pal';
+          for (const c of p) { const s = document.createElement('span'); s.className = 'let'; s.textContent = c; pal.append(s); letras.push({ s }); }
+          vista.append(pal);
+        });
+        h3.append(vista);
+        let fase = 0, T = 0, vuelta = 0, reloj = 0; // 0 esperando · 1 formando · 2 hecho
+        // si al cargar ya se está viendo o se ha pasado, el titular no se esconde
+        if (h3.getBoundingClientRect().top > innerHeight * .8) letras.forEach(l => l.s.style.opacity = 0); else fase = 2;
+        const empezar = () => {
+          const c = caja.getBoundingClientRect(), n = letras.length;
+          letras.forEach((l, i) => {
+            const r = l.s.getBoundingClientRect();
+            l.x = r.left + r.width / 2 - c.left; l.y = r.top + r.height / 2 - c.top;
+            l.u = .07 + .86 * ((i * 11 + 5) % n) / (n - 1); // desordenadas sobre la onda
+            l.nace = .15 + 1.1 * l.u; l.sale = 1.75 + i * .05; l.giro = ((i * 47) % 70) - 35;
+          });
+          sec.classList.add('formando'); fase = 1; T = 0; vozA = 1.05;
+        };
+        const mover = dt => {
+          T += dt; let fin = true;
+          for (const l of letras) {
+            const e = suave((T - l.sale) / 1.15), o = lim((T - l.nace) / .35);
+            if (e >= 1) { l.s.style.transform = ''; l.s.style.opacity = ''; continue; }
+            fin = false;
+            const p = punto(l.u, 0), px = mez(l.u * m.W, l.x, e), py = mez(p[1], l.y, e) - sin(PI * e) * 46;
+            const g = (l.giro + 12 * sin(T * 3 + l.u * 20)) * (1 - e), z = mez(m.W < 700 ? .45 : .55, 1, e) * mez(.2, 1, o);
+            l.s.style.opacity = o;
+            l.s.style.transform = `translate(${(px - l.x).toFixed(1)}px,${(py - l.y).toFixed(1)}px) rotate(${g.toFixed(1)}deg) scale(${z.toFixed(3)})`;
+          }
+          if (fin) { fase = 2; sec.classList.remove('formando'); }
+        };
+        new IntersectionObserver((es, ob) => {
+          if (!es.some(e => e.isIntersecting)) return;
+          ob.disconnect(); if (fase) return;
+          (document.fonts ? document.fonts.ready : Promise.resolve()).then(empezar);
+        }, { threshold: .45 }).observe(caja);
+        // si se pasa de largo sin llegar a verlo, el titular aparece igual
+        new IntersectionObserver(([e]) => { if (!e.isIntersecting && e.boundingClientRect.bottom < 0 && fase === 0) { fase = 2; letras.forEach(l => l.s.style.opacity = ''); } }).observe(caja);
+
+        const tocarOnda = e => { dedo.x = e.clientX - caja.getBoundingClientRect().left; dedo.fA = 1; };
+        ['pointermove', 'pointerdown'].forEach(ev => caja.addEventListener(ev, tocarOnda, { passive: true }));
+        ['pointerleave', 'pointerup', 'pointercancel'].forEach(ev => caja.addEventListener(ev, () => dedo.fA = 0));
+
+        motor(sec, dt => {
+          t += dt; paso = min(1, paso + dt / .9);
+          voz += (vozA - voz) * min(1, dt * 2.5); dedo.f += (dedo.fA - dedo.f) * min(1, dt * 6);
+          if (fase === 1) mover(dt);
+          // Una vuelta sola por las ocho palabras, hasta que alguien toca
+          if (fase === 2 && !poner.tocado && vuelta <= 8) { reloj -= dt; if (reloj <= 0) { poner(vuelta % 8); vuelta++; reloj = 5; } }
+          pintar();
+        });
+      })();
+
+      /* ───────── PSICOLOGÍA: del nudo a la calma ───────── */
+      (() => {
+        const sec = document.getElementById('psychology'), caja = sec.querySelector('.calma-lienzo'), luz = sec.querySelector('.calma-luz'), fija = sec.querySelector('.calma-fija');
+        sec.classList.add('esp-js');
+        let p = quieto ? 1 : 0, t = 0, activa = -1, G = {}, hojas = [];
+        const luzHoja = new Array(8).fill(0);
+        const m = lienzo(caja, m => {
+          const ancho = m.W >= 1000 && getComputedStyle(caja).position === 'absolute';
+          const s = min(ancho ? m.W * .44 : m.W, m.H);
+          G = { s, ancho, cx: ancho ? m.W * .745 : m.W * .5, cy: m.H * (ancho ? .47 : .46), suelo: m.H * (ancho ? .955 : .92), alto: min(m.H * .8, s * 1.02) };
+          const f = fija.getBoundingClientRect(), c = caja.getBoundingClientRect();
+          luz.style.setProperty('--lr', G.s * (ancho ? .95 : .85) + 'px'); luz.style.setProperty('--lx', (c.left - f.left + G.cx) + 'px'); luz.style.setProperty('--ly', (c.top - f.top + G.cy) + 'px');
+          pintar();
+        });
+        const PIE = .6; // hasta aquí el hilo es suelo; después, tallo
+        function ovillo(u, r) {
+          const f = u * 2 * PI * 12.5 + .25 * sin(t * .6), g = u * 2 * PI * 3.3 + 1.2 * sin(u * 19), e = .32 + .62 * abs(sin(u * 23 + .6));
+          const x = cos(f), y = sin(f) * e, l = 1 + .16 * sin(u * 57 + t * .5) + .1 * sin(u * 131);
+          return [G.cx + r * l * (x * cos(g) - y * sin(g)), G.cy + r * l * (x * sin(g) + y * cos(g)) * .94];
+        }
+        let curva = [];
+        function doblar(g) { // el tallo: una vara que se va levantando desde la raíz
+          let x = G.cx - G.s * .1, y = G.suelo; curva = [[x, y, 0]];
+          const h = G.alto * 1.1 / 60;
+          for (let i = 1; i <= 60; i++) {
+            const v = i / 60, a = g * (PI / 2 * suave(v * 3.6) + .3 * sin(v * 5.4 - .9) * suave(v * 3)) + (1 - g) * .16 * sin(v * 6) + g * .05 * v * sin(t * .8);
+            x += h * cos(a); y -= h * sin(a); curva.push([x, y, a]);
+          }
+        }
+        function tallo(v) { const f = lim(v) * 60, i = min(59, Math.floor(f)), k = f - i, a = curva[i], b = curva[i + 1]; return [mez(a[0], b[0], k), mez(a[1], b[1], k), b[2]]; }
+        function calma(u) {
+          const xp = G.cx - G.s * .1;
+          if (u <= PIE) return [mez(-20, xp, u / PIE), G.suelo + sin(u * 9 - t * .7) * G.s * .022 * suave((1 - u / PIE) * 2.5)];
+          return tallo((u - PIE) / (1 - PIE));
+        }
+        const color = (a, b, k) => `rgb(${a.map((x, i) => Math.round(mez(x, b[i], k))).join()})`;
+        const CORAL = [240, 128, 92], MIEL = [251, 208, 154], VERDE = [150, 214, 160], HOJA = [112, 190, 134], SOL = [255, 196, 112];
+        function hoja(cx, x, y, ang, L, c, nervio) {
+          cx.save(); cx.translate(x, y); cx.rotate(ang);
+          cx.beginPath(); cx.moveTo(0, 0); cx.bezierCurveTo(L * .25, -L * .34, L * .7, -L * .3, L, 0); cx.bezierCurveTo(L * .72, L * .2, L * .3, L * .22, 0, 0);
+          cx.fillStyle = c; cx.fill();
+          cx.beginPath(); cx.moveTo(L * .06, 0); cx.quadraticCurveTo(L * .5, -L * .07, L * .84, -L * .01); cx.strokeStyle = nervio; cx.lineWidth = max(1, L * .018); cx.stroke();
+          cx.restore();
+        }
+        function pintar() {
+          const { cx, W, H } = m; if (!W) return;
+          cx.clearRect(0, 0, W, H); cx.lineCap = 'round'; cx.lineJoin = 'round';
+          const A = mez(.1, 1, lim(p / .62)), g = suave((p - .5) / .36), w = .42, N = 760, TR = 8;
+          const r = G.s * .36 * (1 - .45 * A * A), gordo = max(3.2, G.s * .0085), pts = [], qs = [];
+          doblar(g);
+          for (let i = 0; i <= N; i++) {
+            const u = i / N, q = suave((A * (1 + w) - u) / w), O = q < 1 ? ovillo(u, r) : null, C = q > 0 ? calma(u) : null;
+            pts.push(!O ? C : !C ? O : [mez(O[0], C[0], q), mez(O[1], C[1], q)]); qs.push(q);
+          }
+          for (let i = 0; i < N; i += TR) { // a trozos: cada uno recorta al de debajo, como un hilo de verdad
+            cx.beginPath(); cx.moveTo(...pts[i]); for (let j = 1; j <= TR && i + j <= N; j++) cx.lineTo(...pts[i + j]);
+            const u = i / N, q = qs[i];
+            if (q < .98) { cx.lineCap = 'butt'; cx.globalCompositeOperation = 'destination-out'; cx.lineWidth = gordo * 2.3; cx.stroke(); cx.globalCompositeOperation = 'source-over'; cx.lineCap = 'round'; }
+            cx.strokeStyle = u > PIE ? color(q < 1 ? CORAL : MIEL, q < 1 ? MIEL : VERDE, q < 1 ? q : g * lim((u - PIE) * 9)) : color(CORAL, MIEL, q);
+            cx.lineWidth = gordo * (u > PIE ? mez(1, 1.25 - .55 * (u - PIE) / (1 - PIE), g) : 1); cx.stroke();
+          }
+          hojas = [];
+          const br = lim((p - .66) / .3);
+          for (let i = 0; i < 8; i++) {
+            const k = lim((br * 1.7 - i * .09) / .75); if (k <= 0) { continue; }
+            const crece = 1 + 2.2 * pow(k - 1, 3) + 1.2 * pow(k - 1, 2), v = .3 + i * .083, P = tallo(v), lado = i % 2 ? -1 : 1, on = luzHoja[i];
+            const L = G.s * (.27 - i * .014) * crece * (1 + .16 * on), alza = .42 + i * .055 + .05 * sin(t * 1.1 + i * 1.3);
+            const ang = lado > 0 ? -alza : PI + alza;
+            cx.globalAlpha = lim(k * 2);
+            cx.save(); if (lado < 0) { cx.translate(P[0], P[1]); cx.scale(-1, 1); cx.translate(-P[0], -P[1]); }
+            hoja(cx, P[0], P[1], -alza, L, color(HOJA, SOL, on), on > .5 ? 'rgba(120,60,20,.45)' : 'rgba(6,60,42,.4)');
+            cx.restore();
+            hojas.push({ i, x: P[0] + cos(ang) * L * .55, y: P[1] + sin(ang) * L * .55, r: L * .45 });
+          }
+          cx.globalAlpha = 1;
+          const fl = suave((br - .55) / .45);
+          if (fl > 0) {
+            const P = tallo(1), R = G.s * .085 * fl;
+            cx.save(); cx.translate(P[0], P[1]); cx.rotate(.12 * sin(t * .8) + (1 - fl) * 1.2);
+            for (let i = 0; i < 8; i++) { cx.rotate(PI / 4); cx.beginPath(); cx.ellipse(R * .62, 0, R * .52, R * .25, 0, 0, PI * 2); cx.fillStyle = i % 2 ? '#fbc48a' : '#f3a06f'; cx.fill(); }
+            cx.beginPath(); cx.arc(0, 0, R * .27, 0, PI * 2); cx.fillStyle = '#fff1d6'; cx.fill(); cx.restore();
+          }
+          luz.style.opacity = suave(p).toFixed(3);
+        }
+        const poner = areas(sec, n => { activa = n; if (quieto) { luzHoja.fill(0); luzHoja[n] = 1; pintar(); } });
+        poner(0);
+        caja.addEventListener('click', e => {
+          const c = caja.getBoundingClientRect(), x = e.clientX - c.left, y = e.clientY - c.top;
+          const h = hojas.map(h => ({ i: h.i, d: Math.hypot(x - h.x, y - h.y) / max(h.r, 26) })).sort((a, b) => a.d - b.d)[0];
+          if (h && h.d < 1) poner.tocar(h.i);
+        });
+        if (quieto) return;
+        function meta() {
+          const vh = innerHeight;
+          if (G.ancho) { const r = sec.getBoundingClientRect(); return lim((vh * .3 - r.top) / (r.height - vh * .85)); }
+          const r = caja.getBoundingClientRect(); const ini = vh * .78, fin = min(ini - 160, max(vh * .36, 64 + r.height / 2)); return lim((ini - r.top - r.height / 2) / (ini - fin));
+        }
+        motor(sec, dt => {
+          t += dt; p += (meta() - p) * min(1, dt * 5);
+          for (let i = 0; i < 8; i++) luzHoja[i] += ((i === activa ? 1 : 0) - luzHoja[i]) * min(1, dt * 7);
+          pintar();
+        });
+      })();
+    })();
+    </script>
 
 
     <!-- ==================== FICHAS EN ABANICO (3D con scroll) ==================== -->
