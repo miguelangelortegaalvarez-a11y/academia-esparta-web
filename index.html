@@ -2866,11 +2866,17 @@
       .luz-cap:first-child { padding-top: 5rem; }
       .luz-cap:last-child { padding-bottom: 5rem; }
       .luz-ceja { display: inline-flex; align-items: center; gap: .6rem; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 500; color: #ffd58a; margin-bottom: .8rem; }
+      .luces .luz-cap p.luz-anio { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1em .28em; margin: 0 0 .12em; max-width: none; font-family: 'Fraunces', serif; font-weight: 500; font-size: clamp(3.7rem, 8.6vw, 7.6rem); line-height: .95; letter-spacing: -.04em; color: #ffcf7a; font-variant-numeric: lining-nums; text-shadow: 0 0 34px rgba(255,180,80,.35); }
+      .luces .luz-cap p.luz-anio-txt { font-size: clamp(2.5rem, 5vw, 4.4rem); }
+      .luz-anio span { font: 500 .8rem/1.3 'Poppins', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #ffe3ae; text-shadow: none; }
       .luces h2, .luces h3 { font-family: 'Fraunces', serif; font-weight: 400; color: #fff; letter-spacing: -.03em; text-wrap: balance; }
       .luces h2 { font-size: clamp(2.35rem, 4.7vw, 4.2rem); line-height: 1.04; }
-      .luces h3 { font-size: clamp(2.2rem, 4.4vw, 3.9rem); line-height: 1.04; }
+      .luces h3 { font-size: clamp(1.8rem, 3.1vw, 2.8rem); line-height: 1.08; }
       .luces .luz-cap p { font-weight: 300; font-size: clamp(1.02rem, 1.35vw, 1.18rem); line-height: 1.65; color: rgba(236,253,245,.86); margin-top: 1rem; max-width: 33rem; text-wrap: pretty; }
       .luces .luz-cap p.luz-pregunta { font-family: 'Fraunces', serif; font-weight: 400; font-size: clamp(1.2rem, 1.8vw, 1.5rem); line-height: 1.3; color: #ffd58a; }
+      .luces .luz-cap p.luz-gancho { font-family: 'Fraunces', serif; font-style: italic; font-weight: 400; font-size: clamp(1.1rem, 1.6vw, 1.35rem); line-height: 1.3; color: #ffe3ae; margin-top: .9rem; }
+      .luz-viva .luz-gancho { opacity: 0; transition: opacity .3s; }
+      .luz-viva .luz-cap.ve .luz-gancho { opacity: 1; transition: opacity .9s 1s; }
       .luz-btn { display: inline-flex; align-items: center; min-height: 50px; margin-top: 1.2rem; padding: .8rem 1.7rem; border-radius: 99px; background: #fff; color: #064e3b; font-weight: 600; font-size: .95rem; transition: transform .25s ease; }
       .luz-btn:hover { transform: translateY(-2px); }
       .luz-escena, .luz-guia, .luz-ultima { display: none; }
@@ -2895,14 +2901,20 @@
       .luz-viva .luz-cap.ve { opacity: 1; visibility: visible; transform: none; transition: opacity .55s .16s, transform .7s .16s cubic-bezier(.2,.8,.2,1); }
       .luz-viva .luz-cap.ve a { pointer-events: auto; }
       .luz-viva .luz-guia { display: flex; position: absolute; z-index: 4; left: 50%; bottom: 10px; transform: translateX(-50%); }
-      .luz-guia button { width: 36px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; -webkit-tap-highlight-color: transparent; }
-      .luz-guia button::before { content: ''; width: 13px; height: 16px; border-radius: 2px; background: rgba(236,253,245,.2); transition: background .4s, box-shadow .4s, transform .3s; }
+      .luz-guia::before { content: ''; position: absolute; left: 20px; right: 20px; top: 13px; height: 1px; background: rgba(236,253,245,.25); }
+      .luz-guia button { position: relative; width: 40px; height: 46px; padding: 4px 0 0; border: 0; background: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px; font: 500 .74rem/1 'Poppins', sans-serif; color: rgba(236,253,245,.72); -webkit-tap-highlight-color: transparent; }
+      .luz-guia button::before { content: ''; flex: none; width: 13px; height: 17px; border-radius: 2px; background: #2b5548; transition: background .4s, box-shadow .4s, transform .3s; }
       .luz-guia button.on::before { background: #ffcf7a; box-shadow: 0 0 14px rgba(255,190,90,.75); }
-      .luz-guia button[aria-current="step"]::before { transform: scale(1.4); }
+      .luz-guia button.on { color: #ffe3ae; }
+      .luz-guia button[aria-current="step"] { color: #fff; font-weight: 700; }
+      .luz-guia button[aria-current="step"]::before { transform: scale(1.35); }
       @media (max-width: 899px) {
         .luz-ultima { white-space: normal; width: 112px; padding: .45rem .6rem; border-radius: 14px; font-size: .8rem; text-align: center; }
         .luces h2 { font-size: clamp(1.9rem, 8.6vw, 3.4rem); text-wrap: pretty; }
-        .luz-viva .luz-guia { left: 10px; transform: none; bottom: 4px; }
+        .luces h3 { font-size: clamp(1.55rem, 7.2vw, 2.6rem); }
+        .luces .luz-cap p { line-height: 1.55; }
+        .luces .luz-cap p.luz-pregunta { font-size: clamp(.95rem, 4.1vw, 1.4rem); margin-top: .7rem; letter-spacing: -.01em; }
+        .luz-viva .luz-guia { left: 6px; transform: none; bottom: 6px; }
       }
       @media (min-width: 900px) {
         .luces .luz-cap p { max-width: 27.5rem; }
@@ -2910,19 +2922,21 @@
         .luz-viva .luz-cap { left: max(1.5rem, 50% - 580px); right: auto; width: min(41%, 540px); top: 50%; transform: translateY(calc(-50% + 26px)); }
         .luz-viva .luz-cap.fuera { transform: translateY(calc(-50% - 26px)); }
         .luz-viva .luz-cap.ve { transform: translateY(-50%); }
-        .luz-viva .luz-guia { left: max(1.1rem, 50% - 591px); transform: none; bottom: 14px; }
+        .luz-viva .luz-guia { left: max(.7rem, 50% - 600px); transform: none; bottom: 14px; }
+        .luz-guia button { width: 54px; font-size: .84rem; }
       }
-      @media (min-width: 600px) and (max-width: 899px) { .luces h3 { font-size: 3.1rem; } .luces .luz-cap p { font-size: 1.15rem; } }
+      @media (min-width: 600px) and (max-width: 899px) { .luces h3 { font-size: 2.6rem; } .luces .luz-cap p { font-size: 1.15rem; } }
       @media (max-width: 899px) and (max-height: 700px) {
         .luz-viva .luz-cap { top: 78px; }
-        .luces h2 { font-size: 1.95rem; } .luces h3 { font-size: 1.85rem; }
+        .luces h2 { font-size: 1.95rem; } .luces h3 { font-size: 1.5rem; } .luces .luz-cap p.luz-anio { font-size: 2.9rem; } .luces .luz-cap p.luz-anio-txt { font-size: 2rem; } .luz-anio span { font-size: .7rem; }
         .luces .luz-cap p { font-size: .95rem; margin-top: .6rem; line-height: 1.5; }
-        .luces .luz-cap p.luz-pregunta { font-size: .95rem; margin-top: .45rem; }
+        .luces .luz-cap p.luz-pregunta { font-size: 1rem; margin-top: .4rem; }
+        .luces .luz-cap p.luz-gancho { font-size: 1rem; margin-top: .35rem; }
         .luz-btn { margin-top: .6rem; min-height: 44px; padding: .5rem 1.3rem; font-size: .9rem; }
       }
       /* Sin movimiento: la calle encendida, quieta, y la historia escrita */
       .luz-quieta .luz-escena { position: relative; inset: auto; height: min(70vh, 560px); }
-      @media (min-width: 900px) { .luz-quieta .luz-textos { width: min(1160px, 100% - 3rem); margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 2.5rem; } .luz-quieta .luz-cap { width: auto; padding: 1.5rem 0; margin: 0; } .luz-quieta .luz-cap:first-child { grid-column: 1 / -1; padding-top: 5rem; } .luz-quieta h3 { font-size: 1.8rem; } }
+      @media (min-width: 900px) { .luz-quieta .luz-textos { width: min(1160px, 100% - 3rem); margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 2.5rem; } .luz-quieta .luz-cap { width: auto; padding: 1.5rem 0; margin: 0; } .luz-quieta .luz-cap:first-child { grid-column: 1 / -1; padding-top: 5rem; } .luz-quieta h3 { font-size: 1.7rem; } .luces.luz-quieta .luz-cap p.luz-anio { font-size: 4rem; } .luces.luz-quieta .luz-cap p.luz-anio-txt { font-size: 2.6rem; } }
     </style>
 
     <section id="about" class="luces">
@@ -2931,39 +2945,44 @@
         <div class="luz-textos">
           <div class="luz-cap">
             <span class="luz-ceja">Nuestra historia</span>
-            <h2>De un sueño de dos amigos a la academia de referencia en Torremolinos.</h2>
-            <p>Dos amigos de toda la vida que apostamos por lo que creíamos, sin red de seguridad y sin saber lo que nos venía encima.</p>
+            <h2>Esta historia empieza con dos ventanas.</h2>
+            <p>Éramos dos amigos de toda la vida con una idea: montar una academia en Torremolinos. Sin red de seguridad y sin saber lo que nos venía encima.</p>
           </div>
           <div class="luz-cap">
-            <span class="luz-ceja">2009 · El inicio</span>
-            <h3>Dos amigos, dos&nbsp;aulas</h3>
-            <p>Un local pequeño y mucha convicción. Compaginábamos la academia con otros trabajos.</p>
+            <p class="luz-anio">2009 <span>El inicio</span></p>
+            <h3>Dos amigos. Dos&nbsp;aulas. Cero&nbsp;garantías.</h3>
+            <p>Un local pequeño, que compaginábamos con otros trabajos. Lo que nos sobraba era convicción.</p>
+            <p class="luz-gancho">Y entonces llegó la tormenta.</p>
           </div>
           <div class="luz-cap">
-            <span class="luz-ceja">Los años difíciles</span>
-            <h3>La luz no se&nbsp;apagó</h3>
-            <p>Fueron años duros. De ahí sacamos más razones para creer en lo que hacíamos.</p>
+            <p class="luz-anio luz-anio-txt">Años difíciles</p>
+            <h3>Lo fácil era apagar la&nbsp;luz</h3>
+            <p>Fueron años muy duros. Pero dentro había alumnos que contaban con nosotros, y la luz siguió encendida.</p>
+            <p class="luz-gancho">Hasta que un día…</p>
           </div>
           <div class="luz-cap">
-            <span class="luz-ceja">2016 · El cambio</span>
-            <h3>El local se nos quedó pequeño</h3>
-            <p>Nuevo espacio, nuevos compañeros y más familias que confiaban en nosotros.</p>
+            <p class="luz-anio">2016 <span>Primera mudanza</span></p>
+            <h3>Ya no cabíamos</h3>
+            <p>Cada vez venían más familias. Cogimos nuestra luz y nos la llevamos a un sitio más grande, con nuevos compañeros.</p>
+            <p class="luz-gancho">Todo iba bien. Y el mundo se paró.</p>
           </div>
           <div class="luz-cap">
-            <span class="luz-ceja">2020 · La pandemia</span>
-            <h3>Se cerraron las aulas. Las clases,&nbsp;no.</h3>
-            <p>En 48 horas pasamos a las aulas virtuales. Cero parones: cada alumno, desde su casa.</p>
+            <p class="luz-anio">2020 <span>El COVID</span></p>
+            <h3>El COVID apagó las aulas. Las clases,&nbsp;no.</h3>
+            <p>En 48 horas, la academia estaba en casa de cada alumno. Cero parones.</p>
+            <p class="luz-gancho">¿Y al volver?</p>
           </div>
           <div class="luz-cap">
-            <span class="luz-ceja">La vuelta</span>
-            <h3>Unas familias se lo contaron a&nbsp;otras</h3>
-            <p>Volvimos más fuertes: nuevas áreas y más de 350 alumnos cada curso.</p>
+            <p class="luz-anio">2025 <span>Febrero · Segunda mudanza</span></p>
+            <h3>Volvimos. Y otra vez no&nbsp;cabíamos.</h3>
+            <p>Unas familias se lo habían contado a otras. Tocó llevar la luz al local más grande que hemos tenido: el de ahora.</p>
+            <p class="luz-gancho">Pero lo mejor no es el local.</p>
           </div>
           <div class="luz-cap">
-            <span class="luz-ceja">Hoy</span>
-            <h3>La academia que soñábamos</h3>
-            <p>Hemos crecido juntos: algunos de nuestros antiguos alumnos hoy forman parte del equipo.</p>
-            <p class="luz-pregunta">¿La historia de tu hijo podría empezar aquí?</p>
+            <p class="luz-anio luz-anio-txt">Hoy</p>
+            <h3>Eran alumnos. Hoy son&nbsp;compañeros.</h3>
+            <p>Algunos de los que crecieron en nuestras aulas hoy forman parte del equipo. Son más de 350 alumnos cada curso, y aún queda una ventana por encender.</p>
+            <p class="luz-pregunta">¿Será la de tu hijo?</p>
             <a href="nuestro-proyecto.html" class="luz-btn">Conoce nuestro proyecto →</a>
           </div>
         </div>
@@ -2983,7 +3002,6 @@
       const lim = (x, a = 0, b = 1) => min(b, max(a, x));
       const mez = (a, b, k) => a + (b - a) * k;
       const paso = (x, a, b) => { const k = lim((x - a) / (b - a)); return k * k * (3 - 2 * k); };
-      const HOY = new Date().getFullYear();
       const FIN = 6.45;
       // Azar fijo: la calle sale siempre igual
       let sem = 20;
@@ -2994,7 +3012,7 @@
       const pista = (s, P) => { if (s <= P[0][0]) return P[0][1]; for (let i = 1; i < P.length; i++) if (s < P[i][0]) { const k = paso(s, P[i - 1][0], P[i][0]), a = P[i - 1][1], b = P[i][1]; return a.map ? a.map((x, j) => mez(x, b[j], k)) : mez(a, b, k); } return P[P.length - 1][1]; };
 
       /* ── El barrio ── */
-      const AX = -360, BX = 0, CX = 236;          // local de 2009, academia de hoy, la casa de al lado
+      const AX = -360, BX = 0, NX = 400, CX = 636, NL = NX * .82; // local de 2009, el de 2016, el de 2025 y la casa de al lado
       const CREMA = rgb('#f3efe2'), MIEL = rgb('#ffcf7a'), AZUL = rgb('#8fd3ff'), APAGADA = rgb('#062b21');
       const pueblo = [];
       for (let f = 0; f < 7; f++) {
@@ -3009,7 +3027,8 @@
       const gotas = Array.from({ length: 230 }, () => [azar(), azar(), .7 + azar() * .6]);
       const gente = Array.from({ length: 22 }, (_, i) => ({ lado: i % 2 ? 1 : -1, v: .045 + azar() * .03, o: azar(), h: 15 + azar() * 7, r: 120 + azar() * 190, c: floor(azar() * 4), y: 3 + azar() * 7 }));
       const ventA = [[-49, -56], [49, -56]].map(([x, y]) => ({ x: AX + x, y, w: 46, h: 36 }));
-      const ventB = [[-96, -62], [-34, -62], [96, -62], [-96, -126], [-32, -126], [32, -126], [96, -126]].map(([x, y]) => ({ x: BX + x, y, w: 46, h: 38 }));
+      const ventB = [[-72, -62], [-14, -62], [-66, -126], [0, -126], [66, -126]].map(([x, y]) => ({ x: BX + x, y, w: 46, h: 38 }));
+      const ventN = [[-104, -64], [-40, -64], [100, -64], [-104, -130], [-36, -130], [32, -130], [100, -130]].map(([x, y]) => ({ x: NX + x, y, w: 48, h: 40 }));
       const ventC = { x: CX, y: -58, w: 34, h: 34 };
 
       // Resplandor de una bombilla, dibujado una vez
@@ -3022,8 +3041,8 @@
       const frenteX = x => W * cam.cx + (x - cam.x) * cam.z, frenteY = y => cam.g + y * cam.z;
       function camara() {
         const P = movil
-          ? [[0, [AX, 1.45]], [1, [AX, 1.95]], [2, [AX, 2.12]], [2.32, [AX, 2.0]], [2.82, [BX, 1.24]], [3.4, [BX, 1.24]], [3.8, [BX, .98]], [5, [20, .95]], [6, [66, .87]]]
-          : [[0, [AX, 2.6]], [1, [AX, 3.0]], [2, [AX, 3.2]], [2.32, [AX, 3.0]], [2.82, [BX, 2.12]], [3.4, [BX, 2.12]], [3.8, [BX, 1.5]], [5, [BX, 1.4]], [6, [BX, 1.16]]];
+          ? [[0, [AX, 1.45]], [1, [AX, 1.95]], [2, [AX, 2.12]], [2.32, [AX, 2.0]], [2.82, [BX, 1.5]], [3.4, [BX, 1.5]], [3.8, [BX, 1.12]], [4.46, [BX, 1.16]], [4.92, [NX, 1.1]], [5.3, [NX, 1.08]], [6, [NX + 66, .87]]]
+          : [[0, [AX, 2.6]], [1, [AX, 3.0]], [2, [AX, 3.2]], [2.32, [AX, 3.0]], [2.82, [BX, 2.35]], [3.4, [BX, 2.35]], [3.8, [BX, 1.6]], [4.46, [BX, 1.75]], [4.92, [NX, 1.85]], [5.3, [NX, 1.75]], [6, [NX, 1.16]]];
         const [x, z] = pista(s, P);
         cam = { x, z: z * E, zl: mez((movil ? .87 : 1.16) * E, z * E, .3), cx: movil ? .5 : .69, g: H * (movil ? .855 : .87) };
       }
@@ -3033,7 +3052,7 @@
         movil = W < 900; E = movil ? min(W / 375, H / 620) : min(W / 1440, H / 800);
         camara();
         const m = s; s = 4; camara(); const zf = (movil ? .87 : 1.16) * E; visto = (movil ? W * .5 : W * .69) / zf;
-        const cand = []; pueblo.forEach(c => { if (c.f > 0) c.v.forEach(v => { const X = capaX(v.x); if (X > W * (movil ? .05 : .3) && X < W * .97 && v.b < .5 && c.f > 0 && (abs(X - frenteX(BX)) > 150 * cam.z || capaY(v.y) < frenteY(-186)) && (X < frenteX(CX - 50) || capaY(v.y) < frenteY(-122))) cand.push(v); }); });
+        const cand = []; pueblo.forEach(c => { if (c.f > 0) c.v.forEach(v => { const X = capaX(v.x); if (X > W * (movil ? .05 : .3) && X < W * .97 && v.b < .5 && c.f > 0 && (abs(X - frenteX(BX)) > 114 * cam.z || capaY(v.y) < frenteY(-186)) && (X < frenteX(CX - 50) || capaY(v.y) < frenteY(-122))) cand.push(v); }); });
         elegidas = Array.from({ length: 13 }, (_, i) => cand[floor((i + .5) / 13 * cand.length * .999)]).filter(Boolean);
         s = m; camara(); pintar();
       }
@@ -3096,22 +3115,11 @@
         cx.fillStyle = '#ffe2a6'; cx.globalAlpha = luz; cx.beginPath(); cx.ellipse(x + 13, -86, 5, 2.6, 0, 0, 7); cx.fill(); cx.globalAlpha = 1;
         halo(LUZ, x + 13, -82, 74, 74, luz * .5); halo(LUZ, x + 13, 3, 110, 20, luz * .35);
       }
-      const ANIOS = [[.5, 2009], [1.35, 2009], [2.38, 2015], [2.58, 2016], [3.32, 2016], [3.56, 2020], [4.5, 2020], [5.55, HOY], [7, HOY]];
-      function anio() { // el año, enorme, detrás del pueblo: rueda como un cuentakilómetros
-        const v = quieto ? HOY : (() => { for (let i = 1; i < ANIOS.length; i++) if (s < ANIOS[i][0]) return mez(ANIOS[i - 1][1], ANIOS[i][1], lim((s - ANIOS[i - 1][0]) / (ANIOS[i][0] - ANIOS[i - 1][0]))); return HOY; })();
-        const a = quieto ? 1 : paso(s, .4, .7) * (movil ? 1 - paso(s, 5.45, 5.7) : 1); if (!a) return;
-        const tam = movil ? min(W * .4, H * .235) : min(W * .19, H * .4), an = tam * .56, X0 = movil ? W / 2 - an * 2 : W * .69 - an * 2, Y = movil ? H * (W > 600 ? .4 : .51) : H * .36;
-        cx.font = `300 ${tam}px Fraunces, serif`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
-        cx.save(); cx.beginPath(); cx.rect(0, Y - tam * .5, W, tam); cx.clip(); cx.fillStyle = '#ecfdf5'; cx.globalAlpha = a * (movil ? .17 : .2);
-        const u = floor(v), f = paso(v - u, .45, 1); let lleva = f;
-        for (let k = 3, resto = u; k >= 0; k--) { const d = resto % 10; resto = floor(resto / 10); const x = X0 + an * (k + .5), g = lleva; cx.fillText(d, x, Y + g * tam); if (g > 0) cx.fillText((d + 1) % 10, x, Y - (1 - g) * tam); lleva = d === 9 ? g : 0; }
-        cx.restore();
-      }
       const chispazo = (a, i) => { const k = (s - a) / .16; return k <= 0 ? 0 : k >= 1 ? 1 : (sin(k * 40 + i) > -.2 ? 1 : .15) * mez(.5, 1, k); };
 
       function pintar() {
         if (!W) return;
-        const lluvia = paso(s, 1.5, 1.8) * (1 - paso(s, 2.35, 2.65)), covid = paso(s, 3.45, 3.62) * (1 - paso(s, 4.42, 4.6)), hoy = paso(s, 5.3, 6.1), z = cam.z;
+        const lluvia = paso(s, 1.5, 1.8) * (1 - paso(s, 2.35, 2.65)), covid = paso(s, 3.45, 3.62) * (1 - paso(s, 4.28, 4.42)), hoy = paso(s, 5.3, 6.1), z = cam.z;
         const viento = lluvia * (.7 + .3 * sin(t * 2.3)) + .06 * sin(t * .8);
         // Cielo
         const alto = pista(s, [[0, rgb('#03201a')], [1.4, rgb('#03201a')], [2, rgb('#0c1c1d')], [3, rgb('#042a21')], [4, rgb('#04161f')], [5, rgb('#052a22')], [6.1, rgb('#0a2f33')]]);
@@ -3121,12 +3129,18 @@
         g.addColorStop(0, tinta(alto, alto, 0)); g.addColorStop(.3, tinta(medio, medio, 0)); g.addColorStop(lim(1 - 175 * cam.zl / cam.g, .52, .9), tinta(bajo, bajo, 0)); cx.fillStyle = g; cx.fillRect(0, 0, W, H);
         const noche = (1 - lluvia) * (1 - hoy * .55);
         cx.fillStyle = '#ecfdf5'; for (const [x, y, r, o] of estrellas) { cx.globalAlpha = noche * (.35 + .35 * sin(t * 1.4 + o)); cx.beginPath(); cx.arc(x * W, y * H, r, 0, 7); cx.fill(); } cx.globalAlpha = 1;
-        anio();
+        const luna = noche * (1 - hoy); if (!movil && luna > .02) { const X = W * .8, Y = H * .24, R = 30 * E; halo(LUZ, X, Y, R * 11, R * 11, luna * .3); cx.globalAlpha = luna * .9; cx.fillStyle = '#fff3d6'; cx.beginPath(); cx.arc(X, Y, R, 0, 7); cx.fill(); cx.globalAlpha = 1; }
         // Sierra
         for (let c = 0; c < 2; c++) {
           const zl = cam.zl * (c ? 1 : .86); cx.fillStyle = tinta(medio, rgb('#04261d'), c ? .72 : .42); cx.beginPath(); cx.moveTo(0, cam.g);
           for (let x = 0; x <= W + 12; x += 12) { const w = (x - W * cam.cx) / zl + cam.x * (.5 + c * .2); cx.lineTo(x, cam.g - zl * ((c ? 205 : 262) + 34 * sin(w * .0052 + c * 2) + 17 * sin(w * .013 + 1 + c) + 5 * sin(w * .041))); }
           cx.lineTo(W, cam.g); cx.fill();
+        }
+        const ciclo = (t % 6.5) / 1.1, rayo = ciclo < 1 && !quieto ? lluvia * (1 - ciclo) * (1 - ciclo) : 0;
+        if (rayo > .02) {
+          cx.fillStyle = `rgba(190,220,235,${rayo * .22})`; cx.fillRect(0, 0, W, cam.g);
+          const n = floor(t / 6.5), X = W * (movil ? .3 + .5 * abs(sin(n * 5)) : .56 + .36 * abs(sin(n * 5))), Y0 = movil ? H * .3 : 0, Y1 = cam.g - 190 * cam.zl; cx.strokeStyle = `rgba(235,247,255,${rayo})`; cx.lineWidth = movil ? 1.8 : 2.6; cx.lineJoin = 'round'; cx.beginPath(); cx.moveTo(X, Y0);
+          for (let k = 1; k < 10; k++) { const x = X + sin(n * 9 + k * 4.7) * W * (movil ? .05 : .02), y = mez(Y0, Y1, k / 9); cx.lineTo(x, y); if (k === 4 || k === 6) { cx.lineTo(x + (k - 5) * 34, y + 46); cx.moveTo(x, y); } } cx.stroke();
         }
         // Pueblo, de atrás adelante
         const zl = cam.zl, alcance = visto * 1.05;
@@ -3136,15 +3150,15 @@
           cx.fillStyle = tinta(col.match(/\d+/g).map(Number), CREMA, .045 + c.tono * .07); cx.fillRect(X, capaY(c.y - c.h), w + .5, (c.h + 30) * zl);
           cx.fillStyle = 'rgba(236,253,245,.09)'; cx.fillRect(X, capaY(c.y - c.h), w, max(1, 1.6 * zl)); if (c.dep) { cx.fillStyle = col; cx.fillRect(X + w * .6, capaY(c.y - c.h - 7), 9 * zl, 7 * zl); }
           for (const v of c.v) {
-            const d = hypot(v.x - BX, (v.y + 60) * 1.4) / alcance;
-            const base = v.a < .1 ? .55 * (1 - covid) * (1 - .5 * lluvia) : 0, frio = v.b < .5 ? covid * paso(s, 3.55 + d * .4, 3.62 + d * .4) : 0, calor = v.b < .86 ? paso(s, 4.62 + d * 1.05 + v.a * .12, 4.7 + d * 1.05 + v.a * .12) : 0;
+            const d = hypot(v.x - BX, (v.y + 60) * 1.4) / alcance, dn = hypot(v.x - NL, (v.y + 60) * 1.4) / alcance;
+            const base = v.a < .1 ? .55 * (1 - covid) * (1 - lluvia) : 0, frio = v.b < .5 ? covid * paso(s, 3.55 + d * .4, 3.62 + d * .4) : 0, calor = v.b < .86 ? paso(s, 4.96 + dn * .85 + v.a * .1, 5.03 + dn * .85 + v.a * .1) : 0;
             const vx = capaX(v.x), vy = capaY(v.y); let l = max(base, frio, calor * (.72 + .28 * sin(v.c + t * .5)));
             if (dedo.f > .02) { const q = hypot(vx - dedo.x, vy - dedo.y) / 90; l = max(l, dedo.f * lim(1.25 - q)); }
             cx.fillStyle = l > .03 ? tinta([9, 48, 38], frio > max(base, calor) ? AZUL : v.a < .3 ? [255, 226, 168] : MIEL, l) : 'rgba(3,30,23,.5)'; cx.fillRect(vx, vy, 5.6 * zl, 7.4 * zl); if (l > .5 && v.a > .1 && v.a < .24) halo(frio > calor ? FRIO : LUZ, vx + 2.8 * zl, vy + 3.7 * zl, 34 * zl, 34 * zl, l * .5);
           }
         }
         // El barrio encendido desprende luz
-        const ola = paso(s, 4.7, 5.9); if (ola) halo(LUZ, capaX(BX), capaY(-70), visto * 2.5 * zl * (.3 + .7 * ola), 420 * zl, .2 * ola);
+        const ola = paso(s, 5, 5.95); if (ola) halo(LUZ, capaX(NL), capaY(-70), visto * 2.5 * zl * (.3 + .7 * ola), 420 * zl, .2 * ola);
         // Primer plano, en unidades de calle
         cx.setTransform(D * z, 0, 0, D * z, D * (W * cam.cx - cam.x * z), D * cam.g);
         const x0 = cam.x - W * cam.cx / z - 20, x1 = x0 + W / z + 40, FO = (H - cam.g) / z + 2;
@@ -3154,14 +3168,18 @@
         // Local de 2009
         const muda = paso(s, 2.36, 2.46), apagon = lluvia > .5 ? (sin(t * 7.3) + sin(t * 17) > 1.15 ? .18 : 1) : 1;
         const lA = [chispazo(.52, 0), chispazo(.7, 2)].map((l, i) => l * (1 - muda) * (i ? apagon : .9 + .1 * sin(t * 3))), sA = chispazo(.4, 1) * (1 - muda);
-        const lB = ventB.map((_, i) => { const ini = i < 5 ? 2.7 + i * .045 : 4.8 + (i - 5) * .1; const vuelta = i < 5 ? 1 - covid : 1; return chispazo(ini, i) * vuelta; }), sB = chispazo(2.64, 3) * (1 - covid * .6), hB = max(...lB);
+        const muda2 = paso(s, 4.5, 4.6), lB = ventB.map((_, i) => chispazo(2.7 + i * .045, i) * (1 - covid) * (1 - muda2)), sB = chispazo(2.64, 3) * (1 - covid * .6), hB = max(...lB);
+        const lN = ventN.map((_, i) => chispazo(4.83 + i * .04, i)), sN = chispazo(4.77, 3), hN = max(...lN);
         if (AX + 120 > x0) {
           edificio(AX, 172, 98, max(...lA) * .8); if (muda < 1) { cx.globalAlpha = 1 - muda; letrero('Academia Esparta', AX, -86, 11.5, sA); cx.globalAlpha = 1; } puerta(AX, 48, max(...lA));
           ventA.forEach((v, i) => ventana(v, lA[i], i)); ventA.forEach((v, i) => { halo(LUZ, v.x, v.y, 150, 120, lA[i] * .5); halo(LUZ, v.x, 9, 90, 26, lA[i] * .5); });
         }
-        // La academia de hoy
-        edificio(BX, 278, 177, hB * .85 + covid * .1); letrero('Academia Esparta', BX, -161, 14, sB); puerta(BX + 32, 58, hB);
-        ventB.forEach((v, i) => ventana(v, lB[i], i + 2)); ventB.forEach((v, i) => { halo(LUZ, v.x, v.y, 140, 116, lB[i] * .42); if (i < 3) halo(LUZ, v.x, 9, 100, 28, lB[i] * .5); });
+        // El local de 2016
+        edificio(BX, 214, 172, hB * .85 + covid * .1); if (muda2 < 1) { cx.globalAlpha = 1 - muda2; letrero('Academia Esparta', BX, -159, 13, sB); cx.globalAlpha = 1; } puerta(BX + 54, 56, hB);
+        ventB.forEach((v, i) => ventana(v, lB[i], i + 2)); ventB.forEach((v, i) => { halo(LUZ, v.x, v.y, 140, 116, lB[i] * .42); if (i < 2) halo(LUZ, v.x, 9, 100, 28, lB[i] * .5); });
+        // El de 2025, el de ahora
+        edificio(NX, 304, 186, hN * .9); letrero('Academia Esparta', NX, -169, 16, sN); puerta(NX + 32, 60, hN);
+        ventN.forEach((v, i) => ventana(v, lN[i], i + 4)); ventN.forEach((v, i) => { halo(LUZ, v.x, v.y, 144, 120, lN[i] * .42); if (i < 3) halo(LUZ, v.x, 9, 104, 28, lN[i] * .5); });
         // La casa de al lado, con la última ventana
         cx.fillStyle = tinta(rgb('#0f4636'), rgb('#1f6b54'), encendida); cx.fillRect(CX - 42, -92, 84, 92); cx.fillStyle = '#7c4630'; cx.beginPath(); cx.moveTo(CX - 49, -91); cx.lineTo(CX, -118); cx.lineTo(CX + 49, -91); cx.fill();
         cx.fillStyle = '#0a3a2d'; cx.fillRect(CX - 9, -26, 18, 26);
@@ -3169,21 +3187,21 @@
         const llama = paso(s, 5.72, 6); if (llama && encendida < .5) { cx.strokeStyle = `rgba(255,213,138,${llama * (.55 + .4 * sin(t * 3.4))})`; cx.lineWidth = 2; const m = 5 + 2 * sin(t * 3.4); cx.strokeRect(CX - 17 - m, -75 - m, 34 + m * 2, 34 + m * 2); }
         const dE = t - tEnc; if (dE < 1.8) { const k = dE / 1.8; cx.strokeStyle = `rgba(255,213,138,${1 - k})`; cx.lineWidth = 3 * (1 - k); cx.beginPath(); cx.arc(CX, -58, 20 + 190 * (1 - (1 - k) * (1 - k)), 0, 7); cx.stroke(); for (let i = 0; i < 22; i++) { const a = i * 2.4, r = 16 + (40 + i * 5) * k; cx.fillStyle = `rgba(255,224,160,${1 - k})`; cx.beginPath(); cx.arc(CX + cos(a) * r, -58 + sin(a) * r * .7 - 60 * k * k, 2 * (1 - k * .6), 0, 7); cx.fill(); } }
 
-        const noF = 1 - .35 * covid; [-500, -226, 166, 330].forEach(x => { if (x > x0 - 60 && x < x1 + 60) farola(x, noF); });
-        [[-474, 118], [-258, 104], [-176, 132], [306, 124], [430, 108], [560, 130], [-640, 122]].forEach(([x, h], i) => { if (x > x0 - 70 && x < x1 + 70) palmera(x, h, viento, i); });
+        const noF = (1 - .35 * covid) * (1 - .8 * lluvia); [-500, -226, 168, 574, 716].forEach(x => { if (x > x0 - 60 && x < x1 + 60) farola(x, noF); });
+        [[-474, 118], [-258, 104], [-176, 132], [142, 112], [216, 134], [706, 124], [830, 108], [960, 130], [-640, 122]].forEach(([x, h], i) => { if (x > x0 - 70 && x < x1 + 70) palmera(x, h, viento, i); });
 
         // La luz que se muda de un local a otro
-        const viaje = lim((s - 2.38) / .34); if (viaje > 0 && viaje < 1) for (let k = 0; k < 16; k++) { const q = lim(viaje - k * .016), e = q * q * (3 - 2 * q), x = mez(AX, BX, e), y = mez(-56, -94, e) - 74 * sin(PI * e), a = (1 - k / 16) * min(1, viaje * 9, (1 - viaje) * 9); halo(LUZ, x, y, 70 - k * 3, 70 - k * 3, a * .8); if (!k) { cx.globalAlpha = a; cx.fillStyle = '#fff6df'; cx.beginPath(); cx.arc(x, y, 5, 0, 7); cx.fill(); cx.globalAlpha = 1; } }
+        for (const [ini, de, a2] of [[2.38, AX, BX], [4.5, BX, NX]]) { const viaje = lim((s - ini) / .34); if (viaje > 0 && viaje < 1) for (let k = 0; k < 16; k++) { const q = lim(viaje - k * .016), e = q * q * (3 - 2 * q), x = mez(de, a2, e), y = mez(-56, -94, e) - 74 * sin(PI * e), a = (1 - k / 16) * min(1, viaje * 9, (1 - viaje) * 9); halo(LUZ, x, y, 70 - k * 3, 70 - k * 3, a * .8); if (!k) { cx.globalAlpha = a; cx.fillStyle = '#fff6df'; cx.beginPath(); cx.arc(x, y, 5, 0, 7); cx.fill(); cx.globalAlpha = 1; } } }
 
         // Gente
-        const cuantos = pista(s, [[.7, 0], [1, 4], [1.6, 4], [1.85, 1], [2.3, 1], [2.75, 10], [3.4, 10], [3.6, 0], [4.55, 0], [5.1, 14], [6, 22]]), porA = 1 - paso(s, 2.5, 2.85), pX = mez(BX + 32, AX, porA);
+        const cuantos = pista(s, [[.7, 0], [1, 4], [1.6, 4], [1.85, 1], [2.3, 1], [2.75, 10], [3.4, 10], [3.6, 0], [4.32, 0], [4.46, 9], [5.1, 16], [6, 22]]), pX = s < 3.5 ? mez(AX, BX + 54, paso(s, 2.5, 2.85)) : mez(BX + 54, NX + 32, paso(s, 4.56, 4.9));
         gente.forEach((q, i) => {
           const vis = lim(cuantos - i); if (!vis) return;
           const f = (t * q.v * (150 / q.r) + q.o) % 1, dist = q.r * (1 - f), a = vis * min(1, f * 6, dist / 14); if (a <= .02) return;
           cx.globalAlpha = a; persona(pX + q.lado * dist, q.y, q.h, t * 7 + i * 2, ['#3f7f9c', '#b9694a', '#c9a45a', '#5f8f63', '#8a6a9c'][i % 5], { dir: -q.lado, pelo: ['#1c120d', '#5a3a1e', '#7d4b22'][i % 3], moch: ['#f08a5d', '#4ade80', '#ffcf7a', '#8fd3ff'][q.c], parag: i === 0 ? lluvia : 0 }); cx.globalAlpha = 1;
         });
         // Los dos amigos
-        const am = (1 - covid) * (1 - paso(s, 2.36, 2.44) + paso(s, 2.72, 2.82)); if (am > .02) { const bx = s < 2.6 ? AX + 30 : BX + 58; cx.globalAlpha = am; persona(bx, 9, 29, .55 + .1 * sin(t), '#4ade80', { dir: 1, pant: '#123a5a', pelo: '#2a1a12' }); persona(bx + 17, 10, 30, -.55 + .1 * sin(t + 1), '#ffb65c', { dir: -1, brazo: 1, pant: '#2c3440', pelo: '#3b2616' }); cx.globalAlpha = 1; }
+        const am = (1 - covid) * (1 - paso(s, 2.36, 2.44) + paso(s, 2.72, 2.82)) * (1 - paso(s, 4.48, 4.55) + paso(s, 4.84, 4.92)); if (am > .02) { const bx = s < 2.6 ? AX + 30 : s < 4.7 ? BX - 46 : NX + 60; cx.globalAlpha = am; persona(bx, 9, 29, .55 + .1 * sin(t), '#4ade80', { dir: 1, pant: '#123a5a', pelo: '#2a1a12' }); persona(bx + 17, 10, 30, -.55 + .1 * sin(t + 1), '#ffb65c', { dir: -1, brazo: 1, pant: '#2c3440', pelo: '#3b2616' }); cx.globalAlpha = 1; }
 
         cx.setTransform(D, 0, 0, D, 0, 0);
         // Pandemia: las clases viajan de la academia a cada casa
@@ -3194,6 +3212,10 @@
             if (sale > .95) { const q = (t * .42 + i * .37) % 1, p = B(i % 3 ? q : 1 - q); halo(FRIO, p[0], p[1], 30, 30, covid); cx.fillStyle = '#eaf7ff'; cx.beginPath(); cx.arc(p[0], p[1], 2.4, 0, 7); cx.fill(); halo(FRIO, X, Y, 44, 44, covid * .7); } }); }
         // Lluvia
         if (lluvia > .02) { cx.strokeStyle = `rgba(200,225,225,${.44 * lluvia})`; cx.lineWidth = 1.1; cx.beginPath(); for (const [x, y, v] of gotas) { const Y = ((y + t * v * 1.5) % 1.1) * H, X = ((x + 1 - Y / H * .16) % 1) * W * 1.1; cx.moveTo(X, Y); cx.lineTo(X - 5 * v, Y + 25 * v); } cx.stroke(); }
+        if (encendida && !quieto) for (let i = 0; i < 44; i++) {
+          const e = t - tEnc - .35 - i * .09; if (e < 0) continue; const o = i * .618 % 1, q = (e * (.085 + o * .06)) % 1, X = frenteX(CX) + ((i * .382 % 1) - (movil ? .82 : .74)) * W * paso(e, -3, 3) + sin(t * .7 + i) * 9, Y = mez(frenteY(-70), -30, q), a = min(1, q * 12, (1 - q) * 4) * (X < W * .46 && !movil ? .35 : movil && Y < H * .6 ? .4 : 1), R = (movil ? 5 : 8) * (.7 + o * .7);
+          halo(LUZ, X, Y, R * 8, R * 8, a * .7); cx.globalAlpha = a; cx.fillStyle = '#ffb552'; cx.beginPath(); cx.moveTo(X - R * .62, Y - R); cx.quadraticCurveTo(X, Y - R * 1.5, X + R * .62, Y - R); cx.lineTo(X + R * .45, Y + R * .8); cx.lineTo(X - R * .45, Y + R * .8); cx.fill(); cx.fillStyle = '#fff0c9'; cx.fillRect(X - R * .28, Y + R * .1, R * .56, R * .6); cx.globalAlpha = 1;
+        }
         // Botón sobre la última ventana
         const bx = frenteX(CX), by = frenteY(-122), an = ultima.offsetWidth, L = lim(bx - an / 2, 12, W - an - 12); ultima.style.transform = `translate(${L.toFixed(1)}px,${(by - ultima.offsetHeight - 8).toFixed(1)}px)`; ultima.style.setProperty('--punta', lim(bx - L, 22, an - 22) + 'px'); ultima.classList.toggle('ve', s > 5.8);
       }
@@ -3201,13 +3223,13 @@
       /* ── Movimiento ── */
       ultima.addEventListener('click', () => { if (encendida) return; encendida = quieto ? 1 : .01; tEnc = quieto ? -9 : t; ultima.textContent = 'Esta puede ser la suya'; ultima.classList.add('hecha'); if (quieto) pintar(); });
       new ResizeObserver(medir).observe(caja);
-      if (document.fonts) document.fonts.load('300 100px Fraunces', '2009').then(() => document.fonts.load('700 14px Poppins', 'Academia')).then(() => pintar(), () => {});
+      if (document.fonts) document.fonts.load('700 14px Poppins', 'Academia').then(() => pintar(), () => {});
       medir();
       if (quieto) return;
 
-      const ETAPAS = ['Inicio', '2009', 'Los años difíciles', '2016', '2020', 'La vuelta', 'Hoy'];
+      const ETAPAS = ['', '2009', '', '2016', '2020', '2025', 'Hoy'];
       const irA = i => { const r = sec.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * (i / FIN), behavior: 'smooth' }); };
-      const puntos = ETAPAS.map((n, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', n); b.addEventListener('click', () => irA(i)); guia.append(b); return b; });
+      const puntos = ETAPAS.map((n, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; if (!n) b.setAttribute('aria-label', i ? 'Años difíciles' : 'Inicio de la historia'); b.addEventListener('click', () => irA(i)); guia.append(b); return b; });
       let act = -1;
       const meta = () => { const r = sec.getBoundingClientRect(); return lim(-r.top / (r.height - caja.clientHeight)) * FIN; };
       function textos() {
