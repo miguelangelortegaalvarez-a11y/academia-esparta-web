@@ -4672,12 +4672,24 @@
       );
     }
 
+    // «← Volver» de una ficha: se abre el tema del que viene (según la carpeta de la ficha)
+    function temaDeLaFicha(referrer) {
+      try {
+        const u = new URL(referrer);
+        if (u.origin !== location.origin) return [];
+        const carpeta = u.pathname.slice(1).replace(/[^/]*$/, '');
+        const clave = Object.keys(RECURSOS).find(k => RECURSOS[k].ruta === carpeta);
+        return clave ? clave.split('|') : [];
+      } catch (e) { return []; }
+    }
+    const INICIO = temaDeLaFicha(document.referrer);
+
     // ── Main Navigator ───────────────────────────────────────────────────────
     function Navigator() {
-      const [asig,      setAsig]      = useState(null);
-      const [curso,     setCurso]     = useState(null);
-      const [bloqueKey, setBloqueKey] = useState(null);
-      const [subBloque, setSubBloque] = useState(null);
+      const [asig,      setAsig]      = useState(INICIO[0] || null);
+      const [curso,     setCurso]     = useState(INICIO[1] || null);
+      const [bloqueKey, setBloqueKey] = useState(INICIO[2] || null);
+      const [subBloque, setSubBloque] = useState(INICIO[3] || null);
 
       const goHome   = () => { setAsig(null); setCurso(null); setBloqueKey(null); setSubBloque(null); };
       const goAsig   = () => { setCurso(null); setBloqueKey(null); setSubBloque(null); };
