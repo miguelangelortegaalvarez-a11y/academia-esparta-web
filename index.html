@@ -3619,7 +3619,10 @@
         .voz .esp-areas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
         .voz-pie { grid-template-columns: minmax(0, 40rem) auto; justify-content: space-between; align-items: center; gap: 3rem; }
       }
-      /* La escena se queda quieta media pantalla de scroll: el hilo se desenreda al ritmo de cada uno, con el título a la vista */
+      /* Las dos escenas se quedan quietas un tramo de scroll: las letras forman el titular y el hilo se desenreda al ritmo de cada uno */
+      .voz.esp-js { padding: 0; }
+      .voz.esp-js .voz-fija { position: sticky; top: 40px; padding: 3rem 0 3.6rem; }
+      .voz.esp-js::after { content: ''; display: block; height: 85vh; height: 85svh; } /* la frase completa se queda un rato antes de seguir */
       .calma.esp-js { padding: 0; }
       .calma.esp-js .calma-fija { position: sticky; top: 40px; padding: 3rem 0 4rem; }
       .calma.esp-js::after { content: ''; display: block; height: 50vh; height: 50svh; }
@@ -3630,6 +3633,7 @@
       }
       /* Ordenador: texto a la izquierda y dibujo a la derecha, con cualquier altura de pantalla */
       @media (min-width: 1000px) {
+        .voz.esp-js .voz-fija { top: 48px; display: flex; flex-direction: column; justify-content: center; min-height: calc(100vh - 48px); padding: 2.2rem 0; }
         .calma.esp-js .calma-fija { top: 48px; display: flex; align-items: center; min-height: calc(100vh - 48px); padding: 2.6rem 0; }
         .calma.esp-js .calma-col { width: 47%; }
         .calma.esp-js .calma-lienzo { position: absolute; inset: 0; width: auto; height: auto; margin: 0; z-index: 1; }
@@ -3640,13 +3644,14 @@
         .calma.esp-js .esp-btn { margin-top: 1.1rem; }
       }
       @media (prefers-reduced-motion: reduce) {
-        .calma.esp-js .calma-fija { position: relative; top: 0; }
-        .calma.esp-js::after { content: none; }
+        .voz.esp-js .voz-fija, .calma.esp-js .calma-fija { position: relative; top: 0; }
+        .voz.esp-js::after, .calma.esp-js::after { content: none; }
         .esp-js .esp-frase p, .esp-js .esp-areas button, .esp-js .esp-areas button::before, .esp-btn { transition: none !important; }
       }
     </style>
 
     <section id="speech" class="voz">
+      <div class="voz-fija">
       <div class="esp-caja">
         <div class="esp-cab">
           <span class="esp-label">Especialidad</span>
@@ -3672,6 +3677,7 @@
           <p class="esp-texto">Intervenimos de forma <strong>personalizada</strong> en todas las áreas del lenguaje oral y escrito, adaptando el ritmo y los objetivos a cada alumno para lograr resultados reales y duraderos.</p>
           <a href="logopedia.html" class="esp-btn">Saber más sobre logopedia →</a>
         </div>
+      </div>
       </div>
     </section>
 
@@ -3753,6 +3759,13 @@
         }).observe(el);
       }
 
+      // Al ritmo del scroll, de 0 a 1: si se para, se para; si se sube, vuelve atrás. Termina antes de soltar la escena
+      function ritmo(sec, fija, desde, acaba = .8) {
+        const tope = () => parseFloat(getComputedStyle(fija).top) || 0;
+        let arriba = tope(); addEventListener('resize', () => arriba = tope());
+        return () => { const r = sec.getBoundingClientRect(), ini = innerHeight * desde, fin = arriba - (r.height - fija.offsetHeight) * acaba; return lim((ini - r.top) / (ini - fin)); };
+      }
+
       /* ───────── LOGOPEDIA: la voz que toma forma ───────── */
       (() => {
         const sec = document.getElementById('speech'), caja = sec.querySelector('.voz-onda'), h3 = sec.querySelector('h3');
@@ -3824,39 +3837,29 @@
           vista.append(pal);
         });
         h3.append(vista);
-        let fase = 0, T = 0, vuelta = 0, reloj = 0; // 0 esperando · 1 formando · 2 hecho
-        // si al cargar ya se está viendo o se ha pasado, el titular no se esconde
-        if (h3.getBoundingClientRect().top > innerHeight * .8) letras.forEach(l => l.s.style.opacity = 0); else fase = 2;
-        const empezar = () => {
-          const c = caja.getBoundingClientRect(), n = letras.length;
-          letras.forEach((l, i) => {
-            const r = l.s.getBoundingClientRect();
-            l.x = r.left + r.width / 2 - c.left; l.y = r.top + r.height / 2 - c.top;
-            l.u = .07 + .86 * ((i * 11 + 5) % n) / (n - 1); // desordenadas sobre la onda
-            l.nace = .04 + .3 * l.u; l.sale = .5 + i * .012; l.giro = ((i * 47) % 70) - 35;
-          });
-          sec.classList.add('formando'); fase = 1; T = 0; vozA = 1.05;
+        let hecho = false, T = 0, vuelta = 0, reloj = 0;
+        const n = letras.length, TODO = 1.2 + n * .012, meta = ritmo(sec, sec.querySelector('.voz-fija'), .5, .52);
+        letras.forEach((l, i) => { l.u = .07 + .86 * ((i * 11 + 5) % n) / (n - 1); l.nace = .04 + .3 * l.u; l.sale = .5 + i * .012; l.giro = ((i * 47) % 70) - 35; }); // desordenadas sobre la onda
+        const situar = () => { // el sitio de cada letra en el titular, visto desde la onda
+          letras.forEach(l => l.s.style.transform = '');
+          const c = caja.getBoundingClientRect();
+          letras.forEach(l => { const r = l.s.getBoundingClientRect(); l.x = r.left + r.width / 2 - c.left; l.y = r.top + r.height / 2 - c.top; });
+          mover();
         };
-        const mover = dt => {
-          T += dt; let fin = true;
+        const mover = () => {
           for (const l of letras) {
             const e = suave((T - l.sale) / .7), o = lim((T - l.nace) / .2);
             if (e >= 1) { l.s.style.transform = ''; l.s.style.opacity = ''; continue; }
-            fin = false;
             const p = punto(l.u, 0), px = mez(l.u * m.W, l.x, e), py = mez(p[1], l.y, e) - sin(PI * e) * 46;
-            const g = (l.giro + 12 * sin(T * 3 + l.u * 20)) * (1 - e), z = mez(m.W < 700 ? .45 : .55, 1, e) * mez(.2, 1, o);
+            const g = (l.giro + 12 * sin(t * 1.5 + l.u * 20)) * (1 - e), z = mez(m.W < 700 ? .45 : .55, 1, e) * mez(.2, 1, o);
             l.s.style.opacity = o;
             l.s.style.transform = `translate(${(px - l.x).toFixed(1)}px,${(py - l.y).toFixed(1)}px) rotate(${g.toFixed(1)}deg) scale(${z.toFixed(3)})`;
           }
-          if (fin) { fase = 2; sec.classList.remove('formando'); }
+          sec.classList.toggle('formando', !hecho);
         };
-        new IntersectionObserver((es, ob) => {
-          if (!es.some(e => e.isIntersecting)) return;
-          ob.disconnect(); if (fase) return;
-          (document.fonts ? document.fonts.ready : Promise.resolve()).then(empezar);
-        }, { threshold: .35 }).observe(caja);
-        // si se pasa de largo sin llegar a verlo, el titular aparece igual
-        new IntersectionObserver(([e]) => { if (!e.isIntersecting && e.boundingClientRect.bottom < 0 && fase === 0) { fase = 2; letras.forEach(l => l.s.style.opacity = ''); } }).observe(caja);
+        T = meta() * TODO; hecho = T >= TODO - .01; situar();
+        new ResizeObserver(situar).observe(h3);
+        if (document.fonts) document.fonts.ready.then(situar);
 
         const tocarOnda = e => { dedo.x = e.clientX - caja.getBoundingClientRect().left; dedo.fA = 1; };
         ['pointermove', 'pointerdown'].forEach(ev => caja.addEventListener(ev, tocarOnda, { passive: true }));
@@ -3865,9 +3868,11 @@
         motor(sec, dt => {
           t += dt; paso = min(1, paso + dt / .9);
           voz += (vozA - voz) * min(1, dt * 2.5); dedo.f += (dedo.fA - dedo.f) * min(1, dt * 6);
-          if (fase === 1) mover(dt);
+          const T0 = T, va = meta() * TODO; T += (va - T) * min(1, dt * 7); if (abs(va - T) < .004) T = va;
+          hecho = T >= TODO - .01; if (T !== T0 || !hecho) mover();
+          if (T > 0 && !poner.tocado && !vuelta) vozA = 1.05;
           // Una vuelta sola por las ocho palabras, hasta que alguien toca
-          if (fase === 2 && !poner.tocado && vuelta <= 8) { reloj -= dt; if (reloj <= 0) { poner(vuelta % 8); vuelta++; reloj = 5; } }
+          if (hecho && !poner.tocado && vuelta <= 8) { reloj -= dt; if (reloj <= 0) { poner(vuelta % 8); vuelta++; reloj = 5; } }
           pintar();
         });
       })();
@@ -3964,10 +3969,7 @@
           if (h && h.d < 1) poner.tocar(h.i);
         });
         if (quieto) return;
-        // Al ritmo del scroll: si se para, se para; si se sube, vuelve atrás. Termina antes de soltar la escena
-        const tope = () => parseFloat(getComputedStyle(fija).top) || 0;
-        let arriba = tope(); addEventListener('resize', () => arriba = tope());
-        const meta = () => { const r = sec.getBoundingClientRect(), ini = innerHeight * .4, fin = arriba - (r.height - fija.offsetHeight) * .8; return lim((ini - r.top) / (ini - fin)); };
+        const meta = ritmo(sec, fija, .4);
         p = meta();
         motor(sec, dt => {
           t += dt; p += (meta() - p) * min(1, dt * 7);
