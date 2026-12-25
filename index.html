@@ -2905,6 +2905,10 @@
       .luz-viva .luz-cap.ve .luz-ver { pointer-events: auto; }
       .luz-ico { flex: none; width: 13px; height: 14px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
       .luz-mando.en .luz-ico { clip-path: polygon(0 0, 34% 0, 34% 100%, 66% 100%, 66% 0, 100% 0, 100% 100%, 0 100%); }
+      /* En marcha: el botón desaparece y una línea dorada avanza abajo, como en un vídeo */
+      .luz-cine .luz-ver { opacity: 0; visibility: hidden; transform: scale(.94); transition: opacity .2s ease, transform .2s ease, visibility 0s .2s; }
+      .luz-barra { position: absolute; z-index: 5; left: 0; right: 0; bottom: 0; height: 4px; background: #ffcf7a; box-shadow: 0 0 14px rgba(255,190,90,.8); transform: scaleX(0); transform-origin: 0 50%; opacity: 0; transition: opacity .3s ease; pointer-events: none; }
+      .luz-cine .luz-barra { opacity: 1; }
       .luz-mando { position: absolute; z-index: 5; left: 12px; bottom: 60px; min-height: 44px; padding: .5rem 1.1rem; background: rgba(4,35,27,.86); color: #ffe3ae; font-size: .86rem; box-shadow: inset 0 0 0 1px rgba(255,207,122,.55); }
       .luz-viva .luz-mando.ve { display: inline-flex; }
       @media (max-height: 539px) { .luz-mando { left: auto; right: 12px; bottom: auto; top: 76px; } }
@@ -3009,6 +3013,7 @@
         </div>
         <div class="luz-guia" role="group" aria-label="Etapas de nuestra historia"></div>
         <button type="button" class="luz-mando"><span class="luz-ico" aria-hidden="true"></span><span class="luz-dice">Pausa</span></button>
+        <div class="luz-barra" aria-hidden="true"></div>
       </div>
     </section>
 
@@ -3263,12 +3268,12 @@
       ['pointermove', 'pointerdown'].forEach(v => sec.addEventListener(v, mueve, { passive: true }));
       ['pointerleave', 'pointerup', 'pointercancel'].forEach(v => sec.addEventListener(v, () => dedo.fA = 0));
       /* ── Verla sola, como un vídeo: mueve el scroll a ritmo de lectura ── */
-      const ver = sec.querySelector('.luz-ver'), mando = sec.querySelector('.luz-mando'), dice = mando.querySelector('.luz-dice');
+      const ver = sec.querySelector('.luz-ver'), mando = sec.querySelector('.luz-mando'), dice = mando.querySelector('.luz-dice'), barra = sec.querySelector('.luz-barra');
       const VIAJE = 1.7, CLAVES = [[0, 0]]; // [segundo, momento de la historia]
       caps.forEach((c, i) => {
-        const leer = max(3, c.textContent.trim().split(/\s+/).length / 5.1), [t0] = CLAVES[CLAVES.length - 1], t1 = i ? t0 + VIAJE : 0;
+        const leer = i ? max(3, c.textContent.trim().split(/\s+/).length / 5.1) : .15, [t0] = CLAVES[CLAVES.length - 1], t1 = i ? t0 + VIAJE : 0;
         if (i) CLAVES.push([t1, i - .15]);
-        CLAVES.push([t1 + leer, i < 6 ? i + .22 : FIN]);
+        CLAVES.push([t1 + leer, i < 6 ? i + .22 : FIN]); // la entrada ya la ha leído quien pulsa: arranca enseguida
       });
       const DURA = CLAVES[CLAVES.length - 1][0];
       ver.querySelector('.luz-dura').textContent = DURA < 75 ? '1 min' : Math.round(DURA) + ' s';
@@ -3276,12 +3281,12 @@
       const cuando = x => { let q = 0; while (q < DURA && donde(q) < x) q += .05; return q; };
       const cuenta = n => { if (window.umami) umami.track('historia', { paso: n }); };
       let cine = false, gracia = 0, roce = 0, ultimoRoce = 0, seg = 0, entra = 1, desde = 0, pusoY = 0, pusoR = 0, despierta = null;
-      const rotulo = () => { const fin = !cine && s > 6.2; mando.classList.toggle('en', cine); const x = cine ? 'Pausa' : fin ? 'Verla otra vez' : 'Seguir'; if (dice.textContent !== x) dice.textContent = x; };
+      const rotulo = () => { const fin = !cine && s > 6.2; mando.classList.toggle('en', cine); sec.classList.toggle('luz-cine', cine); const x = cine ? 'Pausa' : fin ? 'Verla otra vez' : 'Seguir'; if (dice.textContent !== x) dice.textContent = x; };
       const parar = () => { if (!cine) return; cine = false; rotulo(); despierta?.then(w => w && w.release()).catch(() => {}); despierta = null; };
       const seguir = () => {
         const otra = s > 6.2; seg = otra || s < .02 ? 0 : cuando(s);
         if (otra) { s = 0; entra = 1; } else entra = 0;
-        const r = sec.getBoundingClientRect(); desde = -r.top; pusoY = scrollY; pusoR = r.top; cine = true; gracia = performance.now() + 1200; roce = 0;
+        const r = sec.getBoundingClientRect(); desde = -r.top; if (desde >= 0) entra = 1; pusoY = scrollY; pusoR = r.top; cine = true; gracia = performance.now() + 1200; roce = 0;
         mando.classList.add('ve'); rotulo();
         try { despierta = navigator.wakeLock?.request('screen').catch(() => null); } catch { /* sin permiso: da igual */ } // que el móvil no se apague a medias
         if (!seg) cuenta('ver');
@@ -3292,6 +3297,7 @@
         if (entra < 1) entra = min(1, entra + dt / .7); else seg += dt;
         const p = donde(seg), alto = r.height - caja.clientHeight, baja = mez(desde, p / FIN * alto, paso(entra, 0, 1));
         scrollTo({ top: scrollY + r.top + baja, behavior: 'instant' }); pusoY = scrollY; pusoR = sec.getBoundingClientRect().top;
+        barra.style.transform = 'scaleX(' + lim(seg / DURA) + ')';
         if (entra >= 1) s = p;
         if (seg >= DURA) { parar(); cuenta('final'); }
       };
