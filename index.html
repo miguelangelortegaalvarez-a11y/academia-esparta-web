@@ -2917,6 +2917,7 @@
 
       /* Con movimiento: la escena se queda fija y los años pasan al bajar */
       .luz-viva { height: 640vh; }
+      .luz-viva.luz-video { height: auto; } /* al pulsar «Ver la historia» pasa a ser un vídeo en una sola pantalla: el scroll ya no la mueve */
       .luz-viva .luz-fija { position: sticky !important; top: 0; height: 100vh; height: 100svh; min-height: 540px; overflow: hidden; }
       .luz-viva .luz-textos { position: absolute; z-index: 3; inset: 0; pointer-events: none; }
       .luz-viva .luz-textos::before { content: ''; position: absolute; inset: 0 0 38% 0; background: linear-gradient(rgba(2,26,20,.62) 45%, transparent); }
@@ -3255,10 +3256,10 @@
       if (quieto) return;
 
       const ETAPAS = ['', '2009', '2011', '2016', '2020', '2025', 'Hoy'];
-      const irA = i => { const r = sec.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * (i / FIN), behavior: 'smooth' }); };
+      const irA = i => { if (video) { seg = CLAVES[2 * i][0]; va = i; return; } const r = sec.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * (i / FIN), behavior: 'smooth' }); };
       const puntos = ETAPAS.map((n, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; if (!n) b.setAttribute('aria-label', 'Inicio de la historia'); b.addEventListener('click', () => irA(i)); guia.append(b); return b; });
-      let act = -1;
-      const meta = () => { const r = sec.getBoundingClientRect(); return lim(-r.top / (r.height - caja.clientHeight)) * FIN; };
+      let act = -1, video = false, va = 0; // video: ya no depende del scroll; va: momento al que va
+      const meta = () => { if (video) return va; const r = sec.getBoundingClientRect(); return lim(-r.top / (r.height - caja.clientHeight)) * FIN; };
       function textos() {
         const n = min(6, floor(s + .5)); if (n === act) return; act = n;
         caps.forEach((c, i) => { c.classList.toggle('ve', i === n); c.classList.toggle('fuera', i < n); });
@@ -3267,7 +3268,7 @@
       const mueve = e => { const r = caja.getBoundingClientRect(); dedo.x = e.clientX - r.left; dedo.y = e.clientY - r.top; dedo.fA = 1; };
       ['pointermove', 'pointerdown'].forEach(v => sec.addEventListener(v, mueve, { passive: true }));
       ['pointerleave', 'pointerup', 'pointercancel'].forEach(v => sec.addEventListener(v, () => dedo.fA = 0));
-      /* ── Verla sola, como un vídeo: mueve el scroll a ritmo de lectura ── */
+      /* ── Verla sola, como un vídeo: avanza a ritmo de lectura, sin scroll ── */
       const ver = sec.querySelector('.luz-ver'), mando = sec.querySelector('.luz-mando'), dice = mando.querySelector('.luz-dice'), barra = sec.querySelector('.luz-barra');
       const VIAJE = 1.7, CLAVES = [[0, 0]]; // [segundo, momento de la historia]
       caps.forEach((c, i) => {
@@ -3280,25 +3281,25 @@
       const donde = q => { let k = 1; while (k < CLAVES.length - 1 && CLAVES[k][0] < q) k++; const [a, x] = CLAVES[k - 1], [b, y] = CLAVES[k]; return k % 2 ? mez(x, y, lim((q - a) / (b - a))) : mez(x, y, paso(q, a, b)); };
       const cuando = x => { let q = 0; while (q < DURA && donde(q) < x) q += .05; return q; };
       const cuenta = n => { if (window.umami) umami.track('historia', { paso: n }); };
-      let cine = false, gracia = 0, roce = 0, ultimoRoce = 0, seg = 0, entra = 1, desde = 0, pusoY = 0, pusoR = 0, despierta = null;
+      let cine = false, seg = 0, encaja = 1, desde = 0, despierta = null;
       const rotulo = () => { const fin = !cine && s > 6.2; mando.classList.toggle('en', cine); sec.classList.toggle('luz-cine', cine); const x = cine ? 'Pausa' : fin ? 'Verla otra vez' : 'Seguir'; if (dice.textContent !== x) dice.textContent = x; };
       const parar = () => { if (!cine) return; cine = false; rotulo(); despierta?.then(w => w && w.release()).catch(() => {}); despierta = null; };
       const seguir = () => {
-        const otra = s > 6.2; seg = otra || s < .02 ? 0 : cuando(s);
-        if (otra) { s = 0; entra = 1; } else entra = 0;
-        const r = sec.getBoundingClientRect(); desde = -r.top; if (desde >= 0) entra = 1; pusoY = scrollY; pusoR = r.top; cine = true; gracia = performance.now() + 1200; roce = 0;
+        if (s > 6.2) s = seg = 0;
+        else if (!video) seg = s < .02 ? 0 : cuando(s);
+        if (!video) { video = true; desde = max(0, sec.getBoundingClientRect().top); sec.classList.add('luz-video'); encaja = 0; coloca(0); }
+        cine = true;
         mando.classList.add('ve'); rotulo();
         try { despierta = navigator.wakeLock?.request('screen').catch(() => null); } catch { /* sin permiso: da igual */ } // que el móvil no se apague a medias
         if (!seg) cuenta('ver');
       };
+      // El primer segundo deja la escena encajada en la pantalla, aunque la página aún se moviera al pulsar; luego el scroll es libre
+      const coloca = dt => { encaja = min(1, encaja + dt / .9); scrollTo({ top: scrollY + sec.getBoundingClientRect().top - desde * (1 - paso(encaja, 0, .7)), behavior: 'instant' }); };
       const rueda = dt => {
-        const r = sec.getBoundingClientRect();
-        if (performance.now() > gracia && abs(scrollY - pusoY) > 40 && abs(r.top - pusoR) > 40) return parar(); // la persona ha movido la página
-        if (entra < 1) entra = min(1, entra + dt / .7); else seg += dt;
-        const p = donde(seg), alto = r.height - caja.clientHeight, baja = mez(desde, p / FIN * alto, paso(entra, 0, 1));
-        scrollTo({ top: scrollY + r.top + baja, behavior: 'instant' }); pusoY = scrollY; pusoR = sec.getBoundingClientRect().top;
+        if (encaja < 1) coloca(dt);
+        else { const r = sec.getBoundingClientRect(); if (r.bottom < innerHeight * .35 || r.top > innerHeight * .65) return parar(); } // se ha ido a otra parte de la página
+        seg += dt; va = donde(seg);
         barra.style.transform = 'scaleX(' + lim(seg / DURA) + ')';
-        if (entra >= 1) s = p;
         if (seg >= DURA) { parar(); cuenta('final'); }
       };
       ver.addEventListener('click', () => { if (!cine) seguir(); mando.focus({ preventScroll: true }); });
@@ -3307,18 +3308,13 @@
       ver.addEventListener('touchstart', e => { const d = e.touches[0]; toque = { x: d.clientX, y: d.clientY, t: performance.now() }; }, { passive: true });
       ver.addEventListener('touchend', e => { const d = e.changedTouches[0]; if (toque && !cine && performance.now() - toque.t < 500 && hypot(d.clientX - toque.x, d.clientY - toque.y) < 12) seguir(); toque = null; }, { passive: true });
       mando.addEventListener('click', () => cine ? parar() : seguir());
-      const suyo = e => { if (cine && !(e.target.closest && e.target.closest('.luz-ver, .luz-mando'))) parar(); };
-      ['touchstart', 'pointerdown'].forEach(v => addEventListener(v, suyo, { passive: true }));
-      // La inercia del trackpad al pulsar, o un roce, no la paran: solo un giro de verdad
-      addEventListener('wheel', e => { const a = performance.now(); if (!cine || a < gracia) return; if (a - ultimoRoce > 300) roce = 0; ultimoRoce = a; roce += abs(e.deltaY) * (e.deltaMode ? 30 : 1); if (roce > 40) parar(); }, { passive: true });
-      addEventListener('keydown', e => { if (/^(Arrow|Page|Home|End|Escape)/.test(e.key)) parar(); else if (e.key === ' ') suyo(e); });
       document.addEventListener('visibilitychange', () => { if (document.hidden) parar(); });
 
       let id = 0, antes = 0;
       const vuelta = ms => {
         const dt = min(.05, (ms - antes) / 1000 || 0); antes = ms; t += dt;
         if (cine) rueda(dt); else if (mando.classList.contains('ve')) rotulo();
-        const m = meta(); if (!cine || entra < 1) s = abs(m - s) > 2.5 ? m : s + (m - s) * min(1, dt * 6);
+        const m = meta(); s = abs(m - s) > 2.5 ? m : s + (m - s) * min(1, dt * (cine ? 12 : 6));
         if (encendida) encendida = min(1, encendida + dt * 1.6);
         dedo.f += (dedo.fA - dedo.f) * min(1, dt * 5);
         camara(); textos(); pintar(); id = requestAnimationFrame(vuelta);
