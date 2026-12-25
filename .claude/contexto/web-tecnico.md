@@ -61,8 +61,8 @@ academia-esparta-web/
 │   │   │                       # 6 bloques: numeros (12) + operaciones (20) + medida (15) + geometria (9) + estadistica (6) + problemas (9)
 │   │   ├── [2-6]/matematicas/  # Pendiente · Estructura acordada 2026-05-24 — ver sección "Estructura matemáticas Primaria"
 │   └── 1-eso/
-│       └── matematicas/algebra/  # 4 páginas (apuntes, imprimibles, interactivo, index)
-│                                 # Resto de 1º ESO sin cubrir
+│       └── matematicas/algebra/  # RETIRADA 25-dic-2026: 4 páginas que solo redirigen a materiales.html
+│                                 # (fuera del sitemap: excluida en sitemap.yml)
 │
 │  ── Imágenes ──
 ├── favicon.PNG / apple-touch-icon.png / og-image.jpg   # favicon = logo real (columnas + «academia ESPARTA»). El templo genérico Logo.PNG se borró el 22-nov-2026: no usar

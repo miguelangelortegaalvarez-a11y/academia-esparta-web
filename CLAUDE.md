@@ -36,7 +36,7 @@ Al abrir, **solo este fichero**. Lo de fichas se lee cuando Miguel pide algo de 
 | 5º | 150 | 204 | ✅ **Nuevo** (Nunito, 29-nov-2026) |
 | 6º | 150 | 204 (34/34) | ✅ **Nuevo** (Nunito, 29-nov-2026) — los 15 temas que faltaban de Mates, creados el 29-nov-2026 (211a2e7a) |
 
-Además: 1º ESO Mates solo álgebra (4 páginas) · blog con 9 artículos · servicios Logopedia, Psicología, Quiénes somos.
+Además: **de ESO no hay nada publicado** (el álgebra de 1º se retiró el 25-dic-2026 por decisión de Miguel; sus 4 direcciones solo redirigen a Materiales y el contenido queda en git, 444c0510) · blog con 9 artículos · servicios Logopedia, Psicología, Quiénes somos.
 
 ## Estructura (resumen; árbol completo en `web-tecnico.md`)
 
@@ -143,7 +143,7 @@ Template aprobado **26 abril 2026** — no variar tamaños ni márgenes.
 
 ### Prioridad media — más adelante
 
-3. **ESO completa** — 1º ESO tiene solo álgebra. Cubrir resto de matemáticas 1º ESO, luego 2º, 3º, 4º. La estructura `recursos/1-eso/`, `recursos/2-eso/`... ya sigue el mismo patrón.
+3. **ESO** — hoy no hay nada publicado y no se publica nada sin que Miguel lo pida (retiró el álgebra de 1º el 25-dic-2026).
 
 4. **Migrar `materiales.html` al sistema premium** — sigue con la paleta legacy verde claro. No es urgente pero rompe coherencia visual.
 

@@ -60,6 +60,7 @@ const sinTitle = [];
 for (const abs of htmlsDe(join(RAIZ, 'recursos'))) {
   const rel = relative(RAIZ, abs).split('\\').join('/');
   let contenido = readFileSync(abs, 'utf8');
+  if (contenido.includes('http-equiv="refresh"')) continue; // página retirada: solo redirige
   if (contenido.includes('name="description"')) { saltadas++; continue; }
 
   const mTitle = contenido.match(/<title>([^<]*)<\/title>/);

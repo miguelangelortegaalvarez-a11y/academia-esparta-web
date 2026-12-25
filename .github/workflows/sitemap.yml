@@ -82,7 +82,8 @@ jobs:
             # propia página: antes el sitemap decía /4/matematicas/index.html
             # mientras la página se declaraba canónica en /4/matematicas/, así
             # que ningún hub estaba realmente declarado.
-            find recursos -name '*.html' 2>/dev/null | grep -v 'ortografia-carla' | sort \
+            # recursos/1-eso: álgebra retirada (25-dic-2026), solo redirige a Materiales.
+            find recursos -name '*.html' 2>/dev/null | grep -vE 'ortografia-carla|^recursos/1-eso/' | sort \
               | awk -v OFS='\t' '{
                   if ($0 ~ /\/index\.html$/) {
                     u = $0; sub(/index\.html$/, "", u); print $0, u, "0.6", "monthly"
