@@ -2907,8 +2907,9 @@
       .luz-mando.en .luz-ico { clip-path: polygon(0 0, 34% 0, 34% 100%, 66% 100%, 66% 0, 100% 0, 100% 100%, 0 100%); }
       .luz-mando { position: absolute; z-index: 5; left: 12px; bottom: 60px; min-height: 44px; padding: .5rem 1.1rem; background: rgba(4,35,27,.86); color: #ffe3ae; font-size: .86rem; box-shadow: inset 0 0 0 1px rgba(255,207,122,.55); }
       .luz-viva .luz-mando.ve { display: inline-flex; }
+      @media (max-height: 539px) { .luz-mando { left: auto; right: 12px; bottom: auto; top: 76px; } }
       .luz-ver:focus-visible, .luz-mando:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-      @media (min-width: 900px) { .luz-mando { left: calc(max(.7rem, 50% - 600px) + 394px); bottom: 20px; } }
+      @media (min-width: 900px) and (min-height: 540px) { .luz-mando { left: calc(max(.7rem, 50% - 600px) + 394px); bottom: 20px; } }
 
       /* Con movimiento: la escena se queda fija y los años pasan al bajar */
       .luz-viva { height: 640vh; }
@@ -3274,20 +3275,20 @@
       const donde = q => { let k = 1; while (k < CLAVES.length - 1 && CLAVES[k][0] < q) k++; const [a, x] = CLAVES[k - 1], [b, y] = CLAVES[k]; return k % 2 ? mez(x, y, lim((q - a) / (b - a))) : mez(x, y, paso(q, a, b)); };
       const cuando = x => { let q = 0; while (q < DURA && donde(q) < x) q += .05; return q; };
       const cuenta = n => { if (window.umami) umami.track('historia', { paso: n }); };
-      let cine = false, seg = 0, entra = 1, desde = 0, pusoY = 0, pusoR = 0, despierta = null;
+      let cine = false, gracia = 0, roce = 0, ultimoRoce = 0, seg = 0, entra = 1, desde = 0, pusoY = 0, pusoR = 0, despierta = null;
       const rotulo = () => { const fin = !cine && s > 6.2; mando.classList.toggle('en', cine); const x = cine ? 'Pausa' : fin ? 'Verla otra vez' : 'Seguir'; if (dice.textContent !== x) dice.textContent = x; };
       const parar = () => { if (!cine) return; cine = false; rotulo(); despierta?.then(w => w && w.release()).catch(() => {}); despierta = null; };
       const seguir = () => {
         const otra = s > 6.2; seg = otra || s < .02 ? 0 : cuando(s);
         if (otra) { s = 0; entra = 1; } else entra = 0;
-        const r = sec.getBoundingClientRect(); desde = -r.top; pusoY = scrollY; pusoR = r.top; cine = true;
+        const r = sec.getBoundingClientRect(); desde = -r.top; pusoY = scrollY; pusoR = r.top; cine = true; gracia = performance.now() + 1200; roce = 0;
         mando.classList.add('ve'); rotulo();
         try { despierta = navigator.wakeLock?.request('screen').catch(() => null); } catch { /* sin permiso: da igual */ } // que el móvil no se apague a medias
         if (!seg) cuenta('ver');
       };
       const rueda = dt => {
         const r = sec.getBoundingClientRect();
-        if (abs(scrollY - pusoY) > 8 && abs(r.top - pusoR) > 8) return parar(); // la persona ha movido la página
+        if (performance.now() > gracia && abs(scrollY - pusoY) > 40 && abs(r.top - pusoR) > 40) return parar(); // la persona ha movido la página
         if (entra < 1) entra = min(1, entra + dt / .7); else seg += dt;
         const p = donde(seg), alto = r.height - caja.clientHeight, baja = mez(desde, p / FIN * alto, paso(entra, 0, 1));
         scrollTo({ top: scrollY + r.top + baja, behavior: 'instant' }); pusoY = scrollY; pusoR = sec.getBoundingClientRect().top;
@@ -3295,10 +3296,16 @@
         if (seg >= DURA) { parar(); cuenta('final'); }
       };
       ver.addEventListener('click', () => { if (!cine) seguir(); mando.focus({ preventScroll: true }); });
+      // En el móvil, si la página aún va lanzada, el primer toque solo la frena y no cuenta como clic: se arranca al levantar el dedo
+      let toque = null;
+      ver.addEventListener('touchstart', e => { const d = e.touches[0]; toque = { x: d.clientX, y: d.clientY, t: performance.now() }; }, { passive: true });
+      ver.addEventListener('touchend', e => { const d = e.changedTouches[0]; if (toque && !cine && performance.now() - toque.t < 500 && hypot(d.clientX - toque.x, d.clientY - toque.y) < 12) seguir(); toque = null; }, { passive: true });
       mando.addEventListener('click', () => cine ? parar() : seguir());
       const suyo = e => { if (cine && !(e.target.closest && e.target.closest('.luz-ver, .luz-mando'))) parar(); };
-      ['wheel', 'touchstart', 'pointerdown'].forEach(v => addEventListener(v, suyo, { passive: true }));
-      addEventListener('keydown', e => { if (/^(Arrow|Page|Home|End|Escape| $)/.test(e.key)) suyo(e); });
+      ['touchstart', 'pointerdown'].forEach(v => addEventListener(v, suyo, { passive: true }));
+      // La inercia del trackpad al pulsar, o un roce, no la paran: solo un giro de verdad
+      addEventListener('wheel', e => { const a = performance.now(); if (!cine || a < gracia) return; if (a - ultimoRoce > 300) roce = 0; ultimoRoce = a; roce += abs(e.deltaY) * (e.deltaMode ? 30 : 1); if (roce > 40) parar(); }, { passive: true });
+      addEventListener('keydown', e => { if (/^(Arrow|Page|Home|End|Escape)/.test(e.key)) parar(); else if (e.key === ' ') suyo(e); });
       document.addEventListener('visibilitychange', () => { if (document.hidden) parar(); });
 
       let id = 0, antes = 0;
