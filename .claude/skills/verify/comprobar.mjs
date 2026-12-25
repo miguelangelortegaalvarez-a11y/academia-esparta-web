@@ -85,6 +85,7 @@ function mirarEnlace(pag, crudo, tipo) {
 }
 
 // ── 1 · Enlaces, imágenes, audios y PDF de cada página ──
+const NUMEROS_DE_THREE = new Set(['939524096', '947912704']); // constantes de Three.js (0x38000000 y 0x38800000) que parecen teléfonos
 const RUTA_EN_CODIGO = /["'`]((?:\.{0,2}\/)*[\w\-./]+\.(?:html|pdf|png|jpe?g|webp|svg|gif|m4a|mp3|json|woff2|css|js))(?:\?[^"'`]*)?["'`]/gi;
 for (const p of paginas) {
   const html = leer(p).replace(/<!--[\s\S]*?-->/g, '');
@@ -104,8 +105,8 @@ for (const p of paginas) {
   for (const m of todo.matchAll(/(?:wa\.me\/|whatsapp\.com\/send\/?\?phone=|whatsapp:\/\/send\?phone=)(\+?\d*)/g)) if (m[1].replace('+', '') !== '34' + DATOS.telefono) mal('WhatsApp', m[1]);
   for (const m of todo.matchAll(/mailto:([^"'?]+)/g)) if (m[1] !== DATOS.correo) mal('Correo', m[1]);
   for (const m of todo.matchAll(/(?:https?:\/\/)?[a-z.]*\.academiaesparta\.es\/inscripcion(?!-servicios)[^\s"'<)]*/g)) if (!DATOS.inscripcion.endsWith(m[0].replace(/^https?:\/\//, '').replace(/[.,;]$/, ''))) mal('Dirección de inscripción', m[0]);
-  if (!p.startsWith('recursos/')) for (const m of todo.matchAll(/(?<![\d.\-\/])(?:\+34 ?)?([679]\d{2}(?: ?\d{3} ?\d{3}| ?\d{2} ?\d{2} ?\d{2}))(?![\d.])/g)) if (m[1].replace(/ /g, '') !== DATOS.telefono) mal('Teléfono', m[0]);
-  for (const m of todo.matchAll(/[^\s,"'(>]*[ +]Quintana[^<",·)]{0,18}/g)) if (!m[0].replace(/\+/g, ' ').replace('Rosado, 8', 'Rosado 8').includes(DATOS.calle)) mal('Calle', m[0]);
+  if (!p.startsWith('recursos/')) for (const m of todo.matchAll(/(?<![\d.\-\/])(?:\+34 ?)?([679]\d{2}(?: ?\d{3} ?\d{3}| ?\d{2} ?\d{2} ?\d{2}))(?![\d.])/g)) if (m[1].replace(/ /g, '') !== DATOS.telefono && !NUMEROS_DE_THREE.has(m[0])) mal('Teléfono', m[0]);
+  for (const m of todo.matchAll(/(?<![^\s,"'(>])[^\s,"'(>]*[ +]Quintana[^<",·)]{0,18}/g)) if (!m[0].replace(/\+/g, ' ').replace('Rosado, 8', 'Rosado 8').includes(DATOS.calle)) mal('Calle', m[0]);
   for (const m of todo.matchAll(/(\d{5}) Torremolinos|"postalCode":\s*"(\d+)"/g)) if ((m[1] ?? m[2]) !== DATOS.cp) mal('Código postal', m[1] ?? m[2]);
   if (!p.startsWith('recursos/')) for (const m of todo.matchAll(/(\d{1,2}:\d{2})(?:\s*h)?\s*(?:–|-|a(?: las)?)\s*(\d{1,2}:\d{2})/g)) if (!DATOS.horas.includes(`${m[1].replace(/^0/, '')}-${m[2]}`)) mal('Horario', m[0]);
   for (const m of todo.matchAll(/(?:academia|foundingDate|torremolinos)[^<.]{0,40}?(?:desde|foundingDate"?:\s*")\s*(?:el año |el )?(20[01]\d)/gi)) if (m[1] !== DATOS.desde) mal('Año de inicio', m[0]);
