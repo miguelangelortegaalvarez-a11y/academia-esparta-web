@@ -2897,6 +2897,19 @@
       .luz-ultima.hecha::after { border-top-color: #053a2c; }
       .luz-ultima:focus-visible, .luz-guia button:focus-visible, .luz-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
+      /* Ver la historia sola, como un vídeo */
+      .luz-ver, .luz-mando { display: none; align-items: center; gap: .6rem; border: 0; border-radius: 99px; cursor: pointer; font-family: 'Poppins', sans-serif; font-weight: 600; -webkit-tap-highlight-color: transparent; }
+      .luz-viva .luz-ver { display: inline-flex; min-height: 52px; margin-top: 1.3rem; padding: .8rem 1.6rem; background: #ffcf7a; color: #3a2204; font-size: 1rem; box-shadow: 0 0 34px rgba(255,190,90,.35); transition: transform .25s ease; }
+      .luz-ver:hover { transform: translateY(-2px); }
+      .luz-ver small { font-weight: 400; font-size: .84rem; }
+      .luz-viva .luz-cap.ve .luz-ver { pointer-events: auto; }
+      .luz-ico { flex: none; width: 13px; height: 14px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+      .luz-mando.en .luz-ico { clip-path: polygon(0 0, 34% 0, 34% 100%, 66% 100%, 66% 0, 100% 0, 100% 100%, 0 100%); }
+      .luz-mando { position: absolute; z-index: 5; left: 12px; bottom: 60px; min-height: 44px; padding: .5rem 1.1rem; background: rgba(4,35,27,.86); color: #ffe3ae; font-size: .86rem; box-shadow: inset 0 0 0 1px rgba(255,207,122,.55); }
+      .luz-viva .luz-mando.ve { display: inline-flex; }
+      .luz-ver:focus-visible, .luz-mando:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+      @media (min-width: 900px) { .luz-mando { left: calc(max(.7rem, 50% - 600px) + 394px); bottom: 20px; } }
+
       /* Con movimiento: la escena se queda fija y los años pasan al bajar */
       .luz-viva { height: 640vh; }
       .luz-viva .luz-fija { position: sticky !important; top: 0; height: 100vh; height: 100svh; min-height: 540px; overflow: hidden; }
@@ -2953,6 +2966,7 @@
             <span class="luz-ceja">Nuestra historia</span>
             <h2>Esta historia empieza con dos ventanas.</h2>
             <p>Éramos dos amigos de toda la vida con una idea: montar una academia en Torremolinos. Sin red de seguridad y sin saber lo que nos venía encima.</p>
+            <button type="button" class="luz-ver"><span class="luz-ico" aria-hidden="true"></span>Ver la historia <small class="luz-dura"></small></button>
           </div>
           <div class="luz-cap">
             <p class="luz-anio">2009 <span>El inicio</span></p>
@@ -2993,6 +3007,7 @@
           </div>
         </div>
         <div class="luz-guia" role="group" aria-label="Etapas de nuestra historia"></div>
+        <button type="button" class="luz-mando"><span class="luz-ico" aria-hidden="true"></span><span class="luz-dice">Pausa</span></button>
       </div>
     </section>
 
@@ -3246,15 +3261,56 @@
       const mueve = e => { const r = caja.getBoundingClientRect(); dedo.x = e.clientX - r.left; dedo.y = e.clientY - r.top; dedo.fA = 1; };
       ['pointermove', 'pointerdown'].forEach(v => sec.addEventListener(v, mueve, { passive: true }));
       ['pointerleave', 'pointerup', 'pointercancel'].forEach(v => sec.addEventListener(v, () => dedo.fA = 0));
+      /* ── Verla sola, como un vídeo: mueve el scroll a ritmo de lectura ── */
+      const ver = sec.querySelector('.luz-ver'), mando = sec.querySelector('.luz-mando'), dice = mando.querySelector('.luz-dice');
+      const VIAJE = 1.7, CLAVES = [[0, 0]]; // [segundo, momento de la historia]
+      caps.forEach((c, i) => {
+        const leer = max(3, c.textContent.trim().split(/\s+/).length / 5.1), [t0] = CLAVES[CLAVES.length - 1], t1 = i ? t0 + VIAJE : 0;
+        if (i) CLAVES.push([t1, i - .15]);
+        CLAVES.push([t1 + leer, i < 6 ? i + .22 : FIN]);
+      });
+      const DURA = CLAVES[CLAVES.length - 1][0];
+      ver.querySelector('.luz-dura').textContent = DURA < 75 ? '1 min' : Math.round(DURA) + ' s';
+      const donde = q => { let k = 1; while (k < CLAVES.length - 1 && CLAVES[k][0] < q) k++; const [a, x] = CLAVES[k - 1], [b, y] = CLAVES[k]; return k % 2 ? mez(x, y, lim((q - a) / (b - a))) : mez(x, y, paso(q, a, b)); };
+      const cuando = x => { let q = 0; while (q < DURA && donde(q) < x) q += .05; return q; };
+      const cuenta = n => { if (window.umami) umami.track('historia', { paso: n }); };
+      let cine = false, seg = 0, entra = 1, desde = 0, pusoY = 0, pusoR = 0, despierta = null;
+      const rotulo = () => { const fin = !cine && s > 6.2; mando.classList.toggle('en', cine); const x = cine ? 'Pausa' : fin ? 'Verla otra vez' : 'Seguir'; if (dice.textContent !== x) dice.textContent = x; };
+      const parar = () => { if (!cine) return; cine = false; rotulo(); despierta?.then(w => w && w.release()).catch(() => {}); despierta = null; };
+      const seguir = () => {
+        const otra = s > 6.2; seg = otra || s < .02 ? 0 : cuando(s);
+        if (otra) { s = 0; entra = 1; } else entra = 0;
+        const r = sec.getBoundingClientRect(); desde = -r.top; pusoY = scrollY; pusoR = r.top; cine = true;
+        mando.classList.add('ve'); rotulo();
+        try { despierta = navigator.wakeLock?.request('screen').catch(() => null); } catch { /* sin permiso: da igual */ } // que el móvil no se apague a medias
+        if (!seg) cuenta('ver');
+      };
+      const rueda = dt => {
+        const r = sec.getBoundingClientRect();
+        if (abs(scrollY - pusoY) > 8 && abs(r.top - pusoR) > 8) return parar(); // la persona ha movido la página
+        if (entra < 1) entra = min(1, entra + dt / .7); else seg += dt;
+        const p = donde(seg), alto = r.height - caja.clientHeight, baja = mez(desde, p / FIN * alto, paso(entra, 0, 1));
+        scrollTo({ top: scrollY + r.top + baja, behavior: 'instant' }); pusoY = scrollY; pusoR = sec.getBoundingClientRect().top;
+        if (entra >= 1) s = p;
+        if (seg >= DURA) { parar(); cuenta('final'); }
+      };
+      ver.addEventListener('click', () => { if (!cine) seguir(); mando.focus({ preventScroll: true }); });
+      mando.addEventListener('click', () => cine ? parar() : seguir());
+      const suyo = e => { if (cine && !(e.target.closest && e.target.closest('.luz-ver, .luz-mando'))) parar(); };
+      ['wheel', 'touchstart', 'pointerdown'].forEach(v => addEventListener(v, suyo, { passive: true }));
+      addEventListener('keydown', e => { if (/^(Arrow|Page|Home|End|Escape| $)/.test(e.key)) suyo(e); });
+      document.addEventListener('visibilitychange', () => { if (document.hidden) parar(); });
+
       let id = 0, antes = 0;
       const vuelta = ms => {
         const dt = min(.05, (ms - antes) / 1000 || 0); antes = ms; t += dt;
-        const m = meta(); s = abs(m - s) > 2.5 ? m : s + (m - s) * min(1, dt * 6);
+        if (cine) rueda(dt); else if (mando.classList.contains('ve')) rotulo();
+        const m = meta(); if (!cine || entra < 1) s = abs(m - s) > 2.5 ? m : s + (m - s) * min(1, dt * 6);
         if (encendida) encendida = min(1, encendida + dt * 1.6);
         dedo.f += (dedo.fA - dedo.f) * min(1, dt * 5);
         camara(); textos(); pintar(); id = requestAnimationFrame(vuelta);
       };
-      new IntersectionObserver(([e]) => { cancelAnimationFrame(id); id = 0; if (e.isIntersecting) { antes = performance.now(); id = requestAnimationFrame(vuelta); } }).observe(sec);
+      new IntersectionObserver(([e]) => { cancelAnimationFrame(id); id = 0; if (e.isIntersecting) { antes = performance.now(); id = requestAnimationFrame(vuelta); } else parar(); }).observe(sec);
       s = meta(); camara(); textos(); pintar();
     })();
     </script>
