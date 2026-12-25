@@ -3544,15 +3544,15 @@
     <style>
       .voz, .calma { position: relative; color: #ecfdf5; font-family: 'Poppins', sans-serif; overflow: hidden; overflow: clip; }
       #speech.voz { background: #064e3b; } #psychology.calma { background: #0b3327; }
-      .voz { padding: 6rem 0 5rem; }
-      .calma { padding: 5.5rem 0 5rem; }
+      .voz { padding: 4.6rem 0 3.6rem; }
+      .calma { padding: 4.4rem 0 4rem; }
       .esp-caja { position: relative; z-index: 2; width: min(1160px, 100% - 3rem); margin: 0 auto; }
       .esp-cab { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1.1rem; margin-bottom: 1.3rem; }
       .esp-label { flex: none; padding: .4rem 1rem; border-radius: 99px; border: 1px solid rgba(74,222,128,.3); font-size: .64rem; letter-spacing: .22em; text-transform: uppercase; font-weight: 500; color: #a7f3d0; }
       .esp-cab h2 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 1.55rem; line-height: 1.2; color: #a7f3d0; letter-spacing: -.01em; }
       .esp-cab p { font-weight: 300; font-size: .95rem; color: rgba(236,253,245,.72); }
       .voz h3, .calma h3 { font-family: 'Fraunces', serif; font-weight: 400; color: #fff; letter-spacing: -.03em; text-wrap: balance; }
-      .voz h3 { margin-bottom: 1.6rem; font-size: clamp(2.9rem, 8.1vw, 6.6rem); line-height: 1; }
+      .voz h3 { margin-bottom: 1rem; font-size: clamp(2.7rem, 5.4vw, 4.9rem); line-height: 1; }
       .calma h3 { font-size: clamp(2.2rem, 4.1vw, 3.5rem); line-height: 1.06; }
       .esp-texto { font-weight: 300; font-size: 1.02rem; line-height: 1.7; color: rgba(236,253,245,.8); }
       .esp-texto strong { color: #fff; font-weight: 500; }
@@ -3586,10 +3586,10 @@
       .voz h3 .pal { display: inline-block; white-space: nowrap; }
       .voz h3 .let { display: inline-block; }
       .voz.formando h3 .let { will-change: transform, opacity; }
-      .voz-onda { position: relative; z-index: 1; height: clamp(230px, 34vw, 350px); margin: -2.8rem 0 .6rem; touch-action: pan-y; }
+      .voz-onda { position: relative; z-index: 1; height: clamp(165px, min(24vw, 28vh), 250px); margin: -.6rem 0 .5rem; touch-action: pan-y; }
       .voz-onda canvas, .calma-lienzo canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
       .voz .esp-frase { min-height: 4.2rem; margin-bottom: 1rem; }
-      .voz-pie { display: grid; gap: 1.6rem; margin-top: 2.2rem; justify-items: start; }
+      .voz-pie { display: grid; gap: 1.3rem; margin-top: 1.5rem; justify-items: start; }
       .esp-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
       /* Psicología */
@@ -3599,32 +3599,35 @@
       .calma-luz { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
       .esp-js .calma-luz { background: radial-gradient(circle var(--lr, 400px) at var(--lx, 50%) var(--ly, 50%), rgba(238,150,84,.42), rgba(214,120,72,.16) 48%, transparent 74%); }
       .calma .esp-texto { margin: 1.1rem 0 1.4rem; max-width: 34rem; }
-      .calma-lienzo { position: relative; height: min(108vw, 440px); margin: 0 -1.5rem .4rem; touch-action: pan-y; }
+      .calma-col { display: flex; flex-direction: column; align-items: flex-start; }
+      .calma-col > * { max-width: 100%; }
+      .calma-col > .esp-areas, .calma-col > .esp-frase { width: 100%; }
+      .calma-lienzo { position: relative; width: calc(100% + 3rem); max-width: none !important; height: clamp(270px, min(84vw, 43vh), 420px); margin: .6rem -1.5rem .6rem; touch-action: pan-y; }
       .calma .esp-frase { min-height: 4.4rem; margin-bottom: .6rem; }
       .calma .esp-btn { margin-top: 1.8rem; }
 
       @media (min-width: 760px) {
         .voz .esp-areas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
         .voz-pie { grid-template-columns: minmax(0, 40rem) auto; justify-content: space-between; align-items: center; gap: 3rem; }
-        .calma-lienzo { height: 520px; }
       }
-      /* Ordenador: la escena se queda fija mientras el hilo se desenreda */
-      @media (min-width: 1000px) and (min-height: 780px) {
-        .calma.esp-js { padding: 0; height: 210vh; }
-        .calma.esp-js .calma-fija { position: sticky; top: 0; height: 100vh; min-height: 700px; display: flex; align-items: center; padding: 64px 0 44px; }
+      /* Móvil y tableta: título, dibujo, frase, áreas y, al final, el texto */
+      @media (max-width: 999px) {
+        .calma.esp-js .calma-col > .esp-texto { order: 1; margin: 1.5rem 0 0; }
+        .calma.esp-js .calma-col > .esp-btn { order: 2; margin-top: 1.3rem; }
+      }
+      /* Ordenador: texto a la izquierda y dibujo a la derecha, con cualquier altura de pantalla */
+      @media (min-width: 1000px) {
+        .calma.esp-js { padding: 0; }
+        .calma.esp-js .calma-fija { position: relative; display: flex; align-items: center; min-height: min(100vh - 64px, 760px); padding: 2.6rem 0; }
         .calma.esp-js .calma-col { width: 47%; }
-        .calma.esp-js .calma-lienzo { position: absolute; inset: 64px 0 0; height: auto; margin: 0; z-index: 1; }
+        .calma.esp-js .calma-lienzo { position: absolute; inset: 0; width: auto; height: auto; margin: 0; z-index: 1; }
         .calma.esp-js .esp-caja { position: static; }
         .calma.esp-js .calma-col > :not(.calma-lienzo) { position: relative; z-index: 2; }
         .calma.esp-js .esp-areas button { min-height: 44px; }
-        .calma.esp-js .esp-frase { min-height: 4.2rem; margin: 0 0 .9rem; }
+        .calma.esp-js .esp-frase { min-height: 4.2rem; margin: 0 0 .7rem; }
         .calma.esp-js .esp-btn { margin-top: 1.1rem; }
       }
-      @media (min-width: 1000px) and (max-height: 779px) {
-        .calma.esp-js .calma-lienzo { height: 460px; }
-      }
       @media (prefers-reduced-motion: reduce) {
-        .calma.esp-js { height: auto !important; }
         .esp-js .esp-frase p, .esp-js .esp-areas button, .esp-js .esp-areas button::before, .esp-btn { transition: none !important; }
       }
     </style>
@@ -3816,14 +3819,14 @@
             const r = l.s.getBoundingClientRect();
             l.x = r.left + r.width / 2 - c.left; l.y = r.top + r.height / 2 - c.top;
             l.u = .07 + .86 * ((i * 11 + 5) % n) / (n - 1); // desordenadas sobre la onda
-            l.nace = .15 + 1.1 * l.u; l.sale = 1.75 + i * .05; l.giro = ((i * 47) % 70) - 35;
+            l.nace = .04 + .3 * l.u; l.sale = .5 + i * .012; l.giro = ((i * 47) % 70) - 35;
           });
           sec.classList.add('formando'); fase = 1; T = 0; vozA = 1.05;
         };
         const mover = dt => {
           T += dt; let fin = true;
           for (const l of letras) {
-            const e = suave((T - l.sale) / 1.15), o = lim((T - l.nace) / .35);
+            const e = suave((T - l.sale) / .7), o = lim((T - l.nace) / .2);
             if (e >= 1) { l.s.style.transform = ''; l.s.style.opacity = ''; continue; }
             fin = false;
             const p = punto(l.u, 0), px = mez(l.u * m.W, l.x, e), py = mez(p[1], l.y, e) - sin(PI * e) * 46;
@@ -3837,7 +3840,7 @@
           if (!es.some(e => e.isIntersecting)) return;
           ob.disconnect(); if (fase) return;
           (document.fonts ? document.fonts.ready : Promise.resolve()).then(empezar);
-        }, { threshold: .45 }).observe(caja);
+        }, { threshold: .35 }).observe(caja);
         // si se pasa de largo sin llegar a verlo, el titular aparece igual
         new IntersectionObserver(([e]) => { if (!e.isIntersecting && e.boundingClientRect.bottom < 0 && fase === 0) { fase = 2; letras.forEach(l => l.s.style.opacity = ''); } }).observe(caja);
 
@@ -3947,13 +3950,17 @@
           if (h && h.d < 1) poner.tocar(h.i);
         });
         if (quieto) return;
-        function meta() {
-          const vh = innerHeight;
-          if (G.ancho) { const r = sec.getBoundingClientRect(); return lim((vh * .3 - r.top) / (r.height - vh * .85)); }
-          const r = caja.getBoundingClientRect(); const ini = vh * .78, fin = min(ini - 160, max(vh * .36, 64 + r.height / 2)); return lim((ini - r.top - r.height / 2) / (ini - fin));
-        }
+        // Se desenreda sola al llegar (unos 3 s), con el título a la vista. Si se pasa deprisa, se adelanta
+        const DURA = 3.2, h3 = sec.querySelector('h3');
+        let va = false;
+        if (sec.getBoundingClientRect().bottom < 0) p = 1;
         motor(sec, dt => {
-          t += dt; p += (meta() - p) * min(1, dt * 5);
+          t += dt;
+          if (p < 1) {
+            const c = caja.getBoundingClientRect(), vh = innerHeight, visto = min(c.bottom, vh) - max(c.top, 64);
+            if (!va && visto > min(c.height, vh - 64) * .6) va = true;
+            if (va) p = min(1, p + dt / DURA * (h3.getBoundingClientRect().top < 84 ? 2.2 : 1));
+          }
           for (let i = 0; i < 8; i++) luzHoja[i] += ((i === activa ? 1 : 0) - luzHoja[i]) * min(1, dt * 7);
           pintar();
         });
