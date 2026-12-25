@@ -4677,7 +4677,8 @@
       try {
         const u = new URL(referrer);
         if (u.origin !== location.origin) return [];
-        const carpeta = u.pathname.slice(1).replace(/[^/]*$/, '');
+        const [, carpeta, pagina] = u.pathname.match(/^\/(.*\/)?([^/]*)$/);
+        if (!pagina || /^index(\.html)?$/.test(pagina)) return []; // un índice no es una ficha
         const clave = Object.keys(RECURSOS).find(k => RECURSOS[k].ruta === carpeta);
         return clave ? clave.split('|') : [];
       } catch (e) { return []; }
