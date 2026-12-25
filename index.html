@@ -3622,10 +3622,9 @@
       /* Las dos escenas se quedan quietas un tramo de scroll: las letras forman el titular y el hilo se desenreda al ritmo de cada uno */
       .voz.esp-js { padding: 0; }
       .voz.esp-js .voz-fija { position: sticky; top: 40px; padding: 3rem 0 3.6rem; }
-      .voz.esp-js::after { content: ''; display: block; height: 85vh; height: 85svh; } /* la frase completa se queda un rato antes de seguir */
+      .voz.esp-js::after, .calma.esp-js::after { content: ''; display: block; height: 85vh; height: 85svh; } /* ya completas, se quedan un rato antes de seguir */
       .calma.esp-js { padding: 0; }
       .calma.esp-js .calma-fija { position: sticky; top: 40px; padding: 3rem 0 4rem; }
-      .calma.esp-js::after { content: ''; display: block; height: 50vh; height: 50svh; }
       /* Móvil y tableta: título, dibujo, frase, áreas y, al final, el texto */
       @media (max-width: 999px) {
         .calma.esp-js .calma-col > .esp-texto { order: 1; margin: 1.5rem 0 0; }
@@ -3760,7 +3759,7 @@
       }
 
       // Al ritmo del scroll, de 0 a 1: si se para, se para; si se sube, vuelve atrás. Termina antes de soltar la escena
-      function ritmo(sec, fija, desde, acaba = .8) {
+      function ritmo(sec, fija, desde, acaba) {
         const tope = () => parseFloat(getComputedStyle(fija).top) || 0;
         let arriba = tope(); addEventListener('resize', () => arriba = tope());
         return () => { const r = sec.getBoundingClientRect(), ini = innerHeight * desde, fin = arriba - (r.height - fija.offsetHeight) * acaba; return lim((ini - r.top) / (ini - fin)); };
@@ -3969,7 +3968,7 @@
           if (h && h.d < 1) poner.tocar(h.i);
         });
         if (quieto) return;
-        const meta = ritmo(sec, fija, .4);
+        const meta = ritmo(sec, fija, .4, .47);
         p = meta();
         motor(sec, dt => {
           t += dt; p += (meta() - p) * min(1, dt * 7);
